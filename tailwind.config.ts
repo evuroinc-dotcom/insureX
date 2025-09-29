@@ -11,7 +11,7 @@ export default {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['Montserrat', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +88,27 @@ export default {
             height: '0',
           },
         },
+        glow: {
+          '0%, 100%': {
+            filter: 'drop-shadow(0 0 5px hsl(var(--primary) / 0.8)) drop-shadow(0 0 15px hsl(var(--primary) / 0.6))',
+          },
+          '50%': {
+            filter: 'drop-shadow(0 0 10px hsl(var(--primary) / 1)) drop-shadow(0 0 25px hsl(var(--primary) / 0.8))',
+          },
+        },
+        float: {
+          '0%': { transform: 'translateY(0px) rotate(-5deg)' },
+          '50%': { transform: 'translateY(-15px) rotate(5deg)' },
+          '100%': { transform: 'translateY(0px) rotate(-5deg)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'glow': 'glow 4s ease-in-out infinite',
+        'float-1': 'float 6s ease-in-out infinite',
+        'float-2': 'float 8s ease-in-out infinite 1s',
+        'float-3': 'float 7s ease-in-out infinite 0.5s',
       },
     },
   },

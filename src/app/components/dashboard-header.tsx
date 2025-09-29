@@ -1,0 +1,22 @@
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Dog } from "lucide-react";
+import Link from 'next/link';
+
+export default function DashboardHeader() {
+  return (
+    <header className="flex items-center justify-between p-4 border-b bg-card">
+      <Link href="/" className="flex items-center gap-3 group">
+        <div className="p-2 bg-primary rounded-lg">
+          <Dog className="w-6 h-6 text-primary-foreground" />
+        </div>
+        <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
+          EvuroDogWalk
+        </h1>
+      </Link>
+      <Avatar>
+        <AvatarImage src="https://picsum.photos/seed/user/40/40" alt="User Avatar" data-ai-hint="person face" />
+        <AvatarFallback>U</AvatarFallback>
+      </Avatar>
+    </header>
+  );
+}
