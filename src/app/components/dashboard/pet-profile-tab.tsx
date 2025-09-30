@@ -1,0 +1,227 @@
+
+'use client';
+import { useState, useEffect, useRef } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar } from 'lucide-react';
+import Image from 'next/image';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+
+const milestones = [
+    { id: 1, icon: Gift, text: "Birthday Party", date: "2023-11-20" },
+    { id: 2, icon: PawPrint, text: "First Park Visit", date: "2023-08-15" },
+];
+
+export function PetProfileTab() {
+  const [dogName, setDogName] = useState('');
+  const [milestone, setMilestone] = useState('');
+  const [photos, setPhotos] = useState<string[]>([]);
+  const { toast } = useToast();
+
+  const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const name = localStorage.getItem('dogName') || 'Your Pup';
+    setDogName(name);
+
+    const getCameraPermission = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setHasCameraPermission(false);
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        setHasCameraPermission(true);
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+        }
+         // Stop stream tracks when component unmounts
+        return () => {
+            stream.getTracks().forEach(track => track.stop());
+        };
+      } catch (error) {
+        console.error('Error accessing camera:', error);
+        setHasCameraPermission(false);
+      }
+    };
+
+    getCameraPermission();
+
+  }, []);
+
+  const handleAddMilestone = () => {
+    if (milestone.trim() === '') return;
+    // In a real app, you'd add this to a backend
+    console.log("New Milestone:", milestone);
+    setMilestone('');
+    toast({
+        title: "Milestone Added!",
+        description: "Your new memory has been saved.",
+    });
+  }
+  
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (files) {
+      const newPhotos: string[] = [];
+      for (let i = 0; i < files.length; i++) {
+        newPhotos.push(URL.createObjectURL(files[i]));
+      }
+      setPhotos(prevPhotos => [...prevPhotos, ...newPhotos]);
+    }
+  };
+
+  const takePicture = () => {
+    if (videoRef.current && canvasRef.current) {
+      const context = canvasRef.current.getContext('2d');
+      if (context) {
+        const video = videoRef.current;
+        canvasRef.current.width = video.videoWidth;
+        canvasRef.current.height = video.videoHeight;
+        context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+        const dataUrl = canvasRef.current.toDataURL('image/png');
+        setPhotos(prev => [dataUrl, ...prev]);
+
+        toast({
+            title: "Photo Captured!",
+            description: "A new memory added to the vault.",
+        });
+      }
+    }
+  };
+
+
+  return (
+    <div className="grid gap-8 md:grid-cols-3">
+        {/* Left Column */}
+        <div className="md:col-span-1 space-y-8">
+            <Card>
+                <CardHeader>
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 bg-primary/10 rounded-full">
+                           <PawPrint className="w-6 h-6 text-primary" />
+                        </div>
+                        <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
+                    </div>
+                    <CardDescription>Upload photos, vet records, and log milestones.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Image src="https://picsum.photos/seed/buddy/600/400" alt="Dog profile picture" width={600} height={400} className="rounded-lg mb-4" data-ai-hint="dog portrait" />
+                    <p className="text-center text-sm text-muted-foreground">This is the beginning of {dogName}'s beautiful story.</p>
+                </CardContent>
+            </Card>
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline">Add a Milestone</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                     <div className="space-y-2">
+                        <Textarea 
+                            placeholder={`What's a new memory with ${dogName}?`} 
+                            value={milestone} 
+                            onChange={(e) => setMilestone(e.target.value)}
+                        />
+                    </div>
+                    <Button onClick={handleAddMilestone} className="w-full">
+                        <PlusCircle className="mr-2" />
+                        Save Milestone
+                    </Button>
+                </CardContent>
+            </Card>
+        </div>
+
+        {/* Right Column */}
+        <div className="md:col-span-2 space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Photo & Document Upload</CardTitle>
+                    <CardDescription>Add new photos or documents to {dogName}'s vault.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                       <div className="space-y-4">
+                           <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+                           {hasCameraPermission === false && (
+                                <Alert variant="destructive">
+                                    <Camera className="h-4 w-4" />
+                                    <AlertTitle>Camera Access Required</AlertTitle>
+                                    <AlertDescription>
+                                        Please allow camera access to use this feature.
+                                    </AlertDescription>
+                                </Alert>
+                           )}
+                           <Button onClick={takePicture} disabled={!hasCameraPermission} className="w-full">
+                               <Camera className="mr-2" /> Take Picture
+                           </Button>
+                        </div>
+                        <div 
+                            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-8 text-center h-full cursor-pointer"
+                            onClick={() => fileInputRef.current?.click()}
+                        >
+                            <Upload className="w-10 h-10 text-muted-foreground" />
+                            <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
+                            <input
+                                ref={fileInputRef}
+                                type="file"
+                                multiple
+                                className="hidden"
+                                onChange={handleFileUpload}
+                                accept="image/*,.pdf,.doc,.docx"
+                            />
+                            <Button variant="secondary">Upload Files</Button>
+                        </div>
+                    </div>
+                     <canvas ref={canvasRef} style={{ display: 'none' }} />
+                </CardContent>
+            </Card>
+            
+            <Card>
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Memory Lane</CardTitle>
+                    <CardDescription>A gallery of your cherished moments and important records.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                         {photos.map((photo, index) => (
+                             <div key={index} className="relative aspect-square">
+                                <Image src={photo} alt={`Photo ${index + 1}`} layout="fill" objectFit="cover" className="rounded-md" />
+                             </div>
+                         ))}
+                         {photos.length === 0 && (
+                            <div className="col-span-full text-center text-muted-foreground py-8">
+                                <ImageIcon className="mx-auto h-12 w-12" />
+                                <p>Your photo gallery is empty.</p>
+                                <p>Add some photos to start your story!</p>
+                            </div>
+                         )}
+                    </div>
+                     <div className="mt-6 space-y-4">
+                        {milestones.map(m => (
+                            <div key={m.id} className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
+                                <div className="p-2 bg-background rounded-full">
+                                    <m.icon className="h-5 w-5 text-primary" />
+                                </div>
+                                <div className="flex-grow">
+                                    <p className="font-medium">{m.text}</p>
+                                </div>
+                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <Calendar className="h-4 w-4"/>
+                                    <span>{m.date}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+
+        </div>
+    </div>
+  );
+}
