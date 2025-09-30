@@ -2,7 +2,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { FileUp, ShieldCheck } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import { ClaimStatus } from '@/components/claim-status';
+import { ClaimStatus } from '@/app/components/claim-status';
 
 const claims = [
   { id: 'CLM-001', date: '2023-10-26', amount: '$350.00', description: 'Emergency Vet Visit', status: 'paid' },
