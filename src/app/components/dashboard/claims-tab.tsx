@@ -1,8 +1,12 @@
+
+'use client';
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { FileUp, ShieldCheck } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { ClaimStatus } from '@/app/components/claim-status';
+import { ClaimForm } from './claim-form';
 
 const claims: {id: string; date: string; amount: string; description: string; status: 'paid' | 'pending' | 'denied'}[] = [
   {
@@ -63,14 +67,10 @@ export function ClaimsTab() {
         <Card className="h-full">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">New Claim</CardTitle>
-            <CardDescription>Submit a new claim for review.</CardDescription>
+            <CardDescription>Submit a new claim for review and reimbursement.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-8 text-center h-48">
-                <FileUp className="w-10 h-10 text-muted-foreground" />
-                <p className="text-sm text-muted-foreground">Drag & drop your vet invoice here, or click to upload.</p>
-                <Button variant="secondary">Upload Invoice</Button>
-            </div>
+            <ClaimForm />
           </CardContent>
         </Card>
       </div>
