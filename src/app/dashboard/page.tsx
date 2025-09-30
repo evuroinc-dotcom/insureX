@@ -1,7 +1,7 @@
-import DashboardHeader from '@/components/dashboard-header';
-import { ClaimsTab } from '@/components/dashboard/claims-tab';
-import { RewardsTab } from '@/components/dashboard/rewards-tab';
-import { WalletTab } from '@/components/dashboard/wallet-tab';
+import DashboardHeader from '@/app/components/dashboard-header';
+import { ClaimsTab } from '@/app/components/dashboard/claims-tab';
+import { RewardsTab } from '@/app/components/dashboard/rewards-tab';
+import { WalletTab } from '@/app/components/dashboard/wallet-tab';
 import { PetProfileTab } from '@/app/components/dashboard/pet-profile-tab';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreditCard, Award, ShieldCheck, User as ProfileIcon } from 'lucide-react';

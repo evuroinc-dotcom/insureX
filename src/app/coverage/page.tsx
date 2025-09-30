@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import DashboardHeader from '@/components/dashboard-header';
+import DashboardHeader from '@/app/components/dashboard-header';
 
 const coveragePlans = [
   {
