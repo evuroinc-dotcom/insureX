@@ -1,49 +1,28 @@
-import { cn } from "@/lib/utils";
-import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import React from 'react';
+import { cn } from '@/lib/utils';
+import { Badge } from '@/components/ui/badge';
 
-type Status = "processing" | "verified" | "paid" | "denied";
+type ClaimStatusProps = {
+  status: 'paid' | 'verified' | 'processing' | 'denied';
+};
 
-const STEPS = [
-  { id: "processing", label: "Processing" },
-  { id: "verified", label: "Verified" },
-  { id: "paid", label: "Paid" },
-];
+const statusStyles: Record<ClaimStatusProps['status'], string> = {
+  paid: 'bg-accent/20 text-accent-foreground border-accent/30 hover:bg-accent/30',
+  verified: 'bg-blue-500/20 text-blue-300 border-blue-500/30 hover:bg-blue-500/30',
+  processing: 'bg-primary/20 text-primary-foreground border-primary/30 hover:bg-primary/30',
+  denied: 'bg-destructive/20 text-destructive-foreground border-destructive/30 hover:bg-destructive/30',
+};
 
-export function ClaimStatus({ status }: { status: Status }) {
-  if (status === "denied") {
-    return (
-      <div className="flex items-center gap-2">
-        <XCircle className="w-4 h-4 text-destructive" />
-        <p className="text-sm font-medium text-destructive">Claim Denied</p>
-      </div>
-    );
-  }
-
-  const currentIndex = STEPS.findIndex(s => s.id === status);
-
+export const ClaimStatus: React.FC<ClaimStatusProps> = ({ status }) => {
   return (
-    <div className="flex items-center gap-x-2 sm:gap-x-4">
-      {STEPS.map((step, index) => (
-        <div key={step.id} className="flex items-center gap-2">
-          <div className="flex items-center justify-center">
-            {currentIndex > index ? (
-              <CheckCircle2 className="w-4 h-4 text-accent" />
-            ) : currentIndex === index ? (
-              <Loader2 className="w-4 h-4 text-primary animate-spin" />
-            ) : (
-              <div className={cn("w-3 h-3 rounded-full bg-muted")} />
-            )}
-          </div>
-          <span
-            className={cn(
-              "text-xs sm:text-sm transition-colors",
-              index <= currentIndex ? "text-foreground" : "text-muted-foreground"
-            )}
-          >
-            {step.label}
-          </span>
-        </div>
-      ))}
-    </div>
+    <Badge
+      variant="outline"
+      className={cn(
+        'px-3 py-1 text-sm font-medium capitalize border',
+        statusStyles[status]
+      )}
+    >
+      {status}
+    </Badge>
   );
-}
+};
