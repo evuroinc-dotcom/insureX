@@ -4,11 +4,56 @@ import { FileUp, ShieldCheck } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { ClaimStatus } from '@/app/components/claim-status';
 
-const claims: {id: string; date: string; amount: string; description: string; status: 'paid' | 'verified' | 'processing' | 'denied'}[] = [
-  { id: 'CLM-001', date: '2023-10-26', amount: '$350.00', description: 'Emergency Vet Visit', status: 'paid' },
-  { id: 'CLM-002', date: '2023-11-15', amount: '$85.50', description: 'Annual Check-up', status: 'verified' },
-  { id: 'CLM-003', date: '2023-11-28', amount: '$120.00', description: 'Medication Refill', status: 'processing' },
-  { id: 'CLM-004', date: '2023-09-10', amount: '$500.00', description: 'Allergy Testing', status: 'denied' },
+const claims: {id: string; date: string; amount: string; description: string; status: 'paid' | 'pending' | 'denied'}[] = [
+  {
+    id: 'CLM-001',
+    date: '2023-10-26',
+    amount: '$350.00',
+    description: 'Emergency Vet Visit',
+    status: 'paid',
+  },
+  {
+    id: 'CLM-002',
+    date: '2023-11-04',
+    amount: '$120.00',
+    description: 'Annual Vaccination',
+    status: 'pending',
+  },
+  {
+    id: 'CLM-003',
+    date: '2023-12-12',
+    amount: '$75.00',
+    description: 'Grooming & Nail Trim',
+    status: 'denied',
+  },
+  {
+    id: 'CLM-004',
+    date: '2024-01-08',
+    amount: '$200.00',
+    description: 'Travel Coverage – Flight Delay',
+    status: 'paid',
+  },
+  {
+    id: 'CLM-005',
+    date: '2024-02-14',
+    amount: '$500.00',
+    description: 'Surgery Co-pay',
+    status: 'pending',
+  },
+  {
+    id: 'CLM-006',
+    date: '2024-03-21',
+    amount: '$60.00',
+    description: 'Behavioral Training Session',
+    status: 'paid',
+  },
+  {
+    id: 'CLM-007',
+    date: '2024-04-10',
+    amount: '$90.00',
+    description: 'Grief Support Activation',
+    status: 'paid',
+  },
 ];
 
 export function ClaimsTab() {
