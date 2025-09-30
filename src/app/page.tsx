@@ -33,15 +33,15 @@ export default function OnboardingPage() {
           <div className="mx-auto p-3 bg-primary rounded-full mb-4 inline-block">
             <PawPrint className="w-8 h-8 text-primary-foreground" />
           </div>
-          <CardTitle className="font-headline text-3xl">Welcome to EvuroDogWalk</CardTitle>
+          <CardTitle className="font-headline text-3xl">Welcome to Pet WealthCare</CardTitle>
           <CardDescription className="text-lg text-muted-foreground">
-            Let&apos;s get your pup protected.
+            Protect their joy. Reward your care.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="dogName" className="text-base">What&apos;s your dog&apos;s name?</Label>
+              <Label htmlFor="dogName" className="text-base">Let's start with your pet's name</Label>
               <Input
                 id="dogName"
                 type="text"
@@ -53,7 +53,7 @@ export default function OnboardingPage() {
               />
             </div>
             <Button type="submit" size="lg" className="w-full text-lg py-7 font-bold">
-              Let&apos;s Go!
+              Begin Coverage
             </Button>
           </form>
           <div className="mt-6 text-center">
