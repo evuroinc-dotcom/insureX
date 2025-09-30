@@ -1,38 +1,68 @@
-import Image from 'next/image';
+
+'use client';
+
+import { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { PawPrint } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Icons } from '@/app/components/icons';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
 
 export default function OnboardingPage() {
-  const heroImage = PlaceHolderImages.find((img) => img.id === 'hero-dog');
+  const [dogName, setDogName] = useState('');
+  const router = useRouter();
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (dogName.trim()) {
+      localStorage.setItem('dogName', dogName);
+      router.push('/coverage');
+    }
+  };
 
   return (
-    <main className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden">
-      {heroImage && (
-        <Image
-          src={heroImage.imageUrl}
-          alt={heroImage.description}
-          fill
-          className="object-cover"
-          data-ai-hint={heroImage.imageHint}
-          priority
-        />
-      )}
-      <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
-      <div className="relative z-10 flex flex-col items-center text-center text-primary-foreground p-4">
-        <Icons.GlowingShield className="h-24 w-24 text-primary mb-6" />
-        
-        <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 max-w-2xl leading-tight">
-          Protect your pup. Earn while you walk.
-        </h1>
-        <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-md">
-          Join EvuroDogWalk x InsureChime for smart pet coverage that rewards you.
-        </p>
-        <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 text-lg py-7 px-10 rounded-full font-bold">
-          <Link href="/coverage">Get Smart Pet Coverage</Link>
-        </Button>
-      </div>
+    <main className="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-4">
+      <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-primary/10" />
+      <PawPrint className="absolute -top-10 -left-10 w-48 h-48 text-primary/10 opacity-50 -rotate-12" />
+      <PawPrint className="absolute -bottom-20 -right-10 w-64 h-64 text-primary/10 opacity-50 rotate-12" />
+
+      <Card className="relative z-10 w-full max-w-md shadow-2xl backdrop-blur-sm bg-card/80">
+        <CardHeader className="text-center">
+          <div className="mx-auto p-3 bg-primary rounded-full mb-4 inline-block">
+            <PawPrint className="w-8 h-8 text-primary-foreground" />
+          </div>
+          <CardTitle className="font-headline text-3xl">Welcome to EvuroDogWalk</CardTitle>
+          <CardDescription className="text-lg text-muted-foreground">
+            Let&apos;s get your pup protected.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="dogName" className="text-base">What&apos;s your dog&apos;s name?</Label>
+              <Input
+                id="dogName"
+                type="text"
+                placeholder="e.g. Sparky"
+                value={dogName}
+                onChange={(e) => setDogName(e.target.value)}
+                className="h-12 text-lg"
+                required
+              />
+            </div>
+            <Button type="submit" size="lg" className="w-full text-lg py-7 font-bold">
+              Let&apos;s Go!
+            </Button>
+          </form>
+          <div className="mt-6 text-center">
+             <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                I already have an account
+              </Link>
+          </div>
+        </CardContent>
+      </Card>
     </main>
   );
 }
