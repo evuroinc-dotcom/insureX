@@ -21,11 +21,16 @@ export function PetProfileTab() {
   const [milestone, setMilestone] = useState('');
   const [photos, setPhotos] = useState<string[]>([]);
   const { toast } = useToast();
+  
+  const defaultDogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
+  const [profileImage, setProfileImage] = useState<string | undefined>(defaultDogProfileImage?.imageUrl);
+
 
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const profileFileInputRef = useRef<HTMLInputElement>(null);
+  const galleryFileInputRef = useRef<HTMLInputElement>(null);
 
   const dogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
 
@@ -70,7 +75,7 @@ export function PetProfileTab() {
     });
   }
   
-  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleGalleryUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
       const newPhotos: string[] = [];
@@ -80,6 +85,18 @@ export function PetProfileTab() {
       setPhotos(prevPhotos => [...prevPhotos, ...newPhotos]);
     }
   };
+
+  const handleProfileImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      setProfileImage(URL.createObjectURL(file));
+      toast({
+        title: "Profile Photo Updated!",
+        description: "Your pet's new look is saved.",
+      });
+    }
+  };
+
 
   const takePicture = () => {
     if (videoRef.current && canvasRef.current) {
@@ -110,14 +127,22 @@ export function PetProfileTab() {
                     <div className="flex items-center gap-4">
                         <div 
                           className="relative w-12 h-12 p-1 bg-primary/10 rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors"
-                          onClick={() => fileInputRef.current?.click()}
+                          onClick={() => profileFileInputRef.current?.click()}
                         >
-                           {dogProfileImage ? (
-                                <Image src={dogProfileImage.imageUrl} alt="Dog Profile" width={40} height={40} className="rounded-full object-cover" />
+                           {profileImage ? (
+                                <Image src={profileImage} alt="Dog Profile" width={40} height={40} className="rounded-full object-cover aspect-square" />
                            ) : (
                                 <Dog className="w-6 h-6 text-primary" />
                            )}
+                           
                         </div>
+                        <input
+                            ref={profileFileInputRef}
+                            type="file"
+                            className="hidden"
+                            onChange={handleProfileImageUpload}
+                            accept="image/*"
+                        />
                         <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
                     </div>
                     <CardDescription>Upload photos, vet records, and log milestones.</CardDescription>
@@ -174,16 +199,16 @@ export function PetProfileTab() {
                         </div>
                         <div 
                             className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-8 text-center h-full cursor-pointer"
-                            onClick={() => fileInputRef.current?.click()}
+                            onClick={() => galleryFileInputRef.current?.click()}
                         >
                             <Upload className="w-10 h-10 text-muted-foreground" />
                             <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
                             <input
-                                ref={fileInputRef}
+                                ref={galleryFileInputRef}
                                 type="file"
                                 multiple
                                 className="hidden"
-                                onChange={handleFileUpload}
+                                onChange={handleGalleryUpload}
                                 accept="image/*,.pdf,.doc,.docx"
                             />
                             <Button variant="secondary">Upload Files</Button>
