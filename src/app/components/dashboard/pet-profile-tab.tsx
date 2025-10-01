@@ -9,6 +9,7 @@ import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calenda
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const milestones = [
     { id: 1, icon: Gift, text: "Birthday Party", date: "2023-11-20" },
@@ -25,6 +26,9 @@ export function PetProfileTab() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const dogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
+
 
   useEffect(() => {
     const name = localStorage.getItem('dogName') || 'Your Pup';
@@ -112,7 +116,7 @@ export function PetProfileTab() {
                     <CardDescription>Upload photos, vet records, and log milestones.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Image src="https://picsum.photos/seed/buddy/600/400" alt="Dog profile picture" width={600} height={400} className="rounded-lg mb-4" data-ai-hint="dog portrait" />
+                    {dogProfileImage && <Image src={dogProfileImage.imageUrl} alt={dogProfileImage.description} width={600} height={400} className="rounded-lg mb-4" data-ai-hint={dogProfileImage.imageHint} />}
                     <p className="text-center text-sm text-muted-foreground">This is the beginning of {dogName}'s beautiful story.</p>
                 </CardContent>
             </Card>
