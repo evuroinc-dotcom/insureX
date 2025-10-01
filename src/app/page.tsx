@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
+import { Logo } from './components/logo';
 
 export default function OnboardingPage() {
   const [dogName, setDogName] = useState('');
@@ -31,7 +32,7 @@ export default function OnboardingPage() {
       <Card className="relative z-10 w-full max-w-md shadow-2xl backdrop-blur-sm bg-card/80">
         <CardHeader className="text-center">
           <div className="mx-auto p-3 bg-primary rounded-full mb-4 inline-block">
-            <PawPrint className="w-8 h-8 text-primary-foreground" />
+            <Logo className="w-8 h-8 text-primary-foreground" />
           </div>
           <CardTitle className="font-headline text-3xl">Welcome to InsureChime Pets</CardTitle>
           <CardDescription className="text-lg text-muted-foreground">

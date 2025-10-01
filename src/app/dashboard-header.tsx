@@ -2,9 +2,9 @@
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Dog } from "lucide-react";
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Logo } from "./components/logo";
 
 export default function DashboardHeader() {
   const [dogName, setDogName] = useState<string | null>(null);
@@ -17,7 +17,7 @@ export default function DashboardHeader() {
     <header className="flex items-center justify-between p-4 border-b bg-card">
       <Link href="/" className="flex items-center gap-3 group">
         <div className="p-2 bg-primary rounded-lg">
-          <Dog className="w-6 h-6 text-primary-foreground" />
+          <Logo className="w-6 h-6 text-primary-foreground" />
         </div>
         <div className="flex flex-col">
           <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
