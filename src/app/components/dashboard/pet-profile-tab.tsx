@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar } from 'lucide-react';
+import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -105,7 +105,7 @@ export function PetProfileTab() {
                 <CardHeader>
                     <div className="flex items-center gap-4">
                         <div className="p-3 bg-primary/10 rounded-full">
-                           <PawPrint className="w-6 h-6 text-primary" />
+                           <Dog className="w-6 h-6 text-primary" />
                         </div>
                         <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
                     </div>
