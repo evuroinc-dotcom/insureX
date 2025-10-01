@@ -33,7 +33,7 @@ export default function OnboardingPage() {
           <div className="mx-auto p-3 bg-primary rounded-full mb-4 inline-block">
             <PawPrint className="w-8 h-8 text-primary-foreground" />
           </div>
-          <CardTitle className="font-headline text-3xl">Welcome to Pet WealthCare</CardTitle>
+          <CardTitle className="font-headline text-3xl">Welcome to InsureChime Pets</CardTitle>
           <CardDescription className="text-lg text-muted-foreground">
             Protect their joy. Reward your care.
           </CardDescription>

@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'EVUROPET INSURANCE COVERAGE',
+  title: 'EVUROPET INSURANCE COVERAGE | InsureChime Pets',
   description: 'Protect your pup. Earn while you walk.',
 };
 

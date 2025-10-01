@@ -23,9 +23,7 @@ export default function DashboardHeader() {
           <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
             EVUROPET INSURANCE COVERAGE
           </h1>
-          {dogName && (
-             <p className="text-sm text-muted-foreground -mt-1">{dogName}'s Dashboard</p>
-          )}
+          <p className="text-xs text-muted-foreground -mt-1">Also known as InsureChime Pets</p>
         </div>
       </Link>
       <Avatar>
