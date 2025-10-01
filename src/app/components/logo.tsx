@@ -7,18 +7,15 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         className={cn("w-6 h-6", className)}
         {...props}
     >
-        <path d="M12.62 3.18 10.5 5.24a2 2 0 0 1-2.79.12L5.24 3.18a2 2 0 0 0-2.82.13L1.13 4.6a2 2 0 0 0-.13 2.82L3 9.88a2 2 0 0 0 2.83.13l2.47-2.16" />
-        <path d="M11.38 20.82 13.5 18.76a2 2 0 0 1 2.79-.12l2.47 2.18a2 2 0 0 0 2.82-.13l1.29-1.29a2 2 0 0 0 .13-2.82L18 14.12a2 2 0 0 0-2.83-.13l-2.47 2.16" />
-        <path d="m9 9 6 6" />
-        <path d="M9 15c-1-1-4-1-4-4" />
-        <path d="M15 9c1 1 4 1 4 4" />
-        <path d="M14 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
-        <path d="M10 18a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="hsl(var(--primary))" stroke="none" />
+        <path d="M12 7c-1.5 0-2.5 1.5-2.5 3s1 3 2.5 3 2.5-1.5 2.5-3-1-3-2.5-3z" fill="black" />
+        <path d="M8 14s-1.5 1.5-1.5 3h11c0-1.5-1.5-3-1.5-3" stroke="black" strokeWidth="1.5" />
+        <path d="M8.5 9.5C9.5 8 11 7 12 7s2.5 1 3.5 2.5" fill="none" stroke="hsl(var(--primary-foreground))" strokeWidth="1" />
     </svg>
 );
