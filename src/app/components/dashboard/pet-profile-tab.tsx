@@ -108,7 +108,10 @@ export function PetProfileTab() {
             <Card>
                 <CardHeader>
                     <div className="flex items-center gap-4">
-                        <div className="relative w-12 h-12 p-1 bg-primary/10 rounded-full flex items-center justify-center">
+                        <div 
+                          className="relative w-12 h-12 p-1 bg-primary/10 rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors"
+                          onClick={() => fileInputRef.current?.click()}
+                        >
                            {dogProfileImage ? (
                                 <Image src={dogProfileImage.imageUrl} alt="Dog Profile" width={40} height={40} className="rounded-full object-cover" />
                            ) : (
