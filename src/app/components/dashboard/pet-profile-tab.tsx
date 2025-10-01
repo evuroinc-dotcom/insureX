@@ -108,8 +108,12 @@ export function PetProfileTab() {
             <Card>
                 <CardHeader>
                     <div className="flex items-center gap-4">
-                        <div className="p-3 bg-primary/10 rounded-full">
-                           <Dog className="w-6 h-6 text-primary" />
+                        <div className="relative w-12 h-12 p-1 bg-primary/10 rounded-full flex items-center justify-center">
+                           {dogProfileImage ? (
+                                <Image src={dogProfileImage.imageUrl} alt="Dog Profile" width={40} height={40} className="rounded-full object-cover" />
+                           ) : (
+                                <Dog className="w-6 h-6 text-primary" />
+                           )}
                         </div>
                         <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
                     </div>
