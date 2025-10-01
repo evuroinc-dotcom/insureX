@@ -9,7 +9,8 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
         className={cn("w-auto h-auto", className)}
         {...props}
     >
-        {/* Background - Using transparent background to fit in the app */}
+        {/* Background */}
+        <rect width="200" height="200" fill="white"/>
         
         {/* Dog Head (Split Blue/Black) */}
         <path d="M50,50 C40,30 80,30 70,50 Q60,70 50,50" fill="hsl(var(--primary))"/>
