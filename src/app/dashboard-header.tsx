@@ -21,7 +21,7 @@ export default function DashboardHeader() {
         </div>
         <div className="flex flex-col">
           <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
-            EvuroDogWalk
+            EVUROPET INSURANCE COVERAGE
           </h1>
           {dogName && (
              <p className="text-sm text-muted-foreground -mt-1">{dogName}'s Dashboard</p>

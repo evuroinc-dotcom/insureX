@@ -10,7 +10,7 @@ export default function DashboardHeader() {
           <Dog className="w-6 h-6 text-primary-foreground" />
         </div>
         <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
-          EvuroDogWalk
+          EVUROPET INSURANCE COVERAGE
         </h1>
       </Link>
       <Avatar>
