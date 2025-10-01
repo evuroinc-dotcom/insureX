@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog } from 'lucide-react';
+import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog, Video, VideoOff } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -27,10 +27,12 @@ export function PetProfileTab() {
 
 
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [isCameraOn, setIsCameraOn] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const profileFileInputRef = useRef<HTMLInputElement>(null);
   const galleryFileInputRef = useRef<HTMLInputElement>(null);
+  const streamRef = useRef<MediaStream | null>(null);
 
   const dogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
 
@@ -39,30 +41,51 @@ export function PetProfileTab() {
     const name = localStorage.getItem('dogName') || 'Your Pup';
     setDogName(name);
 
-    const getCameraPermission = async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setHasCameraPermission(false);
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-        setHasCameraPermission(true);
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-        }
-         // Stop stream tracks when component unmounts
-        return () => {
-            stream.getTracks().forEach(track => track.stop());
-        };
-      } catch (error) {
-        console.error('Error accessing camera:', error);
-        setHasCameraPermission(false);
-      }
-    };
-
-    getCameraPermission();
-
+    return () => {
+        stopCamera();
+    }
   }, []);
+
+  const startCamera = async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setHasCameraPermission(false);
+      toast({
+          variant: "destructive",
+          title: "Camera Not Supported",
+          description: "Your browser does not support camera access.",
+      });
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      streamRef.current = stream;
+      setHasCameraPermission(true);
+      setIsCameraOn(true);
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+      }
+    } catch (error) {
+      console.error('Error accessing camera:', error);
+      setHasCameraPermission(false);
+       toast({
+          variant: "destructive",
+          title: "Camera Access Denied",
+          description: "Please enable camera permissions in your browser settings.",
+      });
+    }
+  };
+
+  const stopCamera = () => {
+      if (streamRef.current) {
+          streamRef.current.getTracks().forEach(track => track.stop());
+          streamRef.current = null;
+      }
+      if(videoRef.current) {
+          videoRef.current.srcObject = null;
+      }
+      setIsCameraOn(false);
+  }
+
 
   const handleAddMilestone = () => {
     if (milestone.trim() === '') return;
@@ -99,7 +122,7 @@ export function PetProfileTab() {
 
 
   const takePicture = () => {
-    if (videoRef.current && canvasRef.current) {
+    if (videoRef.current && canvasRef.current && isCameraOn) {
       const context = canvasRef.current.getContext('2d');
       if (context) {
         const video = videoRef.current;
@@ -183,17 +206,36 @@ export function PetProfileTab() {
                 <CardContent className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                        <div className="space-y-4">
-                           <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+                           <div className="relative">
+                                <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
+                                {!isCameraOn && (
+                                    <div className="absolute inset-0 flex items-center justify-center bg-muted/80 rounded-md">
+                                        <Camera className="w-16 h-16 text-muted-foreground/50" />
+                                    </div>
+                                )}
+                           </div>
+                           
                            {hasCameraPermission === false && (
                                 <Alert variant="destructive">
                                     <Camera className="h-4 w-4" />
                                     <AlertTitle>Camera Access Required</AlertTitle>
                                     <AlertDescription>
-                                        Please allow camera access to use this feature.
+                                        Please allow camera access in your browser settings to use this feature.
                                     </AlertDescription>
                                 </Alert>
                            )}
-                           <Button onClick={takePicture} disabled={!hasCameraPermission} className="w-full">
+                           <div className="flex gap-2">
+                            {!isCameraOn ? (
+                                <Button onClick={startCamera} className="w-full">
+                                    <Video className="mr-2" /> Start Camera
+                                </Button>
+                            ) : (
+                                <Button onClick={stopCamera} variant="outline" className="w-full">
+                                    <VideoOff className="mr-2" /> Stop Camera
+                                </Button>
+                            )}
+                           </div>
+                           <Button onClick={takePicture} disabled={!isCameraOn} className="w-full">
                                <Camera className="mr-2" /> Take Picture
                            </Button>
                         </div>
@@ -227,7 +269,7 @@ export function PetProfileTab() {
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                          {photos.map((photo, index) => (
                              <div key={index} className="relative aspect-square">
-                                <Image src={photo} alt={`Photo ${index + 1}`} layout="fill" objectFit="cover" className="rounded-md" />
+                                <Image src={photo} alt={`Photo ${index + 1}`} fill objectFit="cover" className="rounded-md" />
                              </div>
                          ))}
                          {photos.length === 0 && (
@@ -261,3 +303,5 @@ export function PetProfileTab() {
     </div>
   );
 }
+
+    
