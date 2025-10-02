@@ -1,5 +1,5 @@
 
-import { Home, ShieldCheck, Users } from 'lucide-react';
+import { Home, ShieldCheck, Users, Settings, Mail, Megaphone, MapPin, Building } from 'lucide-react';
 import Link from 'next/link';
 import {
   Sidebar,
@@ -13,7 +13,7 @@ import {
   SidebarTrigger,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import DashboardHeader from '../components/dashboard-header';
+import DashboardHeader from './components/admin-header';
 
 export default function AdminLayout({
   children,
@@ -33,26 +33,58 @@ export default function AdminLayout({
               </SidebarHeader>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Dashboard">
+                  <SidebarMenuButton asChild tooltip="Live Activity">
                     <Link href="/admin">
-                      <Home />
-                      <span>Dashboard</span>
+                      <MapPin />
+                      <span>Live Activity</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Users">
+                  <SidebarMenuButton asChild tooltip="Walker Profiles">
                     <Link href="/admin/users">
-                      <Users />
-                      <span>Users</span>
+                      <Building />
+                      <span>Walker Profiles</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Claims">
+                  <SidebarMenuButton asChild tooltip="Safety API">
                     <Link href="/admin/claims">
                       <ShieldCheck />
-                      <span>Claims</span>
+                      <span>Safety API</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Public Feed">
+                    <Link href="/admin">
+                      <Megaphone />
+                      <span>Public Feed</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="User Directory">
+                    <Link href="/admin/users">
+                      <Users />
+                      <span>User Directory</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Email Branding">
+                    <Link href="/admin">
+                      <Mail />
+                      <span>Email Branding</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Admin Settings">
+                    <Link href="/admin">
+                      <Settings />
+                      <span>Admin Settings</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -63,7 +95,7 @@ export default function AdminLayout({
             </SidebarFooter>
           </Sidebar>
           <SidebarInset>
-            <main className="flex-1 p-4 sm:p-6 md:p-8">{children}</main>
+            <main className="flex-1 p-4 sm:p-6 md:p-8 bg-muted/30">{children}</main>
           </SidebarInset>
         </div>
       </div>

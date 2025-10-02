@@ -1,69 +1,77 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { DollarSign, ShieldCheck, Users } from 'lucide-react';
 
-const stats = [
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, MapPin, Building, ShieldCheck, Megaphone, Users, Mail, Settings } from 'lucide-react';
+import Link from 'next/link';
+
+const features = [
   {
-    title: "Total Revenue",
-    value: "$12,450",
-    change: "+12% from last month",
-    icon: DollarSign,
+    icon: MapPin,
+    title: 'Live Activity Feed',
+    description: 'Monitor ongoing walks and safety alerts in real-time.',
+    href: '/admin',
   },
   {
-    title: "Active Users",
-    value: "342",
-    change: "+5 new this month",
-    icon: Users,
+    icon: Building,
+    title: 'Walker Profiles',
+    description: 'Review and manage your dog walkers.',
+    href: '/admin/users',
   },
   {
-    title: "Pending Claims",
-    value: "12",
-    change: "3 awaiting review",
     icon: ShieldCheck,
+    title: 'Safety API Status',
+    description: 'Check the hardware API status and emergency protocol.',
+    href: '/admin/claims',
+  },
+  {
+    icon: Megaphone,
+    title: 'Public Feed Control',
+    description: 'Manage public tips, promotions, and safety notices.',
+    href: '/admin',
+  },
+  {
+    icon: Users,
+    title: 'User Directory',
+    description: 'View and manage walkers, residents, and admins.',
+    href: '/admin/users',
+  },
+  {
+    icon: Mail,
+    title: 'Email Branding',
+    description: 'Customize email campaigns and alerts.',
+    href: '/admin',
+  },
+  {
+    icon: Settings,
+    title: 'Admin Settings',
+    description: 'Manage roles, credentials, and platform settings.',
+    href: '/admin',
   },
 ];
-
 
 export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
-        <div>
-            <h1 className="text-3xl font-bold font-headline">Admin Dashboard</h1>
-            <p className="text-muted-foreground">Welcome back, Administrator.</p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {stats.map(stat => (
-                <Card key={stat.title}>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">{stat.title}</CardTitle>
-                        <stat.icon className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{stat.value}</div>
-                        <p className="text-xs text-muted-foreground">{stat.change}</p>
-                    </CardContent>
-                </Card>
-            ))}
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Recent Claims</CardTitle>
-                    <CardDescription>A list of the most recent claims submitted.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground text-center py-8">Claim history will be displayed here.</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle>New Users</CardTitle>
-                    <CardDescription>Recently registered users.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <p className="text-muted-foreground text-center py-8">New user information will be displayed here.</p>
-                </CardContent>
-            </Card>
-        </div>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {features.map((feature) => (
+          <Card key={feature.title} className="bg-card hover:border-primary/50 transition-all group">
+            <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
+               <div className="p-3 rounded-lg bg-primary/10">
+                 <feature.icon className="h-6 w-6 text-primary" />
+               </div>
+               <CardTitle className="font-bold text-lg text-card-foreground">{feature.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="relative">
+              <p className="text-sm text-muted-foreground pr-8">{feature.description}</p>
+              <Button asChild variant="ghost" size="icon" className="absolute right-2 bottom-0 text-muted-foreground group-hover:text-primary transition-colors">
+                  <Link href={feature.href}>
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
     </div>
   );
 }
