@@ -16,12 +16,6 @@ export default function DashboardHeader() {
         </h1>
       </Link>
       <div className="flex items-center gap-4">
-        <Button variant="outline" size="sm" asChild>
-          <Link href="/admin">
-            <Shield className="w-4 h-4 mr-2" />
-            Admin Panel
-          </Link>
-        </Button>
         <Avatar>
           <AvatarImage src="https://picsum.photos/seed/user/40/40" alt="User Avatar" data-ai-hint="person face" />
           <AvatarFallback>U</AvatarFallback>
