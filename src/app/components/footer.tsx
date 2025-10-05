@@ -1,38 +1,133 @@
+import React from 'react';
 import Link from 'next/link';
-import { Logo } from './logo';
-
-const footerLinks = [
-  { href: '#', label: 'Privacy Policy' },
-  { href: '#', label: 'Terms of Service' },
-  { href: '#', label: 'Contact Us' },
-];
+import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, PawPrint } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="w-full bg-card/50 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary rounded-lg">
-                <Logo className="w-6 h-6 text-primary-foreground" />
+    <footer className="bg-gray-900 text-gray-300">
+      {/* Main Footer */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div>
+            <div className="flex items-center space-x-3 mb-4">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+                <PawPrint className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
+                  EVURO
+                </h3>
+                <p className="text-xs text-gray-400">Pet Insurance</p>
+              </div>
             </div>
-            <div className="flex flex-col">
-              <h1 className="text-lg font-bold font-headline text-foreground">
-                EVUROPET INSURANCE COVERAGE
-              </h1>
-              <p className="text-xs text-muted-foreground -mt-1">Also known as InsureChime Pets</p>
+            <p className="text-sm text-gray-400 mb-4">
+              Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
+            </p>
+            <div className="flex space-x-3">
+              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+                <Twitter className="w-4 h-4" />
+              </a>
+              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+                <Linkedin className="w-4 h-4" />
+              </a>
             </div>
           </div>
-          <nav className="flex gap-4 sm:gap-6">
-            {footerLinks.map((link) => (
-              <Link key={link.label} href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+
+          {/* Products */}
+          <div>
+            <h4 className="text-white font-semibold mb-4">Products</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="#" className="hover:text-purple-400 transition">Dog Insurance</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Cat Insurance</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Exotic Pets</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Wellness Plans</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Accident Coverage</Link></li>
+              <li><Link href="/coverage" className="hover:text-purple-400 transition">Compare Plans</Link></li>
+            </ul>
+          </div>
+
+          {/* Resources */}
+          <div>
+            <h4 className="text-white font-semibold mb-4">Resources</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="#" className="hover:text-purple-400 transition">Help Center</Link></li>
+              <li><Link href="/dashboard" className="hover:text-purple-400 transition">File a Claim</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Pet Care Blog</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">FAQs</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Terms of Service</Link></li>
+              <li><Link href="#" className="hover:text-purple-400 transition">Privacy Policy</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="text-white font-semibold mb-4">Get in Touch</h4>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-start">
+                <Phone className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                <div>
+                  <p className="text-white font-medium">Customer Support</p>
+                  <a href="tel:+14108009258" className="hover:text-purple-400 transition">(410) 800-9258</a>
+                  <p className="text-xs text-gray-500 mt-1">Mon-Fri 8AM-8PM</p>
+                </div>
+              </li>
+              <li className="flex items-start">
+                <Mail className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                <div>
+                  <p className="text-white font-medium">Email Support</p>
+                  <a href="mailto:evuro@evurodog.com" className="hover:text-purple-400 transition">evuro@evurodog.com</a>
+                </div>
+              </li>
+              <li className="flex items-start">
+                <MapPin className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                <div>
+                  <p className="text-white font-medium">Office</p>
+                  <p className="text-gray-400">414 Light Street, Suite #104</p>
+                  <p className="text-gray-400">Baltimore, MD 21230</p>
+                </div>
+              </li>
+            </ul>
+          </div>
         </div>
-        <div className="mt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} EvuroPet Insurance. All rights reserved.</p>
+
+        {/* Newsletter */}
+        <div className="mt-12 pt-8 border-t border-gray-800">
+          <div className="max-w-md mx-auto text-center">
+            <h4 className="text-white font-semibold mb-2">Stay Updated</h4>
+            <p className="text-sm text-gray-400 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+              />
+              <button className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:shadow-lg transition font-medium">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+            <p>© 2024 Evuro Pet Insurance. All rights reserved.</p>
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              <Link href="#" className="hover:text-purple-400 transition">Privacy</Link>
+              <Link href="#" className="hover:text-purple-400 transition">Terms</Link>
+              <Link href="#" className="hover:text-purple-400 transition">Cookies</Link>
+              <Link href="#" className="hover:text-purple-400 transition">Sitemap</Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

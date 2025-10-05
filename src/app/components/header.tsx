@@ -1,28 +1,127 @@
+'use client';
+
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Logo } from './logo';
-import { Button } from '@/components/ui/button';
+import { Phone, Mail, Menu, X, PawPrint, User, Bell } from 'lucide-react';
 
 export function Header() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <header className="w-full bg-transparent p-4 absolute top-0 z-20">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-         <Link href="/" className="flex items-center gap-3 group">
-            <div className="p-2 bg-primary rounded-lg">
-                <Logo className="w-6 h-6 text-primary-foreground" />
+    <header className="sticky top-0 z-50 bg-card shadow-md">
+      {/* Top Bar */}
+      <div className="bg-gradient-to-r from-purple-600 to-purple-700 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center py-2 text-sm">
+            <div className="flex items-center space-x-4">
+              <a href="tel:+14108009258" className="flex items-center hover:text-purple-200 transition">
+                <Phone className="w-3 h-3 mr-1" />
+                <span className="hidden sm:inline">(410) 800-9258</span>
+              </a>
+              <a href="mailto:evuro@evurodog.com" className="flex items-center hover:text-purple-200 transition">
+                <Mail className="w-3 h-3 mr-1" />
+                <span className="hidden sm:inline">evuro@evurodog.com</span>
+              </a>
             </div>
-            <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
-                InsureChime Pets
-            </h1>
-        </Link>
-        <nav className="flex items-center gap-4">
-            <Button asChild variant="ghost">
-                <Link href="/coverage">Coverage</Link>
-            </Button>
-            <Button asChild>
-                <Link href="/dashboard">Login</Link>
-            </Button>
-        </nav>
+            <div className="flex items-center space-x-3">
+              <span className="text-xs hidden md:inline">🐾 Trusted by 50,000+ pet parents</span>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Main Navigation */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+                <PawPrint className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-purple-800 bg-clip-text text-transparent">
+                  EVURO
+                </h1>
+                <p className="text-xs text-muted-foreground -mt-1 font-medium">Pet Insurance</p>
+              </div>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <Link href="/coverage" className="text-foreground hover:text-purple-600 font-medium transition">
+              Coverage
+            </Link>
+            <Link href="/dashboard#rewards" className="text-foreground hover:text-purple-600 font-medium transition">
+              Rewards
+            </Link>
+            <Link href="/dashboard#claims" className="text-foreground hover:text-purple-600 font-medium transition">
+              Claims
+            </Link>
+            <Link href="/dashboard#wallet" className="text-foreground hover:text-purple-600 font-medium transition">
+              Wallet
+            </Link>
+            <Link href="#" className="text-foreground hover:text-purple-600 font-medium transition">
+              About
+            </Link>
+          </nav>
+
+          {/* Action Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <button className="p-2 text-muted-foreground hover:text-purple-600 transition relative">
+              <Bell className="w-5 h-5" />
+              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+            </button>
+            <Link href="/dashboard" className="px-4 py-2 text-purple-600 hover:text-purple-700 font-medium transition flex items-center">
+              <User className="w-4 h-4 mr-2" />
+              Login
+            </Link>
+            <Link href="/coverage" className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
+              Get Started
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-muted-foreground hover:text-purple-600"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-card border-t">
+          <div className="px-4 py-4 space-y-3">
+            <Link href="/coverage" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              Coverage
+            </Link>
+            <Link href="/dashboard#rewards" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              Rewards
+            </Link>
+            <Link href="/dashboard#claims" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              Claims
+            </Link>
+            <Link href="/dashboard#wallet" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              Wallet
+            </Link>
+            <Link href="#" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              About
+            </Link>
+            <div className="pt-3 border-t space-y-2">
+              <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-purple-600 border border-purple-600 rounded-lg font-medium">
+                Login
+              </Link>
+              <Link href="/coverage" className="w-full text-center block px-4 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg font-medium">
+                Get Started
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
