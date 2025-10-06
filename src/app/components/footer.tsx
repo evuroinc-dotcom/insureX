@@ -61,7 +61,7 @@ export function Footer() {
               <li><Link href="/dashboard" className="hover:text-purple-400 transition">File a Claim</Link></li>
               <li><Link href="#" className="hover:text-purple-400 transition">Pet Care Blog</Link></li>
               <li><Link href="#" className="hover:text-purple-400 transition">FAQs</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Terms of Service</Link></li>
+              <li><Link href="/terms" className="hover:text-purple-400 transition">Terms of Service</Link></li>
               <li><Link href="#" className="hover:text-purple-400 transition">Privacy Policy</Link></li>
             </ul>
           </div>
@@ -123,7 +123,7 @@ export function Footer() {
             <p>© 2024 Evuro Pet Insurance. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="#" className="hover:text-purple-400 transition">Privacy</Link>
-              <Link href="#" className="hover:text-purple-400 transition">Terms</Link>
+              <Link href="/terms" className="hover:text-purple-400 transition">Terms</Link>
               <Link href="#" className="hover:text-purple-400 transition">Cookies</Link>
               <Link href="#" className="hover:text-purple-400 transition">Sitemap</Link>
             </div>
