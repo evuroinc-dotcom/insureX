@@ -44,12 +44,13 @@ export function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="#" className="hover:text-purple-400 transition">Dog Insurance</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Cat Insurance</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Exotic Pets</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Wellness Plans</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Accident Coverage</Link></li>
-              <li><Link href="/coverage" className="hover:text-purple-400 transition">Compare Plans</Link></li>
+              <li><Link href="/dog-insurance" className="hover:text-purple-400 transition">Dog Insurance</Link></li>
+              <li><Link href="/cat-insurance" className="hover:text-purple-400 transition">Cat Insurance</Link></li>
+              <li><Link href="/multi-pet-insurance" className="hover:text-purple-400 transition">Multi-Pet Plans</Link></li>
+              <li><Link href="/wellness-coverage" className="hover:text-purple-400 transition">Wellness Add-Ons</Link></li>
+              <li><Link href="/puppy-kitten-insurance" className="hover:text-purple-400 transition">Puppy & Kitten Insurance</Link></li>
+              <li><Link href="/senior-pet-insurance" className="hover:text-purple-400 transition">Senior Pet Insurance</Link></li>
+              <li><Link href="/compare-plans" className="hover:text-purple-400 transition">Compare Plans</Link></li>
             </ul>
           </div>
 
