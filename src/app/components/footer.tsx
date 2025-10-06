@@ -58,7 +58,7 @@ export function Footer() {
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="#" className="hover:text-purple-400 transition">Help Center</Link></li>
-              <li><Link href="/dashboard" className="hover:text-purple-400 transition">File a Claim</Link></li>
+              <li><Link href="/dashboard#claims" className="hover:text-purple-400 transition">File a Claim</Link></li>
               <li><Link href="#" className="hover:text-purple-400 transition">Pet Care Blog</Link></li>
               <li><Link href="#" className="hover:text-purple-400 transition">FAQs</Link></li>
               <li><Link href="/terms" className="hover:text-purple-400 transition">Terms of Service</Link></li>

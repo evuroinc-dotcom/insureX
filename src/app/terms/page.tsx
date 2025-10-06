@@ -243,16 +243,18 @@ export default function TermsOfServicePage() {
             <p>If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.</p>
 
             <h2 id="contact">20. Contact</h2>
-            <p>For questions, support, or policy assistance, contact:</p>
+            <p>
+              For questions, support, or policy assistance, contact:
+            </p>
             <p>
               <strong>EvuroPet Insurance</strong><br />
               Parent Company: Evuro Inc
             </p>
             <p>
-              📧 Email: support@evuropet.com | claims@evuropet.com<br />
+              📧 Email: support@evurodog.com | claims@evuropet.com<br />
               🌐 Website: www.evurodog.com<br />
               📍 Address: 414 Light Street, Baltimore, MD 21230<br />
-              📞 Phone: Available on our website
+              📞 Phone: (410) 800-9258
             </p>
             <p className="font-bold">Powered by EVURO ©2025</p>
 
