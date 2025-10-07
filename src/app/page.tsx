@@ -28,7 +28,7 @@ export default function Home() {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
             <Button asChild size="lg" className="bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
-              <Link href="/dashboard#claims">
+              <Link href="/claims/file">
                 File a Claim
               </Link>
             </Button>
