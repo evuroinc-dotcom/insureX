@@ -1,72 +1,60 @@
+
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { PawPrint } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
 import { Logo } from './components/logo';
 import { Header } from './components/header';
 import { Footer } from './components/footer';
 
-export default function OnboardingPage() {
-  const [dogName, setDogName] = useState('');
-  const router = useRouter();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (dogName.trim()) {
-      localStorage.setItem('dogName', dogName);
-      router.push('/coverage');
-    }
-  };
-
+export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="relative flex flex-1 w-full flex-col items-center justify-center overflow-hidden bg-background p-4">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background/80 to-primary/10" />
-        <PawPrint className="absolute -top-10 -left-10 w-48 h-48 text-primary/10 opacity-50 -rotate-12" />
-        <PawPrint className="absolute -bottom-20 -right-10 w-64 h-64 text-primary/10 opacity-50 rotate-12" />
+      <main className="flex-1 bg-gradient-to-br from-[#fdf6ee] to-[#f5e9d8] text-gray-800">
+        <section className="max-w-4xl mx-auto px-6 py-20 text-center space-y-8">
+          {/* Logo & Hero */}
+          <div className="flex justify-center">
+            <div className="w-32 h-32 p-4 bg-white/50 rounded-full shadow-lg">
+                 <Logo className="text-indigo-600" />
+            </div>
+          </div>
+          <h1 className="text-4xl font-bold tracking-tight">Welcome to Evuro</h1>
+          <p className="text-lg text-gray-600">
+            Empowering pet parents with cinematic care, modular claims, and wallet-first reimbursements.
+          </p>
 
-        <Card className="relative z-10 w-full max-w-md shadow-2xl backdrop-blur-sm bg-card/80">
-          <CardHeader className="text-center">
-            <div className="mx-auto p-3 bg-primary rounded-full mb-4 inline-block">
-              <Logo className="w-8 h-8 text-primary-foreground" />
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
+            <Button asChild size="lg" className="bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+              <Link href="/dashboard#claims">
+                File a Claim
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="bg-white border-indigo-600 text-indigo-600 font-semibold hover:bg-indigo-50 transition">
+              <Link href="/dashboard#claims">
+                Track My Claims
+              </Link>
+            </Button>
+          </div>
+
+          {/* Inline Info Squares */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-12">
+            <div className="bg-white rounded-xl shadow-md p-6 text-left">
+              <h3 className="font-bold text-lg">🧾 Fast Filing</h3>
+              <p className="text-sm text-gray-600 mt-2">Submit vet visit claims in minutes with modular forms and smart uploads.</p>
             </div>
-            <CardTitle className="font-headline text-3xl">Welcome to InsureChime Pets</CardTitle>
-            <CardDescription className="text-lg text-muted-foreground">
-              Protect their joy. Reward your care.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="dogName" className="text-base">Let's start with your pet's name</Label>
-                <Input
-                  id="dogName"
-                  type="text"
-                  placeholder="e.g. Sparky"
-                  value={dogName}
-                  onChange={(e) => setDogName(e.target.value)}
-                  className="h-12 text-lg"
-                  required
-                />
-              </div>
-              <Button type="submit" size="lg" className="w-full text-lg py-7 font-bold">
-                Begin Coverage
-              </Button>
-            </form>
-            <div className="mt-6 text-center">
-               <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  I already have an account
-                </Link>
+            <div className="bg-white rounded-xl shadow-md p-6 text-left">
+              <h3 className="font-bold text-lg">💸 Wallet-First</h3>
+              <p className="text-sm text-gray-600 mt-2">Get reimbursed directly to your wallet—no paperwork, no delays.</p>
             </div>
-          </CardContent>
-        </Card>
+            <div className="bg-white rounded-xl shadow-md p-6 text-left">
+              <h3 className="font-bold text-lg">🔐 Compliance-Ready</h3>
+              <p className="text-sm text-gray-600 mt-2">Built with consent flows, audit trails, and credit reporting logic.</p>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>
