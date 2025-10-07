@@ -1,5 +1,4 @@
 'use client';
-import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -81,9 +80,9 @@ export function ClaimForm() {
 
       {/* Cost Breakdown */}
        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <Input name="totalCost" placeholder="Total Cost" type="number" required />
-        <Input name="paidAmount" placeholder="Amount Paid" type="number" required />
-        <Input name="reimbursement" placeholder="Reimbursement Requested" type="number" />
+        <Input name="totalCost" placeholder="Total Cost" type="number" step="0.01" required />
+        <Input name="paidAmount" placeholder="Amount Paid" type="number" step="0.01" required />
+        <Input name="reimbursement" placeholder="Reimbursement Requested" type="number" step="0.01" />
         <Select name="paymentMethod">
            <SelectTrigger>
             <SelectValue placeholder="Payment Method" />
