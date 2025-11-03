@@ -53,6 +53,9 @@ export function Header() {
             <Link href="/coverage" className="text-foreground hover:text-purple-600 font-medium transition">
               Coverage
             </Link>
+            <Link href="/symptom-checker" className="text-foreground hover:text-purple-600 font-medium transition">
+              Symptom Checker
+            </Link>
             <Link href="/dashboard#rewards" className="text-foreground hover:text-purple-600 font-medium transition">
               Rewards
             </Link>
@@ -98,6 +101,9 @@ export function Header() {
           <div className="px-4 py-4 space-y-3">
             <Link href="/coverage" className="block py-2 text-foreground hover:text-purple-600 font-medium">
               Coverage
+            </Link>
+            <Link href="/symptom-checker" className="block py-2 text-foreground hover:text-purple-600 font-medium">
+              Symptom Checker
             </Link>
             <Link href="/dashboard#rewards" className="block py-2 text-foreground hover:text-purple-600 font-medium">
               Rewards
