@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin, PawPrint } from 'lucide-react';
+import { Phone, Mail, MapPin, Twitter, Instagram, PawPrint } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -25,17 +25,11 @@ export function Footer() {
               Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
             </p>
             <div className="flex space-x-3">
-              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
-                <Facebook className="w-4 h-4" />
-              </a>
               <a href="https://x.com/insurechime" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
                 <Twitter className="w-4 h-4" />
               </a>
               <a href="https://instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
                 <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
-                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
