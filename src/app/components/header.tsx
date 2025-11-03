@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -18,9 +19,9 @@ export function Header() {
                 <Phone className="w-3 h-3 mr-1" />
                 <span className="hidden sm:inline">(410) 800-9258</span>
               </a>
-              <a href="mailto:evuro@evurodog.com" className="flex items-center hover:text-purple-200 transition">
+              <a href="mailto:evuro.inc@gmail.com" className="flex items-center hover:text-purple-200 transition">
                 <Mail className="w-3 h-3 mr-1" />
-                <span className="hidden sm:inline">evuro@evurodog.com</span>
+                <span className="hidden sm:inline">evuro.inc@gmail.com</span>
               </a>
             </div>
             <div className="flex items-center space-x-3">
@@ -131,3 +132,5 @@ export function Header() {
     </header>
   );
 }
+
+    

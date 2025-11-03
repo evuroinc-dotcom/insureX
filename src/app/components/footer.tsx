@@ -1,10 +1,26 @@
 
-import React from 'react';
+'use client';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Twitter, Instagram, PawPrint } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
 export function Footer() {
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const [email, setEmail] = useState('');
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Subscribing with email:', email);
+    // Here you would typically call an API to handle the subscription
+    setIsSubscribing(false);
+    setEmail('');
+  };
+
   return (
+    <>
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -76,11 +92,13 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-start">
-                <Mail className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
-                <div>
-                  <p className="text-white font-medium">Email Support</p>
-                  <a href="mailto:evuro@evurodog.com" className="hover:text-purple-400 transition">evuro@evurodog.com</a>
-                </div>
+                <button onClick={() => setIsSubscribing(true)} className="flex items-start text-left w-full">
+                  <Mail className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                  <div>
+                    <p className="text-white font-medium">Email Support</p>
+                    <span className="hover:text-purple-400 transition">evuro.inc@gmail.com</span>
+                  </div>
+                </button>
               </li>
               <li className="flex items-start">
                 <MapPin className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
@@ -99,16 +117,19 @@ export function Footer() {
           <div className="max-w-md mx-auto text-center">
             <h4 className="text-white font-semibold mb-2">Stay Updated</h4>
             <p className="text-sm text-gray-400 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
-            <div className="flex gap-2">
-              <input
+            <form onSubmit={handleSubscribe} className="flex gap-2">
+              <Input
                 type="email"
                 placeholder="Enter your email"
                 className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
               />
-              <button className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:shadow-lg transition font-medium">
+              <Button type="submit" className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:shadow-lg transition font-medium">
                 Subscribe
-              </button>
-            </div>
+              </Button>
+            </form>
           </div>
         </div>
       </div>
@@ -128,5 +149,34 @@ export function Footer() {
         </div>
       </div>
     </footer>
+    <Dialog open={isSubscribing} onOpenChange={setIsSubscribing}>
+        <DialogContent className="sm:max-w-md bg-gray-900 text-white border-gray-700">
+            <DialogHeader>
+                <DialogTitle>Contact Us</DialogTitle>
+                <DialogDescription>
+                    Enter your email and message below. We'll get back to you shortly.
+                </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleSubscribe} className="space-y-4">
+                 <Input
+                    type="email"
+                    placeholder="Your Email"
+                    className="bg-gray-800 border-gray-700 text-white"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                />
+                <textarea
+                    placeholder="Your Message..."
+                    className="w-full min-h-[100px] bg-gray-800 border-gray-700 text-white rounded-md p-2"
+                    required
+                ></textarea>
+                <Button type="submit" className="w-full bg-purple-600 hover:bg-purple-700">Send Message</Button>
+            </form>
+        </DialogContent>
+    </Dialog>
+    </>
   );
 }
+
+    
