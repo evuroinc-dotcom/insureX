@@ -3,12 +3,39 @@ import { Footer } from '@/app/components/footer';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
-const states = [
-  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia',
-  'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland',
-  'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey',
-  'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
-  'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
+const insuranceTerms = [
+  {
+    term: 'Deductible',
+    definition: 'The amount you pay out of pocket for eligible vet bills before your insurance plan starts to reimburse you. You can usually choose your deductible amount when you sign up.'
+  },
+  {
+    term: 'Reimbursement',
+    definition: 'The percentage of the covered vet bill that we pay back to you after your deductible has been met. Common reimbursement levels are 70%, 80%, or 90%.'
+  },
+  {
+    term: 'Premium',
+    definition: 'The fixed amount you pay (usually monthly or annually) to keep your pet’s insurance policy active.'
+  },
+  {
+    term: 'Annual Limit',
+    definition: 'The maximum amount of money your insurance plan will reimburse you for covered costs within a policy year. Some plans offer unlimited annual limits.'
+  },
+  {
+    term: 'Pre-existing Condition',
+    definition: 'Any illness or injury that your pet had, or showed signs of, before your coverage started or during a waiting period. These are typically not covered by any pet insurance provider.'
+  },
+  {
+    term: 'Waiting Period',
+    definition: 'A short period of time after your policy starts before coverage becomes active for certain conditions. There are often different waiting periods for accidents, illnesses, and specific issues like orthopedic conditions.'
+  },
+  {
+    term: 'Wellness Coverage',
+    definition: 'An optional add-on that helps pay for routine preventive care, such as annual check-ups, vaccinations, flea/tick prevention, and dental cleanings. This is separate from accident and illness insurance.'
+  },
+  {
+    term: 'Hereditary Condition',
+    definition: 'A medical condition that is passed down from a pet’s parents, common to a specific breed (e.g., hip dysplasia in German Shepherds). Most plans cover these as long as they are not pre-existing.'
+  }
 ];
 
 export default function LawLibraryPage() {
@@ -19,48 +46,34 @@ export default function LawLibraryPage() {
         <div className="bg-gradient-to-b from-purple-100 to-white py-16 md:py-24">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-purple-900 mb-4">
-              Pet Insurance Law Library
+              Understanding Your Coverage
             </h1>
             <p className="text-lg md:text-xl text-purple-700 max-w-3xl mx-auto">
-              Your resource for understanding pet insurance regulations. Navigate federal and state-specific laws to make informed decisions about your coverage.
+              Pet insurance can seem complicated. Here’s a simple guide to the most common terms and buzzwords so you can feel confident in your plan.
             </p>
           </div>
         </div>
 
         <div className="py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Card className="shadow-lg mb-12">
+            <Card className="shadow-lg">
               <CardHeader>
-                <CardTitle className="font-headline text-2xl text-primary">Federal Mandates & Guidelines</CardTitle>
-                <CardDescription>Key regulations that apply nationwide.</CardDescription>
+                <CardTitle className="font-headline text-2xl text-primary">Key Insurance Terms</CardTitle>
+                <CardDescription>A glossary of buzzwords to help you understand your policy.</CardDescription>
               </CardHeader>
               <CardContent>
                 <Accordion type="single" collapsible className="w-full">
-                  <AccordionItem value="item-1">
-                    <AccordionTrigger>Model Pet Insurance Act (NAIC)</AccordionTrigger>
-                    <AccordionContent>
-                      The National Association of Insurance Commissioners (NAIC) has adopted a model law that sets standards for pet insurance policies. Key provisions include requirements for clear policy language, consistent definitions, and transparent disclosure of exclusions, waiting periods, and pre-existing condition limitations. While not a federal law, many states adopt this model as a baseline.
-                    </AccordionContent>
-                  </AccordionItem>
-                  <AccordionItem value="item-2">
-                    <AccordionTrigger>Wellness Programs Disclosure</AccordionTrigger>
-                    <AccordionContent>
-                      Federal guidelines require a clear distinction between insurance products and non-insurance wellness programs. If a wellness plan is sold alongside an insurance policy, the terms, conditions, and benefits of each must be specified separately to avoid consumer confusion.
-                    </AccordionContent>
-                  </AccordionItem>
+                  {insuranceTerms.map((item, index) => (
+                    <AccordionItem value={`item-${index + 1}`} key={index}>
+                      <AccordionTrigger>{item.term}</AccordionTrigger>
+                      <AccordionContent>
+                        {item.definition}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
                 </Accordion>
               </CardContent>
             </Card>
-
-            <h2 className="text-3xl font-bold font-headline text-center mb-8">State-Specific Regulations</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center">
-              {states.map((state) => (
-                <div key={state} className="p-3 bg-card rounded-md border hover:bg-muted transition cursor-pointer">
-                  <p className="font-medium text-foreground">{state}</p>
-                </div>
-              ))}
-            </div>
-             <p className="text-center text-sm text-muted-foreground mt-6">Select a state to view detailed information on its pet insurance laws. (Note: This is a placeholder; individual state pages are not yet implemented).</p>
           </div>
         </div>
       </main>
