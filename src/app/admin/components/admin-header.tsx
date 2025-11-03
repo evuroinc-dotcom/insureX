@@ -16,13 +16,13 @@ export default function DashboardHeader() {
             <div className="p-1.5 bg-primary-foreground/20 rounded-lg">
                 <Logo className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="text-xl font-bold font-headline text-primary-foreground">
+            <h1 className="text-lg sm:text-xl font-bold font-headline text-primary-foreground">
                 EvuroDogWalk
             </h1>
         </Link>
       </div>
       <div className="flex items-center gap-4">
-        <h2 className="text-lg font-semibold hidden sm:block">Client Resonance Machine</h2>
+        <h2 className="text-md sm:text-lg font-semibold hidden sm:block">Client Resonance Machine</h2>
         <Avatar>
           <AvatarImage src="https://picsum.photos/seed/admin/40/40" alt="Admin Avatar" data-ai-hint="person face" />
           <AvatarFallback>A</AvatarFallback>

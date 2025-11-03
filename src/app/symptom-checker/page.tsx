@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -79,7 +80,7 @@ export default function SymptomCheckerPage() {
           <Card className="shadow-lg">
             <CardHeader className="text-center">
               <CardTitle className="text-3xl md:text-4xl font-headline text-primary">AI Symptom Checker</CardTitle>
-              <CardDescription className="text-lg">
+              <CardDescription className="text-base md:text-lg">
                 Get a preliminary analysis of your pet's symptoms. This is not a substitute for professional veterinary advice.
               </CardDescription>
             </CardHeader>
@@ -130,7 +131,7 @@ export default function SymptomCheckerPage() {
                      <h3 className="text-2xl font-bold font-headline text-primary">Analysis Results</h3>
                   </div>
                   <Card className="bg-background">
-                    <CardHeader className="flex flex-row items-center justify-between">
+                    <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
                        <CardTitle>Recommendation</CardTitle>
                        <UrgencyIndicator urgency={result.urgency} />
                     </CardHeader>

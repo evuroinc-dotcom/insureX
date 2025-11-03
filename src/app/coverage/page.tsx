@@ -101,18 +101,33 @@ export default function CoveragePage() {
                 <Card 
                     key={plan.id}
                     className={cn(
-                        "flex items-center p-4 transition-all duration-300",
+                        "flex flex-col sm:flex-row items-start sm:items-center p-4 transition-all duration-300",
                         selectedPlans[plan.id] ? 'border-primary/80 bg-card' : 'border-border bg-muted/30'
                     )}
                 >
-                    <div className="p-3 bg-muted rounded-lg mr-4">
-                        <plan.icon className={cn('h-8 w-8 transition-colors duration-300', selectedPlans[plan.id] ? plan.color : 'text-muted-foreground')} />
+                    <div className="flex items-center w-full sm:w-auto">
+                      <div className="p-3 bg-muted rounded-lg mr-4">
+                          <plan.icon className={cn('h-8 w-8 transition-colors duration-300', selectedPlans[plan.id] ? plan.color : 'text-muted-foreground')} />
+                      </div>
+                      <div className="flex-grow sm:hidden">
+                          <h3 className="font-headline text-lg">{plan.title}</h3>
+                          <p className="text-2xl font-bold font-headline text-foreground">
+                              ${plan.cost}<span className="text-base font-normal text-muted-foreground">/mo</span>
+                          </p>
+                      </div>
+                      <div className="ml-auto sm:hidden">
+                          <Switch 
+                              checked={selectedPlans[plan.id]}
+                              onCheckedChange={() => handleToggle(plan.id)}
+                              aria-label={`Toggle ${plan.title} coverage`}
+                          />
+                      </div>
                     </div>
-                    <div className="flex-grow">
-                        <h3 className="font-headline text-lg">{plan.title}</h3>
+                    <div className="flex-grow mt-2 sm:mt-0">
+                        <h3 className="font-headline text-lg hidden sm:block">{plan.title}</h3>
                         <p className="text-sm text-muted-foreground">{plan.summary}</p>
                     </div>
-                    <div className="flex items-center gap-6 mx-6">
+                    <div className="hidden sm:flex items-center gap-6 mx-6">
                         <p className="text-2xl font-bold font-headline text-foreground">
                             ${plan.cost}<span className="text-base font-normal text-muted-foreground">/mo</span>
                         </p>
@@ -130,7 +145,7 @@ export default function CoveragePage() {
             <CardContent className="p-4 flex items-center justify-between">
                 <div>
                      <p className="text-sm text-muted-foreground">Total Monthly Premium</p>
-                     <p className="text-3xl font-bold font-headline text-primary">
+                     <p className="text-2xl sm:text-3xl font-bold font-headline text-primary">
                         ${totalCost}<span className="text-base font-normal text-muted-foreground">/mo</span>
                     </p>
                 </div>
@@ -144,5 +159,3 @@ export default function CoveragePage() {
     </div>
   );
 }
-
-    

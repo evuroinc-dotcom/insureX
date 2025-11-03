@@ -89,12 +89,12 @@ export function ClaimsTab() {
             <div className="space-y-4">
               {claims.map((claim, index) => (
                 <div key={claim.id}>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center py-4">
-                    <div className="md:col-span-1">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center py-4">
+                    <div className="sm:col-span-2">
                       <p className="font-semibold">{claim.description}</p>
                       <p className="text-sm text-muted-foreground">{claim.id} &middot; {claim.date}</p>
                     </div>
-                    <div className="md:col-span-2 flex justify-between items-center">
+                    <div className="sm:col-span-1 flex justify-between sm:justify-end items-center gap-4">
                         <p className="font-mono text-lg font-semibold">{claim.amount}</p>
                         <ClaimStatus status={claim.status} />
                     </div>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -13,7 +14,7 @@ export default function DashboardHeader() {
         <div className="p-2 bg-primary rounded-lg mr-2">
           <Logo className="w-6 h-6 text-primary-foreground" />
         </div>
-        <h1 className="text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
+        <h1 className="text-base sm:text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
           EVUROPET INSURANCE COVERAGE
         </h1>
       </Link>

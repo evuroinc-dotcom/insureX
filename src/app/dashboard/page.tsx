@@ -1,3 +1,4 @@
+
 import DashboardHeader from '@/app/components/dashboard-header';
 import { ClaimsTab } from '@/app/components/dashboard/claims-tab';
 import { RewardsTab } from '@/app/components/dashboard/rewards-tab';
@@ -12,21 +13,21 @@ export default function DashboardPage() {
       <DashboardHeader />
       <main className="flex-1 p-4 sm:p-6 md:p-8">
         <Tabs defaultValue="profile" className="w-full max-w-6xl mx-auto">
-          <TabsList className="grid w-full grid-cols-4 h-auto">
-            <TabsTrigger value="profile" className="py-3 text-base">
-              <ProfileIcon className="w-5 h-5 mr-2" />
+          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 h-auto">
+            <TabsTrigger value="profile" className="py-2 sm:py-3 text-sm sm:text-base">
+              <ProfileIcon className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Profile
             </TabsTrigger>
-            <TabsTrigger value="rewards" className="py-3 text-base">
-              <Award className="w-5 h-5 mr-2" />
+            <TabsTrigger value="rewards" className="py-2 sm:py-3 text-sm sm:text-base">
+              <Award className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Rewards
             </TabsTrigger>
-            <TabsTrigger value="claims" className="py-3 text-base">
-              <ShieldCheck className="w-5 h-5 mr-2" />
+            <TabsTrigger value="claims" className="py-2 sm:py-3 text-sm sm:text-base">
+              <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Claims
             </TabsTrigger>
-            <TabsTrigger value="wallet" className="py-3 text-base">
-              <CreditCard className="w-5 h-5 mr-2" />
+            <TabsTrigger value="wallet" className="py-2 sm:py-3 text-sm sm:text-base">
+              <CreditCard className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
               Wallet
             </TabsTrigger>
           </TabsList>
