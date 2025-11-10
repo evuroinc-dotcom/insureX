@@ -44,12 +44,12 @@ export default function WellnessCoveragePage() {
     <div className="flex flex-col min-h-screen bg-muted/20">
       <Header />
       <main className="flex-1">
-        <div className="bg-gradient-to-b from-purple-100 to-white py-16 md:py-24">
+        <div className="bg-gradient-to-b from-yellow-100 to-white py-16 md:py-24">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-purple-900 mb-4">
+                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-yellow-900 mb-4">
                     Preventive Care That Pays for Itself
                 </h1>
-                <p className="text-lg md:text-xl text-purple-700 max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-yellow-700 max-w-3xl mx-auto">
                     Go beyond accidents and illnesses. Add wellness coverage to your plan and get reimbursed for routine care that keeps your pet healthy year-round.
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Add wellness to your plan →</Button>

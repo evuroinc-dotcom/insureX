@@ -28,11 +28,11 @@ export function Footer() {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-yellow-500 rounded-xl flex items-center justify-center shadow-lg">
                 <PawPrint className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
+                <h3 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent">
                   EVURO
                 </h3>
                 <p className="text-xs text-gray-400">Pet Insurance</p>
@@ -42,10 +42,10 @@ export function Footer() {
               Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
             </p>
             <div className="flex space-x-3">
-              <a href="https://x.com/insurechime" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+              <a href="https://x.com/insurechime" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
                 <Twitter className="w-4 h-4" />
               </a>
-              <a href="https://instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-purple-600 transition">
+              <a href="https://instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
                 <Instagram className="w-4 h-4" />
               </a>
             </div>
@@ -55,13 +55,13 @@ export function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/dog-insurance" className="hover:text-purple-400 transition">Dog Insurance</Link></li>
-              <li><Link href="/cat-insurance" className="hover:text-purple-400 transition">Cat Insurance</Link></li>
-              <li><Link href="/multi-pet-insurance" className="hover:text-purple-400 transition">Multi-Pet Plans</Link></li>
-              <li><Link href="/wellness-coverage" className="hover:text-purple-400 transition">Wellness Add-Ons</Link></li>
-              <li><Link href="/puppy-kitten-insurance" className="hover:text-purple-400 transition">Puppy & Kitten Insurance</Link></li>
-              <li><Link href="/senior-pet-insurance" className="hover:text-purple-400 transition">Senior Pet Insurance</Link></li>
-              <li><Link href="/compare-plans" className="hover:text-purple-400 transition">Compare Plans</Link></li>
+              <li><Link href="/dog-insurance" className="hover:text-yellow-400 transition">Dog Insurance</Link></li>
+              <li><Link href="/cat-insurance" className="hover:text-yellow-400 transition">Cat Insurance</Link></li>
+              <li><Link href="/multi-pet-insurance" className="hover:text-yellow-400 transition">Multi-Pet Plans</Link></li>
+              <li><Link href="/wellness-coverage" className="hover:text-yellow-400 transition">Wellness Add-Ons</Link></li>
+              <li><Link href="/puppy-kitten-insurance" className="hover:text-yellow-400 transition">Puppy & Kitten Insurance</Link></li>
+              <li><Link href="/senior-pet-insurance" className="hover:text-yellow-400 transition">Senior Pet Insurance</Link></li>
+              <li><Link href="/compare-plans" className="hover:text-yellow-400 transition">Compare Plans</Link></li>
             </ul>
           </div>
 
@@ -69,13 +69,13 @@ export function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="#" className="hover:text-purple-400 transition">Help Center</Link></li>
-              <li><Link href="/dashboard#claims" className="hover:text-purple-400 transition">File a Claim</Link></li>
-              <li><Link href="/law-library" className="hover:text-purple-400 transition">Law Library</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">Pet Care Blog</Link></li>
-              <li><Link href="#" className="hover:text-purple-400 transition">FAQs</Link></li>
-              <li><Link href="/terms" className="hover:text-purple-400 transition">Terms of Service</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-purple-400 transition">Privacy Policy</Link></li>
+              <li><Link href="#" className="hover:text-yellow-400 transition">Help Center</Link></li>
+              <li><Link href="/dashboard#claims" className="hover:text-yellow-400 transition">File a Claim</Link></li>
+              <li><Link href="/law-library" className="hover:text-yellow-400 transition">Law Library</Link></li>
+              <li><Link href="#" className="hover:text-yellow-400 transition">Pet Care Blog</Link></li>
+              <li><Link href="#" className="hover:text-yellow-400 transition">FAQs</Link></li>
+              <li><Link href="/terms" className="hover:text-yellow-400 transition">Terms of Service</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy Policy</Link></li>
             </ul>
           </div>
 
@@ -84,24 +84,24 @@ export function Footer() {
             <h4 className="text-white font-semibold mb-4">Get in Touch</h4>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start">
-                <Phone className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                <Phone className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                 <div>
                   <p className="text-white font-medium">Customer Support</p>
-                  <a href="tel:+14108009258" className="hover:text-purple-400 transition">(410) 800-9258</a>
+                  <a href="tel:+14108009258" className="hover:text-yellow-400 transition">(410) 800-9258</a>
                   <p className="text-xs text-gray-500 mt-1">Mon-Fri 8AM-8PM</p>
                 </div>
               </li>
               <li className="flex items-start">
                 <button onClick={() => setIsSubscribing(true)} className="flex items-start text-left w-full">
-                  <Mail className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                  <Mail className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                   <div>
                     <p className="text-white font-medium">Email Support</p>
-                    <span className="hover:text-purple-400 transition">evuro.inc@gmail.com</span>
+                    <span className="hover:text-yellow-400 transition">evuro.inc@gmail.com</span>
                   </div>
                 </button>
               </li>
               <li className="flex items-start">
-                <MapPin className="w-4 h-4 mt-1 mr-2 text-purple-400 flex-shrink-0" />
+                <MapPin className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                 <div>
                   <p className="text-white font-medium">Office</p>
                   <p className="text-gray-400">414 Light Street, Suite #104</p>
@@ -121,12 +121,12 @@ export function Footer() {
               <Input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+                className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <Button type="submit" className="px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-lg hover:shadow-lg transition font-medium">
+              <Button type="submit" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg transition font-medium">
                 Subscribe
               </Button>
             </form>
@@ -140,10 +140,10 @@ export function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
             <p>© 2024 Evuro Pet Insurance. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <Link href="/privacy-policy" className="hover:text-purple-400 transition">Privacy</Link>
-              <Link href="/terms" className="hover:text-purple-400 transition">Terms</Link>
-              <Link href="#" className="hover:text-purple-400 transition">Cookies</Link>
-              <Link href="#" className="hover:text-purple-400 transition">Sitemap</Link>
+              <Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy</Link>
+              <Link href="/terms" className="hover:text-yellow-400 transition">Terms</Link>
+              <Link href="#" className="hover:text-yellow-400 transition">Cookies</Link>
+              <Link href="#" className="hover:text-yellow-400 transition">Sitemap</Link>
             </div>
           </div>
         </div>
@@ -171,12 +171,10 @@ export function Footer() {
                     className="w-full min-h-[100px] bg-gray-800 border-gray-700 text-white rounded-md p-2"
                     required
                 ></textarea>
-                <Button type="submit" className="w-full bg-purple-600 hover:bg-purple-700">Send Message</Button>
+                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">Send Message</Button>
             </form>
         </DialogContent>
     </Dialog>
     </>
   );
 }
-
-    

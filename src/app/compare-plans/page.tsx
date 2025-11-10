@@ -29,10 +29,10 @@ export default function ComparePlansPage() {
       <main className="flex-1">
         <div className="py-16 md:py-24">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-purple-900 mb-4">
+                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-yellow-900 mb-4">
                     Compare Our Plans
                 </h1>
-                <p className="text-lg md:text-xl text-purple-700 max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-yellow-700 max-w-3xl mx-auto">
                     Find the perfect balance of coverage and cost. Choose the plan that best fits your pet's needs and your budget.
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Find your perfect plan →</Button>
@@ -48,7 +48,7 @@ export default function ComparePlansPage() {
                                 <TableRow>
                                     <TableHead className="w-[250px]">Feature</TableHead>
                                     <TableHead className="text-center">Basic Plan</TableHead>
-                                    <TableHead className="text-center bg-purple-50 rounded-t-lg">Standard Plan</TableHead>
+                                    <TableHead className="text-center bg-yellow-50 rounded-t-lg">Standard Plan</TableHead>
                                     <TableHead className="text-center">Premium Plan</TableHead>
                                 </TableRow>
                             </TableHeader>
@@ -57,7 +57,7 @@ export default function ComparePlansPage() {
                                     <TableRow key={index}>
                                         <TableCell className="font-semibold">{row.feature}</TableCell>
                                         <TableCell className="text-center">{row.basic}</TableCell>
-                                        <TableCell className="text-center font-medium bg-purple-50">{row.standard}</TableCell>
+                                        <TableCell className="text-center font-medium bg-yellow-50">{row.standard}</TableCell>
                                         <TableCell className="text-center">{row.premium}</TableCell>
                                     </TableRow>
                                 ))}

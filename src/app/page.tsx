@@ -12,12 +12,12 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 bg-gradient-to-br from-[#fdf6ee] to-[#f5e9d8] text-gray-800">
+      <main className="flex-1 bg-gradient-to-br from-yellow-50 to-orange-100 text-gray-800">
         <section className="max-w-4xl mx-auto px-6 py-20 text-center space-y-8">
           {/* Logo & Hero */}
           <div className="flex justify-center">
             <div className="w-32 h-32 p-4 bg-white/50 rounded-full shadow-lg">
-                 <Logo className="text-indigo-600" />
+                 <Logo className="text-primary" />
             </div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight">Welcome to Evuro</h1>
@@ -27,12 +27,12 @@ export default function Home() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-6">
-            <Button asChild size="lg" className="bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+            <Button asChild size="lg" className="text-white font-semibold transition">
               <Link href="/claims/file">
                 File a Claim
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="bg-white border-indigo-600 text-indigo-600 font-semibold hover:bg-indigo-50 transition">
+            <Button asChild size="lg" variant="outline" className="bg-white border-primary text-primary font-semibold hover:bg-orange-50 transition">
               <Link href="/dashboard#claims">
                 Track My Claims
               </Link>

@@ -30,12 +30,12 @@ export default function CatInsurancePage() {
     <div className="flex flex-col min-h-screen bg-muted/20">
       <Header />
       <main className="flex-1">
-        <div className="bg-gradient-to-b from-purple-100 to-white py-16 md:py-24">
+        <div className="bg-gradient-to-b from-yellow-100 to-white py-16 md:py-24">
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-purple-900 mb-4">
+                <h1 className="text-4xl md:text-6xl font-extrabold font-headline text-yellow-900 mb-4">
                     Keep Your Feline Friend Healthy and Happy
                 </h1>
-                <p className="text-lg md:text-xl text-purple-700 max-w-3xl mx-auto">
+                <p className="text-lg md:text-xl text-yellow-700 max-w-3xl mx-auto">
                     Cats are masters at hiding illness. Don't let unexpected vet bills catch you off guard. EvuroPet cat insurance covers accidents, illnesses, and chronic conditions so you can focus on what matters—your cat's wellbeing.
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Protect your cat today →</Button>
