@@ -256,7 +256,7 @@ export default function TermsOfServicePage() {
               📍 Address: 414 Light Street, Baltimore, MD 21230<br />
               📞 Phone: (410) 800-9258
             </p>
-            <p className="font-bold">Powered by EVURO ©2025</p>
+            <p className="font-bold">Powered by Insurechime capital © 2025</p>
 
             <div className="mt-8 p-4 border-l-4 border-destructive bg-destructive/10 text-destructive-foreground">
                 <p className="font-bold">Important Notice</p>

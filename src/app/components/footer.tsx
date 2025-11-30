@@ -138,7 +138,7 @@ export function Footer() {
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-            <p>© 2024 Evuro Pet Insurance. All rights reserved.</p>
+            <p>Powered by Insurechime capital © 2025</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy</Link>
               <Link href="/terms" className="hover:text-yellow-400 transition">Terms</Link>
