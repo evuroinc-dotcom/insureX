@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Wallet, Link as LinkIcon, CheckCircle } from 'lucide-react';
+import { Wallet, Link as LinkIcon, CheckCircle, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export function WalletTab() {
@@ -18,7 +19,7 @@ export function WalletTab() {
           <Wallet className="w-8 h-8 text-primary" />
           <div>
             <CardTitle className="font-headline text-2xl">My Wallet</CardTitle>
-            <CardDescription>Manage your balance, payments, and linked crypto accounts.</CardDescription>
+            <CardDescription>Manage your balance, payments, and funding methods.</CardDescription>
           </div>
         </div>
       </CardHeader>
@@ -47,27 +48,36 @@ export function WalletTab() {
         
         <Card>
           <CardHeader>
-            <CardTitle className="text-lg">Linked Crypto Account</CardTitle>
-            <CardDescription>Connect your wallet to pay premiums and receive claim reimbursements directly.</CardDescription>
+            <CardTitle className="text-lg">Funding Methods</CardTitle>
+            <CardDescription>Fund your policy with crypto or traditional currency.</CardDescription>
           </CardHeader>
-          <CardContent>
-            {linkedWallet ? (
-               <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                    <p className="font-mono text-sm text-green-800">{linkedWallet}</p>
+          <CardContent className="grid gap-6">
+             <div className="p-4 bg-muted/50 rounded-lg">
+                 <h4 className="font-semibold mb-2">Fund with Crypto</h4>
+                 <p className="text-sm text-muted-foreground mb-4">Connect any wallet, including Coinbase or an Ethereum wallet, to pay premiums and receive claim reimbursements in crypto.</p>
+                {linkedWallet ? (
+                   <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                      <div className="flex items-center gap-3">
+                        <CheckCircle className="w-5 h-5 text-green-600" />
+                        <p className="font-mono text-sm text-green-800 truncate">{linkedWallet}</p>
+                      </div>
+                      <Button variant="ghost" size="sm" onClick={() => setLinkedWallet(null)}>Unlink</Button>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={() => setLinkedWallet(null)}>Unlink</Button>
-              </div>
-            ) : (
-                <div className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-8 text-center">
-                    <p className="text-muted-foreground">No wallet linked.</p>
+                ) : (
                     <Button onClick={() => setLinkedWallet('0x1234...AbCd')}>
                         <LinkIcon className="mr-2 h-4 w-4" />
-                        Link Crypto Wallet
+                        Connect Wallet
                     </Button>
-                </div>
-            )}
+                )}
+             </div>
+             <div className="p-4 bg-muted/50 rounded-lg">
+                 <h4 className="font-semibold mb-2">Fund with Fiat</h4>
+                 <p className="text-sm text-muted-foreground mb-4">Use a standard credit or debit card to pay for your policy premiums.</p>
+                 <Button variant="secondary">
+                     <CreditCard className="mr-2 h-4 w-4" />
+                     Manage Card Payments
+                 </Button>
+             </div>
           </CardContent>
         </Card>
 
