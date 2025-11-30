@@ -10,19 +10,40 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Lightbulb, TriangleAlert, CheckCircle2 } from 'lucide-react';
+import { Lightbulb, TriangleAlert, CheckCircle2, ScanLine } from 'lucide-react';
 import { checkSymptoms, type SymptomCheckerOutput } from '@/ai/flows/symptom-checker-flow';
 import { cn } from '@/lib/utils';
+
+// Mock data that would come from the Scooperleash
+const mockWasteAnalysis = {
+    hydration: "Normal",
+    consistency: "Firm",
+    color: "Brown",
+    bloodPresence: "None",
+    parasites: "Not Detected",
+    inflammationMarkers: "Low"
+};
 
 export default function SymptomCheckerPage() {
   const [formData, setFormData] = useState({
     species: '',
     age: '',
     symptoms: '',
+    wasteAnalysisData: '',
   });
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<SymptomCheckerOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isScannerConnected, setIsScannerConnected] = useState(false);
+
+  const handleConnectScanner = () => {
+    // Simulate connecting to the device
+    setIsScannerConnected(true);
+    setFormData(prev => ({
+        ...prev,
+        wasteAnalysisData: JSON.stringify(mockWasteAnalysis, null, 2)
+    }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,11 +102,41 @@ export default function SymptomCheckerPage() {
             <CardHeader className="text-center">
               <CardTitle className="text-3xl md:text-4xl font-headline text-primary">AI Symptom Checker</CardTitle>
               <CardDescription className="text-base md:text-lg">
-                Get a preliminary analysis of your pet's symptoms. This is not a substitute for professional veterinary advice.
+                Get a preliminary analysis of your pet's symptoms. Connect your Scooperleash for a more accurate report.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
+                
+                {/* Scooperleash Section */}
+                <Card className="bg-muted/50">
+                    <CardHeader>
+                        <div className="flex items-center gap-3">
+                            <ScanLine className="w-6 h-6 text-primary" />
+                            <CardTitle>Scooperleash Scanner</CardTitle>
+                        </div>
+                        <CardDescription>
+                            Connect your Scooperleash to include waste analysis data from its NIR BLE scanner for a more accurate result.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        {isScannerConnected ? (
+                            <Alert variant="default" className="bg-green-50 border-green-200">
+                                <CheckCircle2 className="h-4 w-4 text-green-600" />
+                                <AlertTitle className="text-green-800">Scooperleash Connected</AlertTitle>
+                                <AlertDescription className="text-green-700">
+                                    Waste analysis data has been imported.
+                                </AlertDescription>
+                            </Alert>
+                        ) : (
+                             <Button type="button" onClick={handleConnectScanner} variant="secondary" className="w-full">
+                                Connect to Scooperleash
+                            </Button>
+                        )}
+                    </CardContent>
+                </Card>
+
+                {/* Manual Input Section */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Select onValueChange={(value) => setFormData({ ...formData, species: value })}>
                     <SelectTrigger>
@@ -106,7 +157,7 @@ export default function SymptomCheckerPage() {
                 </div>
                 <Textarea
                   name="symptoms"
-                  placeholder="Describe your pet's symptoms in detail... (e.g., 'My dog has been coughing for two days and seems very tired.')"
+                  placeholder="Describe your pet's symptoms and behavior... (e.g., 'My dog has been coughing for two days and seems very tired.')"
                   rows={5}
                   value={formData.symptoms}
                   onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}

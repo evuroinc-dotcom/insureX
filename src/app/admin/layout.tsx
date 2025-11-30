@@ -1,5 +1,5 @@
 
-import { Home, ShieldCheck, Users, Settings, Mail, Megaphone, MapPin, Building } from 'lucide-react';
+import { Home, ShieldCheck, Users, Settings, Mail, Megaphone, MapPin, Building, ScanLine } from 'lucide-react';
 import Link from 'next/link';
 import {
   Sidebar,
@@ -53,6 +53,14 @@ export default function AdminLayout({
                     <Link href="/admin/claims">
                       <ShieldCheck />
                       <span>Safety API</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="Scooperleash">
+                    <Link href="/admin/scooperleash">
+                      <ScanLine />
+                      <span>Scooperleash</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
