@@ -14,6 +14,7 @@ import {
   SidebarFooter,
 } from '@/components/ui/sidebar';
 import DashboardHeader from './components/admin-header';
+import { Footer } from '@/app/components/footer';
 
 export default function AdminLayout({
   children,
@@ -106,6 +107,7 @@ export default function AdminLayout({
             <main className="flex-1 p-4 sm:p-6 md:p-8 bg-muted/30">{children}</main>
           </SidebarInset>
         </div>
+        <Footer />
       </div>
     </SidebarProvider>
   );

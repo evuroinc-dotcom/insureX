@@ -6,6 +6,7 @@ import { WalletTab } from '@/app/components/dashboard/wallet-tab';
 import { PetProfileTab } from '@/app/components/dashboard/pet-profile-tab';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CreditCard, Award, ShieldCheck, User as ProfileIcon } from 'lucide-react';
+import { Footer } from '@/app/components/footer';
 
 export default function DashboardPage() {
   return (
@@ -45,6 +46,7 @@ export default function DashboardPage() {
           </TabsContent>
         </Tabs>
       </main>
+      <Footer />
     </div>
   );
 }
