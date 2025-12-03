@@ -3,6 +3,8 @@ import { Footer } from '@/app/components/footer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function SeniorPetInsurancePage() {
   const dogConditions = [
@@ -32,6 +34,8 @@ export default function SeniorPetInsurancePage() {
     { type: 'Cat', age7_9: '$35-65', age10_12: '$45-85', age13plus: '$60-110' },
   ];
 
+  const dentalImage = PlaceHolderImages.find(p => p.id === 'senior-pet-dental');
+
   return (
     <div className="flex flex-col min-h-screen bg-muted/20">
       <Header />
@@ -46,6 +50,24 @@ export default function SeniorPetInsurancePage() {
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Get a senior pet quote →</Button>
             </div>
+        </div>
+
+        <div className="py-16">
+          {dentalImage && (
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+                <Card className="overflow-hidden">
+                    <div className="relative aspect-video">
+                        <Image src={dentalImage.imageUrl} alt={dentalImage.description} layout="fill" objectFit="cover" data-ai-hint={dentalImage.imageHint} />
+                    </div>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-center">Coverage for Common Senior Issues</CardTitle>
+                        <CardContent className="text-center text-muted-foreground pt-2">
+                          Dental disease is one of the most common problems in senior pets. Our plans can help cover the cost of cleanings, extractions, and treatments for periodontal disease.
+                        </CardContent>
+                    </CardHeader>
+                </Card>
+            </div>
+          )}
         </div>
 
         <div className="bg-white py-16">
