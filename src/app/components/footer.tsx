@@ -111,27 +111,6 @@ export function Footer() {
             </ul>
           </div>
         </div>
-
-        {/* Newsletter */}
-        <div className="mt-8 pt-6 border-t border-gray-800">
-          <div className="max-w-md mx-auto text-center">
-            <h4 className="text-white font-semibold mb-2">Stay Updated</h4>
-            <p className="text-sm text-gray-400 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
-            <form onSubmit={handleSubscribe} className="flex gap-2">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:outline-none focus:border-yellow-500"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <Button type="submit" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg transition font-medium">
-                Subscribe
-              </Button>
-            </form>
-          </div>
-        </div>
       </div>
 
       {/* Bottom Bar */}

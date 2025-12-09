@@ -2,13 +2,30 @@
 'use client';
 
 import Link from 'next/link';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from './components/logo';
 import { Header } from './components/header';
 import { Footer } from './components/footer';
+import { useToast } from '@/hooks/use-toast';
 
 export default function Home() {
+  const [email, setEmail] = useState('');
+  const { toast } = useToast();
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Subscribing with email:', email);
+    // Here you would typically call an API to handle the subscription
+    toast({
+      title: 'Subscribed!',
+      description: 'Thanks for joining our newsletter.',
+    });
+    setEmail('');
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -38,6 +55,28 @@ export default function Home() {
               </Link>
             </Button>
           </div>
+          
+           {/* Newsletter */}
+          <div className="pt-8">
+            <div className="max-w-md mx-auto text-center">
+                <h4 className="font-semibold mb-2 text-gray-700">Stay Updated</h4>
+                <p className="text-sm text-gray-500 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
+                <form onSubmit={handleSubscribe} className="flex gap-2">
+                <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    className="flex-1 px-4 py-2 rounded-lg bg-white border-gray-300 text-gray-800 placeholder-gray-500 focus:outline-none focus:border-primary"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                />
+                <Button type="submit" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg transition font-medium">
+                    Subscribe
+                </Button>
+                </form>
+            </div>
+          </div>
+
 
           {/* Inline Info Squares */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-12">
