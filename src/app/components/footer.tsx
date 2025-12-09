@@ -23,7 +23,7 @@ export function Footer() {
     <>
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div>
@@ -113,7 +113,7 @@ export function Footer() {
         </div>
 
         {/* Newsletter */}
-        <div className="mt-12 pt-8 border-t border-gray-800">
+        <div className="mt-8 pt-6 border-t border-gray-800">
           <div className="max-w-md mx-auto text-center">
             <h4 className="text-white font-semibold mb-2">Stay Updated</h4>
             <p className="text-sm text-gray-400 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
@@ -136,7 +136,7 @@ export function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
             <p>Powered by Insurechime capital © 2025</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
