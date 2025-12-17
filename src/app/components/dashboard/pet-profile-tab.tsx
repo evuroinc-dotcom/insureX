@@ -199,7 +199,7 @@ export function PetProfileTab() {
         <div className="md:col-span-2 space-y-8">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Photo & Document Upload</CardTitle>
+                    <CardTitle className="font-headline text-2xl">Photo &amp; Document Upload</CardTitle>
                     <CardDescription>Add new photos or documents to {dogName}'s vault.
                     </CardDescription>
                 </CardHeader>
@@ -244,7 +244,7 @@ export function PetProfileTab() {
                             onClick={() => galleryFileInputRef.current?.click()}
                         >
                             <Upload className="w-10 h-10 text-muted-foreground" />
-                            <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
+                            <p className="text-sm text-muted-foreground">Drag &amp; drop photos or records here, or click to browse.</p>
                             <input
                                 ref={galleryFileInputRef}
                                 type="file"
