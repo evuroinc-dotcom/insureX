@@ -72,6 +72,7 @@ export function Footer() {
               <li><Link href="#" className="hover:text-yellow-400 transition">Help Center</Link></li>
               <li><Link href="/dashboard#claims" className="hover:text-yellow-400 transition">File a Claim</Link></li>
               <li><Link href="/law-library" className="hover:text-yellow-400 transition">Law Library</Link></li>
+              <li><Link href="/research" className="hover:text-yellow-400 transition">AI Research</Link></li>
               <li><Link href="#" className="hover:text-yellow-400 transition">Pet Care Blog</Link></li>
               <li><Link href="#" className="hover:text-yellow-400 transition">FAQs</Link></li>
               <li><Link href="/terms" className="hover:text-yellow-400 transition">Terms of Service</Link></li>
@@ -120,6 +121,7 @@ export function Footer() {
             <p>Powered by Insurechime capital © 2025</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy</Link>
+              <Link href="/research" className="hover:text-yellow-400 transition">Research</Link>
               <Link href="/terms" className="hover:text-yellow-400 transition">Terms</Link>
               <Link href="#" className="hover:text-yellow-400 transition">Cookies</Link>
               <Link href="#" className="hover:text-yellow-400 transition">Sitemap</Link>
