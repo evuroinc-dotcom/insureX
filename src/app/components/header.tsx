@@ -57,6 +57,9 @@ export function Header() {
             <Link href="/symptom-checker" className="text-foreground hover:text-primary font-medium transition">
               Symptom Checker
             </Link>
+             <Link href="/research" className="text-foreground hover:text-primary font-medium transition">
+              Research
+            </Link>
             <Link href="/dashboard#rewards" className="text-foreground hover:text-primary font-medium transition">
               Rewards
             </Link>
@@ -105,6 +108,9 @@ export function Header() {
             </Link>
             <Link href="/symptom-checker" className="block py-2 text-foreground hover:text-primary font-medium">
               Symptom Checker
+            </Link>
+             <Link href="/research" className="block py-2 text-foreground hover:text-primary font-medium">
+              Research
             </Link>
             <Link href="/dashboard#rewards" className="block py-2 text-foreground hover:text-primary font-medium">
               Rewards
