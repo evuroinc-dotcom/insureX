@@ -60,17 +60,11 @@ export function Header() {
              <Link href="/research" className="text-foreground hover:text-primary font-medium transition">
               Research
             </Link>
-            <Link href="/dashboard#rewards" className="text-foreground hover:text-primary font-medium transition">
-              Rewards
-            </Link>
             <Link href="/dashboard#claims" className="text-foreground hover:text-primary font-medium transition">
               Claims
             </Link>
-            <Link href="/dashboard#wallet" className="text-foreground hover:text-primary font-medium transition">
-              Wallet
-            </Link>
-            <Link href="#" className="text-foreground hover:text-primary font-medium transition">
-              About
+             <Link href="/faq" className="text-foreground hover:text-primary font-medium transition">
+              FAQ
             </Link>
           </nav>
 
@@ -85,7 +79,7 @@ export function Header() {
               Login
             </Link>
             <Link href="/coverage" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
-              Get Started
+              Get a Quote
             </Link>
           </div>
 
@@ -112,24 +106,18 @@ export function Header() {
              <Link href="/research" className="block py-2 text-foreground hover:text-primary font-medium">
               Research
             </Link>
-            <Link href="/dashboard#rewards" className="block py-2 text-foreground hover:text-primary font-medium">
-              Rewards
-            </Link>
             <Link href="/dashboard#claims" className="block py-2 text-foreground hover:text-primary font-medium">
               Claims
             </Link>
-            <Link href="/dashboard#wallet" className="block py-2 text-foreground hover:text-primary font-medium">
-              Wallet
-            </Link>
-            <Link href="#" className="block py-2 text-foreground hover:text-primary font-medium">
-              About
+             <Link href="/faq" className="block py-2 text-foreground hover:text-primary font-medium">
+              FAQ
             </Link>
             <div className="pt-3 border-t space-y-2">
               <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
                 Login
               </Link>
               <Link href="/coverage" className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">
-                Get Started
+                Get a Quote
               </Link>
             </div>
           </div>
