@@ -19,9 +19,9 @@ export function Header() {
                 <Phone className="w-3 h-3 mr-1" />
                 <span className="hidden sm:inline">(410) 800-9258</span>
               </a>
-              <a href="mailto:evuro@evuro.co" className="flex items-center hover:text-yellow-200 transition">
+              <a href="mailto:evuro@insurechimepets.com" className="flex items-center hover:text-yellow-200 transition">
                 <Mail className="w-3 h-3 mr-1" />
-                <span className="hidden sm:inline">evuro@evuro.co</span>
+                <span className="hidden sm:inline">evuro@insurechimepets.com</span>
               </a>
             </div>
             <div className="flex items-center space-x-3">

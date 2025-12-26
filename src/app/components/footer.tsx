@@ -97,7 +97,7 @@ export function Footer() {
                   <Mail className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                   <div>
                     <p className="text-white font-medium">Email Support</p>
-                    <a href="mailto:evuro@evuro.co" className="hover:text-yellow-400 transition">evuro@evuro.co</a>
+                    <a href="mailto:evuro@insurechimepets.com" className="hover:text-yellow-400 transition">evuro@insurechimepets.com</a>
                   </div>
                 </button>
               </li>
