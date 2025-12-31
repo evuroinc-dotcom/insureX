@@ -55,9 +55,13 @@ export function Footer() {
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
             <ul className="space-y-2 text-sm">
-               <li><Link href="/coverage" className="hover:text-yellow-400 transition">Coverage Details</Link></li>
-              <li><Link href="/symptom-checker" className="hover:text-yellow-400 transition">Symptom Checker</Link></li>
-              <li><Link href="/dashboard#rewards" className="hover:text-yellow-400 transition">Rewards Program</Link></li>
+               <li><Link href="/dog-insurance" className="hover:text-yellow-400 transition">Dog Insurance</Link></li>
+                <li><Link href="/cat-insurance" className="hover:text-yellow-400 transition">Cat Insurance</Link></li>
+                <li><Link href="/puppy-kitten-insurance" className="hover:text-yellow-400 transition">Puppy & Kitten Plans</Link></li>
+                <li><Link href="/senior-pet-insurance" className="hover:text-yellow-400 transition">Senior Pet Plans</Link></li>
+                <li><Link href="/multi-pet-insurance" className="hover:text-yellow-400 transition">Multi-Pet Discount</Link></li>
+                <li><Link href="/wellness-coverage" className="hover:text-yellow-400 transition">Wellness Coverage</Link></li>
+                <li><Link href="/compare-plans" className="hover:text-yellow-400 transition">Compare Plans</Link></li>
             </ul>
           </div>
 
@@ -68,6 +72,7 @@ export function Footer() {
               <li><Link href="/faq" className="hover:text-yellow-400 transition">Help Center</Link></li>
               <li><Link href="/dashboard#claims" className="hover:text-yellow-400 transition">File a Claim</Link></li>
               <li><Link href="/research" className="hover:text-yellow-400 transition">AI Research</Link></li>
+              <li><Link href="/law-library" className="hover:text-yellow-400 transition">Insurance Buzzwords</Link></li>
               <li><Link href="/terms" className="hover:text-yellow-400 transition">Terms of Service</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy Policy</Link></li>
             </ul>
