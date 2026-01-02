@@ -10,6 +10,28 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
       className={cn("w-auto h-auto", className)}
       {...props}
     >
-        <path d="M12 2L2 7V13C2 17.97 6.17 22.47 12 23C17.83 22.47 22 17.97 22 13V7L12 2Z" fill="currentColor"/>
+      <path
+        d="M5 5H19L17 21H7L5 5Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 5L10 2H14L15 5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+       <path
+        d="M7 10H17"
+        stroke="hsl(var(--background))"
+        strokeWidth="1.5"
+      />
+       <path
+        d="M7 15H17"
+        stroke="hsl(var(--background))"
+        strokeWidth="1.5"
+      />
     </svg>
 );
