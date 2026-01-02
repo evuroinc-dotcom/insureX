@@ -27,7 +27,7 @@ const PlanComparisonSchema = z.object({
 
 const MarketAnalystOutputSchema = z.object({
     overallSummary: z.string().describe("A top-level summary of how our plans compare to the market, highlighting our key value propositions."),
-    planComparisons: z.array(PlanComparisonSchema).describe("An array containing the detailed comparison for each plan tier."),
+    planComparisons: z.array(PlanComparisonSchema).describe("An array containing the detailed comparison for each plan tier where the market average is higher than our price."),
 });
 export type MarketAnalystOutput = z.infer<typeof MarketAnalystOutputSchema>;
 
@@ -78,7 +78,9 @@ Your response must be based on a combination of two sources:
 1.  **Internal Knowledge Base**: Use the provided documents as the primary source of truth for our company's positioning and any specific market data we have collected.
 2.  **External, Reputable Sources**: Supplement the internal data with your general knowledge of the current pet insurance market from public, reputable sources.
 
-Your analysis MUST be returned in the specified JSON format. For each plan tier (Basic, Standard, Premium), calculate or estimate the market average price for a plan with similar core features (deductible, reimbursement, annual limit) and summarize how our plan's value proposition compares.
+Your analysis MUST be returned in the specified JSON format. For each plan tier (Basic, Standard, Premium), calculate or estimate the market average price for a plan with similar core features.
+
+**CRITICAL RULE: In your response, only include plan comparisons where the estimated market average price is HIGHER than our price for that tier.** Summarize how our plan's value proposition compares, emphasizing the cost savings. If a plan's market average is not higher, do not include it in the 'planComparisons' array.
 
 ---
 Internal Knowledge Base:
