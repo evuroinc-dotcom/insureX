@@ -1,0 +1,90 @@
+/**
+ * Core Philosophy: This ruleset establishes a secure, publicly readable knowledge base for dog breed information.
+ * All data in the `/dogBreeds` collection is accessible for read operations by any client, including unauthenticated
+ * users. This supports a fast, cacheable data layer for the front end. All write operations (creating, updating,
+ * or deleting breed information) are strictly limited to a single administrative "founder" identity, ensuring data
+ * integrity and preventing unauthorized modifications.
+ *
+ * Data Structure: The data is organized in a single, flat top-level collection named `/dogBreeds`. Each document
+ * within this collection represents a unique dog breed, and its document ID corresponds to the breed's unique
+ * identifier (e.g., 'labrador_retriever').
+ *
+ * Key Security Decisions:
+ * - Public Read Access: To allow the application to function as a public encyclopedia, all documents in the
+ *   `/dogBreeds` collection are world-readable.
+ * - Founder-Only Writes: A specific user, identified by the email 'founder@evuro.com', is granted exclusive
+ *   write access. In a production environment, this should be upgraded to use Firebase Custom Claims for better
+ *   security and scalability.
+ * - Data Integrity: On creation, the rules enforce that the `id` field within a document must match its
+ *   document ID in the path. On update, this `id` field is enforced as immutable to maintain relational consistency.
+ *
+ * Denormalization for Authorization: This model does not require complex denormalization. Authorization is based
+ * on a global role (Founder) rather than per-document ownership, which simplifies the rules significantly by avoiding
+ * lookups or cross-document reads.
+ *
+ * Structural Segregation: Not applicable for this ruleset, as all data within the designated collection shares the
+ * same public-read security profile. There is no mix of private and public data that would require separate collections.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----------------------------------------------------------------------
+    // Helper Functions
+    // ----------------------------------------------------------------------
+
+    /**
+     * Checks if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the authenticated user has the 'founder' role.
+     * NOTE: Using email for authorization is suitable for prototypes. For production,
+     * it is highly recommended to use custom claims for a more secure and flexible
+     * role-based access control system.
+     * Example: `return request.auth.token.founder == true;`
+     */
+    function isFounder() {
+      return isSignedIn() && request.auth.token.email == 'founder@evuro.com';
+    }
+
+    /**
+     * On create, validates that the document's internal `id` field matches the
+     * document ID from the path. This enforces data consistency.
+     */
+    function newDocIdMatchesPathId(docId) {
+      return request.resource.data.id == docId;
+    }
+
+    /**
+     * On update, validates that critical, identity-related fields are immutable.
+     * The `id` of a breed must never change after it has been created.
+     */
+    function criticalFieldsAreImmutable() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+
+    // ----------------------------------------------------------------------
+    // Collection Rules
+    // ----------------------------------------------------------------------
+
+    /**
+     * @description Manages the public knowledge base of dog breeds.
+     * @path /dogBreeds/{breedId}
+     * @allow (get) Any user, signed in or not, can read a specific breed's profile.
+     * @deny (create) A signed-in, non-founder user cannot add a new breed.
+     * @principle Public read with role-restricted writes.
+     */
+    match /dogBreeds/{breedId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isFounder() && newDocIdMatchesPathId(breedId);
+      allow update: if isFounder() && resource != null && criticalFieldsAreImmutable();
+      allow delete: if isFounder() && resource != null;
+    }
+  }
+}
