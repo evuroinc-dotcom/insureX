@@ -37,7 +37,7 @@ export default function ResearchPage() {
     setResult(null);
 
     try {
-      const researchTopic = selectedBreed ? `Regarding the ${breedData.name}, ${topic}` : topic;
+      const researchTopic = selectedBreed && breedData ? `Regarding the ${breedData.name}, ${topic}` : topic;
       const response = await performResearch({ topic: researchTopic });
       setResult(response);
     } catch (e) {
@@ -54,6 +54,14 @@ export default function ResearchPage() {
         { id: 'golden_retriever', name: 'Golden Retriever' },
         // Add other breed IDs and names here as they are added to the seeder
     ];
+
+  const handleBreedChange = (value: string) => {
+    if (value === 'general') {
+      setSelectedBreed('');
+    } else {
+      setSelectedBreed(value);
+    }
+  };
 
 
   const LoadingSkeleton = () => (
@@ -94,12 +102,12 @@ export default function ResearchPage() {
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <Select onValueChange={setSelectedBreed} value={selectedBreed}>
+                    <Select onValueChange={handleBreedChange} value={selectedBreed || 'general'}>
                         <SelectTrigger>
                             <SelectValue placeholder="Optional: Select a breed for context" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="">General Research</SelectItem>
+                            <SelectItem value="general">General Research</SelectItem>
                             {dogBreeds.map(breed => (
                                 <SelectItem key={breed.id} value={breed.id}>{breed.name}</SelectItem>
                             ))}
