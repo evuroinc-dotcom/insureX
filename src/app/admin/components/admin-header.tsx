@@ -9,7 +9,7 @@ import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function DashboardHeader() {
   return (
-    <header className="flex items-center justify-between p-3 border-b bg-gradient-to-r from-primary to-pink-500 text-primary-foreground">
+    <header className="flex items-center justify-between p-3 border-b bg-gradient-to-r from-primary to-pink-700 text-primary-foreground">
       <div className="flex items-center gap-2 sm:gap-4">
         <SidebarTrigger className="md:hidden" />
         <Link href="/admin" className="flex items-center gap-2 sm:gap-3 group">
