@@ -47,24 +47,11 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/dogBreeds/{breedId}",
-        "definition": {
-          "entityName": "DogBreed",
-          "schema": {
-            "$ref": "#/backend/entities/DogBreed"
-          },
-          "description": "Stores information about each dog breed. Anyone can read. Only the founder can write.",
-          "params": [
-            {
-              "name": "breedId",
-              "description": "The unique identifier for the dog breed."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to store dog breed information and manage access based on a 'founder' role. It uses a single collection, 'dogBreeds', to store breed data. The design prioritizes simplicity and ease of querying for breed information. While the rules provided use email-based authentication for simplicity in the example, a more robust solution in a real application should leverage a custom claim or a DBAC approach for identifying the founder role.\n\nAuthorization Independence: The structure inherently supports authorization independence because each `dogBreeds` document is self-contained. The security rules do not rely on `get()` calls to other documents to determine access. Instead, the `isFounder()` function checks the authenticated user's email against a hardcoded value.\n\nQAPs: The structure supports secure 'list' operations because the read rule is `allow read: if true;`. This means any authenticated or unauthenticated user can read the documents in the collection. To restrict listing of dog breeds, more complex rules would be required, potentially involving a status field in each document (e.g., 'published') and requiring the founder to set this status."
+    "dogBreeds": {
+      "schema": {
+        "$ref": "#/entities/DogBreed"
+      },
+      "description": "Stores detailed information about various dog breeds."
+    }
   }
 }
