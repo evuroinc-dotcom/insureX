@@ -10,38 +10,25 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
       className={cn("w-auto h-auto", className)}
       {...props}
     >
-        <g stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-            <path 
-                d="M45 20 C25 22, 20 40, 20 55 C20 70, 30 85, 48 85 C60 85, 70 75, 70 65 C70 55, 60 50, 50 50"
-                fill="currentColor"
-                fillOpacity="0.1"
-            />
-            <path d="M70 65 C75 60, 80 55, 80 40 C80 25, 70 15, 55 15" />
-            <path d="M55 15 C40 15, 30 25, 30 40 C30 50, 35 55, 45 58" />
-            
-            {/* Headdress Stripes */}
-            <path d="M30 40 L25 45" />
-            <path d="M35 32 L30 37" />
-            <path d="M42 25 L37 30" />
-            <path d="M50 20 L45 25" />
-            <path d="M60 20 L55 25" />
-            <path d="M70 25 L65 30" />
-            <path d="M75 32 L70 37" />
-            <path d="M79 40 L74 45" />
-            
-            {/* Ear */}
-            <path d="M70 45 C 65 55, 65 65, 72 68 C 78 65, 75 55, 70 45" fill="currentColor"/>
+        <g stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+            {/* Head outline */}
+            <path d="M30 70 C10 50, 10 20, 40 10 C60 5, 85 20, 90 45 C95 70, 80 95, 50 90 C20 85, 30 70, 30 70" fill="currentColor" fillOpacity="0.05" />
 
-            {/* Eye */}
-            <circle cx="58" cy="56" r="2" fill="currentColor" />
+            {/* Left Ear */}
+            <path d="M40 10 C30 15, 25 30, 32 40" fill="currentColor" fillOpacity="0.1"/>
+
+            {/* Right Ear */}
+            <path d="M78 28 C 88 32, 95 50, 88 55" />
+
+            {/* Eyes */}
+            <circle cx="48" cy="48" r="3" fill="currentColor" />
+            <circle cx="70" cy="52" r="3.5" fill="currentColor" />
 
             {/* Nose */}
-             <path d="M48 85 C45 83, 42 80, 43 77 C 44 74, 47 73, 50 75" fill="currentColor" />
+            <path d="M68 75 C 65 80, 60 82, 58 78 C 56 74, 58 70, 62 70" fill="currentColor" />
 
-            {/* Spots */}
-            <circle cx="35" cy="65" r="3" fill="currentColor" />
-            <circle cx="55" cy="75" r="2.5" fill="currentColor" />
-            <circle cx="65" cy="38" r="2" fill="currentColor" />
+            {/* Mouth */}
+            <path d="M50 82 C 55 88, 65 88, 70 82" />
         </g>
     </svg>
 );
