@@ -5,7 +5,7 @@ service cloud.firestore {
 
     function isFounder() {
       // In a real app, use custom claims: return request.auth.token.founder == true;
-      return request.auth.token.email == "founder@evuro.com";
+      return request.auth.token.email == "founder@evurodog.com";
     }
 
     match /dogBreeds/{breedId} {
