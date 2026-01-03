@@ -30,15 +30,15 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 bg-gradient-to-br from-yellow-50 to-orange-100 text-gray-800">
-        <section className="max-w-4xl mx-auto px-6 py-20 text-center space-y-8">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center space-y-8">
           {/* Logo & Hero */}
           <div className="flex justify-center">
-            <div className="w-32 h-32 p-4 bg-white/50 rounded-full shadow-lg">
+            <div className="w-24 h-24 sm:w-32 sm:h-32 p-4 bg-white/50 rounded-full shadow-lg">
                  <Logo className="text-primary" />
             </div>
           </div>
-          <h1 className="text-4xl font-bold tracking-tight">Welcome to Evuro</h1>
-          <p className="text-lg text-gray-600">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Welcome to Evuro</h1>
+          <p className="text-md sm:text-lg text-gray-600">
             Empowering pet parents with cinematic care, modular claims, and wallet-first reimbursements.
           </p>
 
@@ -61,7 +61,7 @@ export default function Home() {
             <div className="max-w-md mx-auto text-center">
                 <h4 className="font-semibold mb-2 text-gray-700">Stay Updated</h4>
                 <p className="text-sm text-gray-500 mb-4">Get pet care tips and exclusive offers delivered to your inbox.</p>
-                <form onSubmit={handleSubscribe} className="flex gap-2">
+                <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
                 <Input
                     type="email"
                     placeholder="Enter your email"

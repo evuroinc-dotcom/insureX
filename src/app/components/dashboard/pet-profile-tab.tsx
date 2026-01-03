@@ -178,7 +178,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                             onChange={onProfileImageUpload}
                             accept="image/*"
                         />
-                        <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
+                        <CardTitle className="font-headline text-xl sm:text-2xl">{dogName}'s Story Vault</CardTitle>
                     </div>
                     <CardDescription>Upload photos, vet records, and log milestones.</CardDescription>
                 </CardHeader>
@@ -211,7 +211,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
         <div className="md:col-span-2 space-y-8">
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Photo &amp; Document Upload</CardTitle>
+                    <CardTitle className="font-headline text-xl sm:text-2xl">Photo &amp; Document Upload</CardTitle>
                     <CardDescription>Add new photos or documents to {dogName}'s vault.
                     </CardDescription>
                 </CardHeader>
@@ -222,7 +222,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                                 <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
                                 {!isCameraOn && (
                                     <div className="absolute inset-0 flex items-center justify-center bg-muted/80 rounded-md">
-                                        <Camera className="w-16 h-16 text-muted-foreground/50" />
+                                        <Camera className="w-12 h-12 sm:w-16 sm:h-16 text-muted-foreground/50" />
                                     </div>
                                 )}
                            </div>
@@ -252,10 +252,10 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                            </Button>
                         </div>
                         <div 
-                            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-8 text-center h-full cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-4 sm:p-8 text-center h-full cursor-pointer"
                             onClick={() => galleryFileInputRef.current?.click()}
                         >
-                            <Upload className="w-10 h-10 text-muted-foreground" />
+                            <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
                             <p className="text-sm text-muted-foreground">Drag &amp; drop photos or records here, or click to browse.</p>
                             <input
                                 ref={galleryFileInputRef}
@@ -274,11 +274,11 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
             
             <Card>
                 <CardHeader>
-                    <CardTitle className="font-headline text-2xl">Memory Lane</CardTitle>
-                    <CardDescription>A gallery of your cherished moments and important records. (Up to 10 photos)</CardDescription>
+                    <CardTitle className="font-headline text-xl sm:text-2xl">Memory Lane</CardTitle>
+                    <CardDescription>A gallery of your cherished moments and important records. (Up to {MAX_PHOTOS} photos)</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
                          {photos.map((photo, index) => (
                              <div key={index} className="relative aspect-square">
                                 <Image src={photo} alt={`Photo ${index + 1}`} fill objectFit="cover" className="rounded-md" />
@@ -299,9 +299,9 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                                     <m.icon className="h-5 w-5 text-primary" />
                                 </div>
                                 <div className="flex-grow">
-                                    <p className="font-medium">{m.text}</p>
+                                    <p className="font-medium text-sm sm:text-base">{m.text}</p>
                                 </div>
-                                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
                                     <Calendar className="h-4 w-4"/>
                                     <span>{m.date}</span>
                                 </div>
