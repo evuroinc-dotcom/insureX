@@ -5,12 +5,47 @@ import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Wallet, Link as LinkIcon, CheckCircle, CreditCard } from 'lucide-react';
+import { Wallet, Link as LinkIcon, CheckCircle, CreditCard, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { loadStripe } from '@stripe/stripe-js';
+
+// Make sure to add your Stripe publishable key to your .env file
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!);
+
 
 export function WalletTab() {
   const [autoDebit, setAutoDebit] = useState(true);
   const [linkedWallet, setLinkedWallet] = useState<string | null>('0x1234...AbCd');
+  const [isStripeLoading, setIsStripeLoading] = useState(false);
+  const { toast } = useToast();
+
+  const handleStripeCheckout = async () => {
+    setIsStripeLoading(true);
+    try {
+        const response = await fetch('/api/stripe/checkout', {
+            method: 'POST',
+        });
+
+        const { sessionId, url } = await response.json();
+        
+        if(!response.ok || !url) {
+            throw new Error('Failed to create Stripe Checkout session.');
+        }
+
+        // Redirect to Stripe Checkout page
+        window.location.href = url;
+
+    } catch (error: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Payment Error',
+            description: error.message || 'Could not initiate the payment process. Please try again.',
+        });
+        setIsStripeLoading(false);
+    }
+  };
+
 
   return (
     <Card>
@@ -73,8 +108,12 @@ export function WalletTab() {
              <div className="p-4 bg-muted/50 rounded-lg">
                  <h4 className="font-semibold mb-2">Fund with Fiat</h4>
                  <p className="text-sm text-muted-foreground mb-4">Use a standard credit or debit card to pay for your policy premiums.</p>
-                 <Button variant="secondary">
-                     <CreditCard className="mr-2 h-4 w-4" />
+                 <Button variant="secondary" onClick={handleStripeCheckout} disabled={isStripeLoading}>
+                     {isStripeLoading ? (
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                     ) : (
+                        <CreditCard className="mr-2 h-4 w-4" />
+                     )}
                      Manage Card Payments
                  </Button>
              </div>
