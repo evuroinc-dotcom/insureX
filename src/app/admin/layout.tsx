@@ -90,10 +90,10 @@ export default function AdminLayout({
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="Email Branding">
-                    <Link href="/admin">
+                  <SidebarMenuButton asChild tooltip="Branding">
+                    <Link href="/admin/branding">
                       <Mail />
-                      <span>Email Branding</span>
+                      <span>Branding</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
