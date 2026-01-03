@@ -37,7 +37,7 @@ export default function CatInsurancePage() {
                     Keep Your Feline Friend Healthy and Happy
                 </h1>
                 <p className="text-lg md:text-xl text-yellow-700 max-w-3xl mx-auto">
-                    Cats are masters at hiding illness. Don't let unexpected vet bills catch you off guard. EvuroPet cat insurance covers accidents, illnesses, and chronic conditions so you can focus on what matters—your cat's wellbeing.
+                    Cats are masters at hiding illness. Don't let unexpected vet bills catch you off guard. InsureChime cat insurance covers accidents, illnesses, and chronic conditions so you can focus on what matters—your cat's wellbeing.
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Protect your cat today →</Button>
             </div>
@@ -90,7 +90,7 @@ export default function CatInsurancePage() {
 
         <div className="py-16">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl font-bold font-headline text-center mb-12">Why Cat Owners Choose EvuroPet</h2>
+                <h2 className="text-3xl font-bold font-headline text-center mb-12">Why Cat Owners Choose InsureChime</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
                     {whyChoose.map((item, index) => (
                         <div key={index} className="text-center p-4 rounded-lg bg-card border">

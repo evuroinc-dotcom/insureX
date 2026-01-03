@@ -17,12 +17,12 @@ export default function DashboardHeader() {
                 <Logo className="w-6 h-6 text-primary-foreground" />
             </div>
             <h1 className="text-md sm:text-xl font-bold font-headline text-primary-foreground">
-                EvuroDogWalk
+                InsureChime
             </h1>
         </Link>
       </div>
       <div className="flex items-center gap-2 sm:gap-4">
-        <h2 className="text-sm sm:text-lg font-semibold hidden sm:block text-gray-800">Client Resonance Machine</h2>
+        <h2 className="text-sm sm:text-lg font-semibold hidden sm:block text-gray-800">Admin Dashboard</h2>
         <Avatar>
           <AvatarImage src="https://picsum.photos/seed/admin/40/40" alt="Admin Avatar" data-ai-hint="person face" />
           <AvatarFallback>A</AvatarFallback>

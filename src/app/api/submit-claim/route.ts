@@ -45,11 +45,11 @@ function generateClaimId() {
 
 async function sendClaimConfirmationEmail(fields: formidable.Fields) {
     const userEmail = "user@example.com"; // In a real app, you'd get this from the user's session or the form
-    const emailSubject = "Your EvuroPet Claim has been Submitted";
+    const emailSubject = "Your InsureChime Claim has been Submitted";
     const emailBody = `
 Hello,
 
-Claim submitted through insurechime platform. We will be in touch. Follow medical procedures and common care courtesy. Be healthy be happy, EvuroPet
+Claim submitted through InsureChime platform. We will be in touch. Follow medical procedures and common care courtesy. Be healthy be happy, InsureChime
 
 Claim Details:
 Policy #: ${fields.policyNumber}
@@ -79,7 +79,7 @@ Visit Date: ${fields.visitDate}
     // });
     //
     // await transporter.sendMail({
-    //   from: '"EvuroPet" <no-reply@evurodog.com>',
+    //   from: '"InsureChime" <no-reply@insurechimepets.com>',
     //   to: userEmail,
     //   subject: emailSubject,
     //   text: emailBody,

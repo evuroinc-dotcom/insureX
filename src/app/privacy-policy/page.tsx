@@ -12,14 +12,14 @@ export default function PrivacyPolicyPage() {
             <h1 className="text-4xl font-bold font-headline text-primary mb-4">Privacy Policy</h1>
             <p className="text-sm text-muted-foreground">
               <strong>Last Updated:</strong> October 26, 2024<br />
-              <strong>Applies to:</strong> EvuroPet Insurance ("EvuroPet")
+              <strong>Applies to:</strong> InsureChime Pet Insurance ("InsureChime")
             </p>
 
             <hr className="my-8" />
 
             <h2 id="introduction">1. Introduction & Scope</h2>
             <p>
-              EvuroPet ("we," "us," "our") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website, mobile application, and pet insurance services (collectively, the "Services"). By using our Services, you agree to the collection and use of information in accordance with this policy.
+              InsureChime ("we," "us," "our"), a consumer product of Evuro Inc., is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website, mobile application, and pet insurance services (collectively, the "Services"). By using our Services, you agree to the collection and use of information in accordance with this policy.
             </p>
 
             <h2 id="information-we-collect">2. Information We Collect</h2>
@@ -88,8 +88,8 @@ export default function PrivacyPolicyPage() {
               If you have any questions about this Privacy Policy, please contact us at:
             </p>
             <p>
-              <strong>EvuroPet Insurance</strong><br />
-              📧 Email: privacy@evurodog.com<br />
+              <strong>InsureChime by Evuro Inc.</strong><br />
+              📧 Email: privacy@insurechimepets.com<br />
               📞 Phone: (410) 800-9258<br />
               📍 Address: 414 Light Street, Suite #104, Baltimore, MD 21230
             </p>

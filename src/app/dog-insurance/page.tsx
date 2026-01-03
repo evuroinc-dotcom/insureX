@@ -37,7 +37,7 @@ export default function DogInsurancePage() {
                     Comprehensive Dog Insurance
                 </h1>
                 <p className="text-lg md:text-xl text-yellow-700 max-w-3xl mx-auto">
-                    Protect your dog from unexpected accidents, illnesses, and hereditary conditions with EvuroPet's flexible coverage plans. From playful puppies to senior companions, we've got your furry family member covered.
+                    Protect your dog from unexpected accidents, illnesses, and hereditary conditions with InsureChime's flexible coverage plans. From playful puppies to senior companions, we've got your furry family member covered.
                 </p>
                 <Button size="lg" className="mt-8 text-lg">Get a free quote in 2 minutes →</Button>
             </div>
@@ -90,7 +90,7 @@ export default function DogInsurancePage() {
 
         <div className="py-16">
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 className="text-3xl font-bold font-headline text-center mb-12">Why Dog Owners Choose EvuroPet</h2>
+                <h2 className="text-3xl font-bold font-headline text-center mb-12">Why Dog Owners Choose InsureChime</h2>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
                     {whyChoose.map((item, index) => (
                         <div key={index} className="text-center p-4 rounded-lg bg-card border">

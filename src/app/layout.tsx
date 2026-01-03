@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'EVUROPET INSURANCE COVERAGE | InsureChime Pets',
+  title: 'InsureChime Pet Insurance | by Evuro Inc.',
   description: 'Protect your pup. Earn while you walk.',
 };
 

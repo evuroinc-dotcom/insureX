@@ -19,9 +19,9 @@ export function Header() {
                 <Phone className="w-3 h-3 mr-1" />
                 <span className="hidden sm:inline">(410) 800-9258</span>
               </a>
-              <a href="mailto:evuro@insurechimepets.com" className="flex items-center hover:text-yellow-200 transition">
+              <a href="mailto:support@insurechimepets.com" className="flex items-center hover:text-yellow-200 transition">
                 <Mail className="w-3 h-3 mr-1" />
-                <span className="hidden sm:inline">evuro@insurechimepets.com</span>
+                <span className="hidden sm:inline">support@insurechimepets.com</span>
               </a>
             </div>
             <div className="flex items-center space-x-3">
@@ -42,9 +42,9 @@ export function Header() {
               </div>
               <div>
                 <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent">
-                  EVURO
+                  InsureChime
                 </h1>
-                <p className="text-xs text-muted-foreground -mt-1 font-medium">Pet Insurance</p>
+                <p className="text-xs text-muted-foreground -mt-1 font-medium">by Evuro</p>
               </div>
             </div>
           </Link>

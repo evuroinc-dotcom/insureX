@@ -15,7 +15,7 @@ export default function DashboardHeader() {
           <Logo className="w-6 h-6 text-primary-foreground" />
         </div>
         <h1 className="text-base sm:text-xl font-bold font-headline text-foreground group-hover:text-primary transition-colors">
-          EVUROPET
+          InsureChime
         </h1>
       </Link>
       <div className="flex items-center gap-4">

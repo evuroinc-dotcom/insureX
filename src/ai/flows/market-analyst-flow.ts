@@ -65,7 +65,7 @@ const prompt = ai.definePrompt({
   name: 'marketAnalystPrompt',
   input: {schema: marketAnalystFlowInputSchema},
   output: {schema: MarketAnalystOutputSchema},
-  prompt: `You are an expert market research analyst for the pet insurance industry. Your task is to compare our company's (EvuroPet) plans against the broader market average.
+  prompt: `You are an expert market research analyst for the pet insurance industry. Your task is to compare our company's (InsureChime) plans against the broader market average.
 
 Our plans are:
 - Basic: $25/mo, $5,000 annual limit, 70% reimbursement, $500 deductible.

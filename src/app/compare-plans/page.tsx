@@ -138,7 +138,7 @@ export default function ComparePlansPage() {
                                 <TableHeader>
                                     <TableRow>
                                         <TableHead>Plan</TableHead>
-                                        <TableHead>EvuroPet Average</TableHead>
+                                        <TableHead>InsureChime Average</TableHead>
                                         <TableHead>Market Average</TableHead>
                                         <TableHead>Key Difference</TableHead>
                                     </TableRow>

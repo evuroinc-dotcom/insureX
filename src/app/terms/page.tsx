@@ -12,7 +12,7 @@ export default function TermsOfServicePage() {
             <h1 className="text-4xl font-bold font-headline text-primary mb-4">Terms of Service</h1>
             <p className="text-sm text-muted-foreground">
               <strong>Effective Date:</strong> September 21st, 2025<br />
-              <strong>Applies to:</strong> EvuroPet™ Insurance<br />
+              <strong>Applies to:</strong> InsureChime™ Pet Insurance<br />
               <strong>Parent Company:</strong> Evuro Inc
             </p>
 
@@ -20,10 +20,10 @@ export default function TermsOfServicePage() {
 
             <h2 id="introduction">1. Introduction</h2>
             <p>
-              EvuroPet™ Insurance ("EvuroPet™," "we," or "us") provides pet insurance products, services, and digital tools that enable pet owners ("Users," "you," or "Policyholders") to protect their pets through comprehensive coverage plans, claims management, wellness programs, and related services ("Services"). These Services may be accessed via our websites, mobile applications, or affiliated platforms ("Sites").
+              InsureChime™ Pet Insurance ("InsureChime™," "we," or "us") provides pet insurance products, services, and digital tools that enable pet owners ("Users," "you," or "Policyholders") to protect their pets through comprehensive coverage plans, claims management, wellness programs, and related services ("Services"). These Services may be accessed via our websites, mobile applications, or affiliated platforms ("Sites").
             </p>
             <p>
-              By accessing or using our Sites or Services, or by purchasing an insurance policy from EvuroPet™, you agree to be bound by these Terms of Service ("Terms"). If you do not agree, you must not use the Services or purchase coverage.
+              By accessing or using our Sites or Services, or by purchasing an insurance policy from InsureChime™, you agree to be bound by these Terms of Service ("Terms"). If you do not agree, you must not use the Services or purchase coverage.
             </p>
 
             <h2 id="eligibility">2. Eligibility</h2>
@@ -41,7 +41,7 @@ export default function TermsOfServicePage() {
             </ul>
 
             <h2 id="services-overview">4. Services Overview</h2>
-            <p>EvuroPet™ Insurance offers:</p>
+            <p>InsureChime™ Insurance offers:</p>
             <ul>
               <li><strong>Pet Health Insurance Plans:</strong> Coverage for accidents, illnesses, hereditary conditions, and optional wellness care</li>
               <li><strong>Claims Processing:</strong> Digital claims submission, tracking, and reimbursement management</li>
@@ -196,7 +196,7 @@ export default function TermsOfServicePage() {
             <p>We will provide advance written notice as required by applicable state law (typically 10-30 days).</p>
 
             <h2 id="intellectual-property">12. Intellectual Property</h2>
-            <p>All content, branding, logos, trademarks, software, and technology are the exclusive property of EvuroPet™ and Evuro Inc. You may not use our intellectual property without prior written consent.</p>
+            <p>All content, branding, logos, trademarks, software, and technology are the exclusive property of InsureChime™ and Evuro Inc. You may not use our intellectual property without prior written consent.</p>
 
             <h2 id="third-party">13. Third-Party Services</h2>
             <p>Our Services may integrate with or reference third-party veterinary providers, payment processors, or service partners. We are not responsible for the actions, services, or privacy practices of third parties.</p>
@@ -211,7 +211,7 @@ export default function TermsOfServicePage() {
             </ul>
 
             <h2 id="indemnification">15. Indemnification</h2>
-            <p>You agree to indemnify, defend, and hold harmless EvuroPet™, Evuro Inc, and their affiliates, officers, employees, and agents from any claims, damages, losses, or expenses (including legal fees) arising from:</p>
+            <p>You agree to indemnify, defend, and hold harmless InsureChime™, Evuro Inc, and their affiliates, officers, employees, and agents from any claims, damages, losses, or expenses (including legal fees) arising from:</p>
             <ul>
               <li>Your breach of these Terms</li>
               <li>Fraudulent claims or misrepresentation</li>
@@ -228,7 +228,7 @@ export default function TermsOfServicePage() {
             <p>You agree to resolve disputes individually and waive the right to participate in class actions, except where prohibited by law.</p>
 
             <h2 id="compliance">17. Regulatory Compliance</h2>
-            <p>EvuroPet™ operates in compliance with state insurance laws and regulations. Insurance policies are underwritten by licensed insurance carriers. Licensing information and regulatory disclosures are available upon request and on our website.</p>
+            <p>InsureChime™ operates in compliance with state insurance laws and regulations. Insurance policies are underwritten by licensed insurance carriers. Licensing information and regulatory disclosures are available upon request and on our website.</p>
 
             <h2 id="changes">18. Changes to Terms</h2>
             <p>We may update these Terms at any time to reflect:</p>
@@ -247,16 +247,16 @@ export default function TermsOfServicePage() {
               For questions, support, or policy assistance, contact:
             </p>
             <p>
-              <strong>EvuroPet™ Insurance</strong><br />
+              <strong>InsureChime™ Pet Insurance</strong><br />
               Parent Company: Evuro Inc
             </p>
             <p>
-              📧 Email: support@evurodog.com | claims@evuropet.com<br />
-              🌐 Website: www.evurodog.com<br />
+              📧 Email: support@insurechimepets.com | claims@insurechimepets.com<br />
+              🌐 Website: www.insurechimepets.com<br />
               📍 Address: 414 Light Street, Baltimore, MD 21230<br />
               📞 Phone: (410) 800-9258
             </p>
-            <p className="font-bold">Powered by Insurechime capital © 2025</p>
+            <p className="font-bold">A product of Evuro Inc. © 2025</p>
 
             <div className="mt-8 p-4 border-l-4 border-destructive bg-destructive/10 text-destructive-foreground">
                 <p className="font-bold">Important Notice</p>

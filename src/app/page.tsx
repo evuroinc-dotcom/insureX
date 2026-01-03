@@ -37,9 +37,9 @@ export default function Home() {
                  <Logo className="text-primary" />
             </div>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Welcome to Evuro</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Welcome to InsureChime</h1>
           <p className="text-md sm:text-lg text-gray-600">
-            Empowering pet parents with cinematic care, modular claims, and wallet-first reimbursements.
+            Empowering pet parents with cinematic care, modular claims, and wallet-first reimbursements. A consumer product from Evuro Inc.
           </p>
 
           {/* CTA Buttons */}

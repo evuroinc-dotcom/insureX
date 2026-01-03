@@ -33,9 +33,9 @@ export function Footer() {
               </div>
               <div>
                 <h3 className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent">
-                  EVURO
+                  InsureChime
                 </h3>
-                <p className="text-xs text-gray-400">Pet Insurance</p>
+                <p className="text-xs text-gray-400">by Evuro Inc</p>
               </div>
             </div>
             <p className="text-sm text-gray-400 mb-4">
@@ -95,7 +95,7 @@ export function Footer() {
                   <Mail className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                   <div>
                     <p className="text-white font-medium">Email Support</p>
-                    <a href="mailto:evuro@insurechimepets.com" className="hover:text-yellow-400 transition">evuro@insurechimepets.com</a>
+                    <a href="mailto:support@insurechimepets.com" className="hover:text-yellow-400 transition">support@insurechimepets.com</a>
                   </div>
                 </button>
               </li>
@@ -116,7 +116,7 @@ export function Footer() {
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-            <p>Powered by Insurechime capital © 2025</p>
+            <p>A product of Evuro Inc. © 2025</p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy</Link>
               <Link href="/research" className="hover:text-yellow-400 transition">Research</Link>
