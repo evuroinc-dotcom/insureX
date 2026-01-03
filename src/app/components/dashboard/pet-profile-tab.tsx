@@ -16,16 +16,18 @@ const milestones = [
     { id: 2, icon: PawPrint, text: "First Park Visit", date: "2023-08-15" },
 ];
 
-export function PetProfileTab() {
+type PetProfileTabProps = {
+  profileImage: string | undefined;
+  onProfileImageUpload: (event: React.ChangeEvent<HTMLInputElement>) => void;
+};
+
+
+export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfileTabProps) {
   const [dogName, setDogName] = useState('');
   const [milestone, setMilestone] = useState('');
   const [photos, setPhotos] = useState<string[]>([]);
   const { toast } = useToast();
   
-  const defaultDogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
-  const [profileImage, setProfileImage] = useState<string | undefined>(defaultDogProfileImage?.imageUrl);
-
-
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isCameraOn, setIsCameraOn] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -109,18 +111,6 @@ export function PetProfileTab() {
     }
   };
 
-  const handleProfileImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      setProfileImage(URL.createObjectURL(file));
-      toast({
-        title: "Profile Photo Updated!",
-        description: "Your pet's new look is saved.",
-      });
-    }
-  };
-
-
   const takePicture = () => {
     if (videoRef.current && canvasRef.current && isCameraOn) {
       const context = canvasRef.current.getContext('2d');
@@ -163,7 +153,7 @@ export function PetProfileTab() {
                             ref={profileFileInputRef}
                             type="file"
                             className="hidden"
-                            onChange={handleProfileImageUpload}
+                            onChange={onProfileImageUpload}
                             accept="image/*"
                         />
                         <CardTitle className="font-headline text-2xl">{dogName}'s Story Vault</CardTitle>
@@ -303,5 +293,3 @@ export function PetProfileTab() {
     </div>
   );
 }
-
-    
