@@ -11,24 +11,24 @@ export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => 
       {...props}
     >
         <g stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
-            {/* Head outline */}
-            <path d="M30 70 C10 50, 10 20, 40 10 C60 5, 85 20, 90 45 C95 70, 80 95, 50 90 C20 85, 30 70, 30 70" fill="currentColor" fillOpacity="0.05" />
+            {/* Head */}
+            <circle cx="50" cy="50" r="40" fill="currentColor" fillOpacity="0.05" />
 
             {/* Left Ear */}
-            <path d="M40 10 C30 15, 25 30, 32 40" fill="currentColor" fillOpacity="0.1"/>
-
+            <path d="M15 45 C 5 55, 5 75, 18 75 C 30 75, 30 60, 15 45" />
+            
             {/* Right Ear */}
-            <path d="M78 28 C 88 32, 95 50, 88 55" />
+            <path d="M85 45 C 95 55, 95 75, 82 75 C 70 75, 70 60, 85 45" />
 
             {/* Eyes */}
-            <circle cx="48" cy="48" r="3" fill="currentColor" />
-            <circle cx="70" cy="52" r="3.5" fill="currentColor" />
-
+            <circle cx="38" cy="48" r="3" fill="currentColor" />
+            <circle cx="62" cy="48" r="3" fill="currentColor" />
+            
             {/* Nose */}
-            <path d="M68 75 C 65 80, 60 82, 58 78 C 56 74, 58 70, 62 70" fill="currentColor" />
+            <circle cx="50" cy="62" r="4" fill="currentColor" />
 
             {/* Mouth */}
-            <path d="M50 82 C 55 88, 65 88, 70 82" />
+            <path d="M35 75 Q 50 85, 65 75" />
         </g>
     </svg>
 );
