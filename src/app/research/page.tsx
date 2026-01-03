@@ -1,19 +1,33 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { BookOpenCheck, BrainCircuit, Loader2, TriangleAlert, Dog } from 'lucide-react';
+import { BookOpenCheck, BrainCircuit, Loader2, TriangleAlert, Dog, Search } from 'lucide-react';
 import { performResearch, type ResearchOutput } from '@/ai/flows/research-flow';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import BreedProfile from '@/app/components/BreedProfile.js';
 import { useDogBreed } from '@/hooks/useDogBreed.js';
+
+// A simple debounce function
+function debounce<F extends (...args: any[]) => any>(func: F, waitFor: number) {
+  let timeout: NodeJS.Timeout;
+
+  return (...args: Parameters<F>): Promise<ReturnType<F>> =>
+    new Promise(resolve => {
+      if (timeout) {
+        clearTimeout(timeout);
+      }
+
+      timeout = setTimeout(() => resolve(func(...args)), waitFor);
+    });
+}
 
 
 export default function ResearchPage() {
@@ -21,10 +35,30 @@ export default function ResearchPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<ResearchOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [selectedBreed, setSelectedBreed] = useState('');
   
-  const { data: breedData, loading: breedLoading, error: breedError } = useDogBreed(selectedBreed);
+  const [breedSearch, setBreedSearch] = useState('');
+  const [selectedBreedId, setSelectedBreedId] = useState('');
+  
+  const { data: breedData, loading: breedLoading, error: breedError } = useDogBreed(selectedBreedId);
 
+  const debouncedSearch = useMemo(
+    () =>
+      debounce((searchTerm: string) => {
+        const termAsId = searchTerm.trim().toLowerCase().replace(/ /g, '_');
+        setSelectedBreedId(termAsId);
+      }, 300),
+    []
+  );
+
+  const handleBreedSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newSearchTerm = e.target.value;
+    setBreedSearch(newSearchTerm);
+    if(newSearchTerm === '') {
+        setSelectedBreedId('');
+    } else {
+        debouncedSearch(newSearchTerm);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,7 +71,7 @@ export default function ResearchPage() {
     setResult(null);
 
     try {
-      const researchTopic = selectedBreed && breedData ? `Regarding the ${breedData.name}, ${topic}` : topic;
+      const researchTopic = selectedBreedId && breedData ? `Regarding the ${breedData.name}, ${topic}` : topic;
       const response = await performResearch({ topic: researchTopic });
       setResult(response);
     } catch (e) {
@@ -47,22 +81,6 @@ export default function ResearchPage() {
       setIsLoading(false);
     }
   };
-  
-    // Dummy list of breeds for the selector
-    const dogBreeds = [
-        { id: 'labrador_retriever', name: 'Labrador Retriever' },
-        { id: 'golden_retriever', name: 'Golden Retriever' },
-        // Add other breed IDs and names here as they are added to the seeder
-    ];
-
-  const handleBreedChange = (value: string) => {
-    if (value === 'general') {
-      setSelectedBreed('');
-    } else {
-      setSelectedBreed(value);
-    }
-  };
-
 
   const LoadingSkeleton = () => (
     <div className="mt-8 space-y-6">
@@ -102,17 +120,16 @@ export default function ResearchPage() {
                 </CardHeader>
                 <CardContent>
                   <form onSubmit={handleSubmit} className="space-y-6">
-                    <Select onValueChange={handleBreedChange} value={selectedBreed || 'general'}>
-                        <SelectTrigger>
-                            <SelectValue placeholder="Optional: Select a breed for context" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            <SelectItem value="general">General Research</SelectItem>
-                            {dogBreeds.map(breed => (
-                                <SelectItem key={breed.id} value={breed.id}>{breed.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input
+                            type="text"
+                            placeholder="Optional: Type a breed for context (e.g. Labrador Retriever)"
+                            value={breedSearch}
+                            onChange={handleBreedSearchChange}
+                            className="pl-10"
+                        />
+                    </div>
                     <Textarea
                       name="topic"
                       placeholder="e.g., 'Canine cognitive dysfunction syndrome treatments' or 'Feline chronic kidney disease management'"
@@ -175,7 +192,7 @@ export default function ResearchPage() {
                             <Dog className="w-6 h-6 text-primary" />
                             <CardTitle>Breed Knowledge Base</CardTitle>
                         </div>
-                        <CardDescription>Select a breed to view its baseline information profile from our database.</CardDescription>
+                        <CardDescription>Type a breed in the search box to view its profile from our database.</CardDescription>
                     </CardHeader>
                     <CardContent>
                        <BreedProfile breed={breedData} loading={breedLoading} />
