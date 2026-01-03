@@ -16,6 +16,8 @@ const milestones = [
     { id: 2, icon: PawPrint, text: "First Park Visit", date: "2023-08-15" },
 ];
 
+const MAX_PHOTOS = 10;
+
 type PetProfileTabProps = {
   profileImage: string | undefined;
   onProfileImageUpload: (event: React.ChangeEvent<HTMLInputElement>) => void;
@@ -103,6 +105,17 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
   const handleGalleryUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
     const files = event.target.files;
     if (files) {
+      if (photos.length + files.length > MAX_PHOTOS) {
+        toast({
+          variant: 'destructive',
+          title: 'Gallery Full',
+          description: `You can only upload up to ${MAX_PHOTOS} photos. Please remove some photos before adding new ones.`,
+        });
+        if (galleryFileInputRef.current) {
+          galleryFileInputRef.current.value = '';
+        }
+        return;
+      }
       const newPhotos: string[] = [];
       for (let i = 0; i < files.length; i++) {
         newPhotos.push(URL.createObjectURL(files[i]));
@@ -112,6 +125,15 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
   };
 
   const takePicture = () => {
+    if (photos.length >= MAX_PHOTOS) {
+      toast({
+        variant: 'destructive',
+        title: 'Gallery Full',
+        description: `You already have ${MAX_PHOTOS} photos. Please remove one to add a new one.`,
+      });
+      return;
+    }
+
     if (videoRef.current && canvasRef.current && isCameraOn) {
       const context = canvasRef.current.getContext('2d');
       if (context) {
@@ -253,7 +275,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
             <Card>
                 <CardHeader>
                     <CardTitle className="font-headline text-2xl">Memory Lane</CardTitle>
-                    <CardDescription>A gallery of your cherished moments and important records.</CardDescription>
+                    <CardDescription>A gallery of your cherished moments and important records. (Up to 10 photos)</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
