@@ -43,6 +43,52 @@ function generateClaimId() {
   return 'CLM-' + Math.random().toString(36).substring(2, 10).toUpperCase();
 }
 
+async function sendClaimConfirmationEmail(fields: formidable.Fields) {
+    const userEmail = "user@example.com"; // In a real app, you'd get this from the user's session or the form
+    const emailSubject = "Your EvuroPet Claim has been Submitted";
+    const emailBody = `
+Hello,
+
+Claim submitted through insurechime platform. We will be in touch. Follow medical procedures and common care courtesy. Be healthy be happy, EvuroPet
+
+Claim Details:
+Policy #: ${fields.policyNumber}
+Pet Name: ${fields.petName}
+Visit Date: ${fields.visitDate}
+    `;
+
+    // In a real application, you would use an email service like Nodemailer, SendGrid, or AWS SES here.
+    // For this simulation, we will just log it to the console.
+    console.log("--- SIMULATING EMAIL ---");
+    console.log(`To: ${userEmail}`);
+    console.log(`Subject: ${emailSubject}`);
+    console.log("Body:", emailBody);
+    console.log("----------------------");
+
+    // This is where the actual email sending logic would go.
+    // For example, with Nodemailer:
+    //
+    // let transporter = nodemailer.createTransport({
+    //   host: "smtp.example.com",
+    //   port: 587,
+    //   secure: false, // true for 465, false for other ports
+    //   auth: {
+    //     user: process.env.SMTP_USER,
+    //     pass: process.env.SMTP_PASS,
+    //   },
+    // });
+    //
+    // await transporter.sendMail({
+    //   from: '"EvuroPet" <no-reply@evurodog.com>',
+    //   to: userEmail,
+    //   subject: emailSubject,
+    //   text: emailBody,
+    // });
+    
+    return Promise.resolve();
+}
+
+
 export async function POST(req: NextRequest) {
   if (req.method !== 'POST') {
     return NextResponse.json({ error: 'Method not allowed' }, { status: 405 });
@@ -66,9 +112,15 @@ export async function POST(req: NextRequest) {
     if (!petName || !policyNumber || !visitDate || !clinicName || !totalCost || !paidAmount) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
+    
+    const claimId = generateClaimId();
+
+    // Simulate sending email
+    await sendClaimConfirmationEmail(fields);
+
 
     // Optional: Save to database
-    // await db.claims.create({ ...fields, files });
+    // await db.claims.create({ ...fields, files, claimId });
 
     // Optional: Trigger credit reporting logic
     if (creditReporting === 'true') {
@@ -81,7 +133,7 @@ export async function POST(req: NextRequest) {
     console.log('Wallet reimbursement triggered for', policyNumber, 'amount', reimbursement);
 
 
-    return NextResponse.json({ message: 'Claim submitted successfully', claimId: generateClaimId() }, { status: 200 });
+    return NextResponse.json({ message: 'Claim submitted successfully', claimId: claimId }, { status: 200 });
 
   } catch (error) {
     console.error('Claim submission error:', error);
