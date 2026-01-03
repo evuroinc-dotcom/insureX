@@ -1,5 +1,5 @@
 
-import { Home, ShieldCheck, Users, Settings, Mail, Megaphone, MapPin, Building, ScanLine, FlaskConical } from 'lucide-react';
+import { Home, ShieldCheck, Users, Settings, ImageIcon, Megaphone, MapPin, Building, ScanLine, FlaskConical } from 'lucide-react';
 import Link from 'next/link';
 import {
   Sidebar,
@@ -92,7 +92,7 @@ export default function AdminLayout({
                  <SidebarMenuItem>
                   <SidebarMenuButton asChild tooltip="Branding">
                     <Link href="/admin/branding">
-                      <Mail />
+                      <ImageIcon />
                       <span>Branding</span>
                     </Link>
                   </SidebarMenuButton>

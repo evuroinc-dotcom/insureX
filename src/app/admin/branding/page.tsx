@@ -55,7 +55,7 @@ export default function AdminBrandingPage() {
       if (response.ok) {
         toast({
           title: 'Upload Successful',
-          description: 'Your new logo has been uploaded and applied.',
+          description: 'Your new logo has been uploaded. It may take a moment to appear.',
         });
         // Force a reload of the page to show the new logo in the header
         window.location.reload();
@@ -76,8 +76,8 @@ export default function AdminBrandingPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-bold text-2xl">Branding & Logo</CardTitle>
-        <CardDescription>Upload your company logo. The file must be in SVG format.</CardDescription>
+        <CardTitle className="font-bold text-2xl">Site Branding</CardTitle>
+        <CardDescription>Upload your company logo. The file must be in SVG format and will be applied across the site.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="space-y-2">
