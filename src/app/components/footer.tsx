@@ -91,13 +91,11 @@ export function Footer() {
                 </div>
               </li>
               <li className="flex items-start">
-                <button onClick={() => setIsSubscribing(true)} className="flex items-start text-left w-full">
                   <Mail className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
                   <div>
                     <p className="text-white font-medium">Email Support</p>
                     <a href="mailto:support@insurechimepets.com" className="hover:text-yellow-400 transition">support@insurechimepets.com</a>
                   </div>
-                </button>
               </li>
               <li className="flex items-start">
                 <MapPin className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
