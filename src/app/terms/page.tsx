@@ -248,7 +248,8 @@ export default function TermsOfServicePage() {
             </p>
             <p>
               <strong>InsureChime™ Pet Insurance</strong><br />
-              Parent Company: Evuro Inc
+              Parent Company: Evuro Inc<br />
+              InsureChime Capital
             </p>
             <p>
               📧 Email: support@insurechimepets.com | claims@insurechimepets.com<br />
