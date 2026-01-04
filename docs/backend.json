@@ -1,31 +1,30 @@
+
 {
   "entities": {
     "DogBreed": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "DogBreed",
+      "title": "Dog Breed",
       "type": "object",
-      "description": "Represents a dog breed with its attributes and characteristics.",
+      "description": "Represents a dog breed with its attributes, characteristics, and a collection of descriptive sentences for AI context.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the dog breed.",
-          "format": "string"
+          "description": "Unique, machine-readable identifier for the dog breed (e.g., 'labrador_retriever')."
         },
         "name": {
           "type": "string",
-          "description": "The name of the dog breed."
+          "description": "The common display name of the dog breed (e.g., 'Labrador Retriever')."
         },
         "size": {
           "type": "string",
-          "description": "The size category of the dog breed (e.g., Large, Small, Medium)."
+          "description": "The general size category of the dog breed (e.g., 'Small', 'Medium', 'Large', 'Giant')."
         },
         "category": {
           "type": "string",
-          "description": "The category of the dog breed (e.g., Sporting, Hound, Terrier)."
+          "description": "The AKC-style group or category of the dog breed (e.g., 'Sporting', 'Hound', 'Herding')."
         },
         "sentences": {
           "type": "array",
-          "description": "An array of sentences describing the dog breed.",
+          "description": "An array of 10-12 concise sentences describing the breed's temperament, history, health, and needs. This is used as a primary knowledge source for the AI.",
           "items": {
             "type": "string"
           }
@@ -47,11 +46,11 @@
     ]
   },
   "firestore": {
-    "dogBreeds": {
+    "/dogBreeds/{dogBreedId}": {
       "schema": {
         "$ref": "#/entities/DogBreed"
       },
-      "description": "Stores detailed information about various dog breeds."
+      "description": "Stores a curated collection of dog breed profiles, used as a foundational knowledge base for the AI Veterinary Researcher."
     }
   }
 }
