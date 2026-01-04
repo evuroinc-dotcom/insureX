@@ -259,7 +259,7 @@ export default function TermsOfServicePage() {
             </p>
             <p className="font-bold">A product of Evuro Inc. © 2025</p>
 
-            <div className="mt-8 p-4 border-l-4 border-destructive bg-destructive/10 text-destructive-foreground">
+            <div className="mt-8 rounded-lg border-l-4 border-yellow-500 bg-yellow-50 p-4 text-yellow-900">
                 <p className="font-bold">Important Notice</p>
                 <p>This Terms of Service document is a legal agreement. Your insurance coverage is governed by your individual Policy Document, which includes specific terms, conditions, exclusions, and limitations. In the event of any conflict between these Terms and your Policy Document, your Policy Document controls. Please review all documents carefully.</p>
             </div>
@@ -270,3 +270,5 @@ export default function TermsOfServicePage() {
     </div>
   );
 }
+
+    
