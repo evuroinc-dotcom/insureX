@@ -154,69 +154,49 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
 
 
   return (
-    <div className="grid gap-8 md:grid-cols-3">
-        {/* Left Column */}
-        <div className="md:col-span-1 space-y-8">
-            <Card>
-                <CardHeader>
-                    <div className="flex items-center gap-4">
-                        <div 
-                          className="relative w-12 h-12 p-1 bg-primary/10 rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors"
-                          onClick={() => profileFileInputRef.current?.click()}
-                        >
-                           {profileImage ? (
-                                <Image src={profileImage} alt="Dog Profile" width={40} height={40} className="rounded-full object-cover aspect-square" />
-                           ) : (
-                                <Dog className="w-6 h-6 text-primary" />
-                           )}
-                           
-                        </div>
-                        <input
-                            ref={profileFileInputRef}
-                            type="file"
-                            className="hidden"
-                            onChange={onProfileImageUpload}
-                            accept="image/*"
-                        />
-                        <CardTitle className="font-headline text-xl sm:text-2xl">{dogName}'s Story Vault</CardTitle>
-                    </div>
-                    <CardDescription>Upload photos, vet records, and log milestones.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    {dogProfileImage && <Image src={dogProfileImage.imageUrl} alt={dogProfileImage.description} width={600} height={400} className="rounded-lg mb-4" data-ai-hint={dogProfileImage.imageHint} />}
-                    <p className="text-center text-sm text-muted-foreground">This is the beginning of {dogName}'s beautiful story.</p>
-                </CardContent>
-            </Card>
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline">Add a Milestone</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                     <div className="space-y-2">
-                        <Textarea 
-                            placeholder={`What's a new memory with ${dogName}?`} 
-                            value={milestone} 
-                            onChange={(e) => setMilestone(e.target.value)}
-                        />
-                    </div>
-                    <Button onClick={handleAddMilestone} className="w-full">
-                        <PlusCircle className="mr-2" />
-                        Save Milestone
-                    </Button>
-                </CardContent>
-            </Card>
-        </div>
-
-        {/* Right Column */}
-        <div className="md:col-span-2 space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl sm:text-2xl">Photo &amp; Document Upload</CardTitle>
-                    <CardDescription>Add new photos or documents to {dogName}'s vault.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="space-y-8">
+        <Card className="overflow-hidden">
+            {dogProfileImage && (
+              <div className="h-48 bg-cover bg-center" style={{backgroundImage: `url(${dogProfileImage.imageUrl})`}} data-ai-hint={dogProfileImage.imageHint}>
+              </div>
+            )}
+            <CardHeader className="flex flex-col sm:flex-row items-center gap-4 -mt-16 sm:-mt-12 z-10 p-4">
+                <div 
+                  className="relative w-24 h-24 sm:w-32 sm:h-32 p-1 bg-background rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors ring-4 ring-background"
+                  onClick={() => profileFileInputRef.current?.click()}
+                >
+                   {profileImage ? (
+                        <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-cover aspect-square" />
+                   ) : (
+                        <Dog className="w-16 h-16 text-primary" />
+                   )}
+                   <div className="absolute bottom-1 right-1 bg-primary text-primary-foreground rounded-full p-1.5">
+                       <Camera className="w-4 h-4"/>
+                   </div>
+                </div>
+                <input
+                    ref={profileFileInputRef}
+                    type="file"
+                    className="hidden"
+                    onChange={onProfileImageUpload}
+                    accept="image/*"
+                />
+                <div className="text-center sm:text-left">
+                    <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
+                    <CardDescription className="text-base">This is the beginning of {dogName}'s beautiful story. Upload photos, vet records, and log milestones to cherish every moment.</CardDescription>
+                </div>
+            </CardHeader>
+        </Card>
+        
+        <div className="grid gap-8 md:grid-cols-2">
+            {/* Left Column: Capture */}
+            <div className="space-y-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl sm:text-2xl">Capture a New Memory</CardTitle>
+                        <CardDescription>Add new photos to {dogName}'s vault using your camera or by uploading files.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
                        <div className="space-y-4">
                            <div className="relative">
                                 <video ref={videoRef} className="w-full aspect-video rounded-md bg-muted" autoPlay muted playsInline />
@@ -242,21 +222,31 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                                     <Video className="mr-2" /> Start Camera
                                 </Button>
                             ) : (
+                                <>
                                 <Button onClick={stopCamera} variant="outline" className="w-full">
                                     <VideoOff className="mr-2" /> Stop Camera
                                 </Button>
+                                <Button onClick={takePicture} className="w-full">
+                                   <Camera className="mr-2" /> Take Picture
+                               </Button>
+                               </>
                             )}
                            </div>
-                           <Button onClick={takePicture} disabled={!isCameraOn} className="w-full">
-                               <Camera className="mr-2" /> Take Picture
-                           </Button>
+                        </div>
+                        <div className="relative">
+                            <div className="absolute inset-0 flex items-center">
+                                <span className="w-full border-t" />
+                            </div>
+                            <div className="relative flex justify-center text-xs uppercase">
+                                <span className="bg-card px-2 text-muted-foreground">Or</span>
+                            </div>
                         </div>
                         <div 
-                            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-4 sm:p-8 text-center h-full cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-4 sm:p-8 text-center h-full cursor-pointer hover:border-primary/50 hover:bg-primary/10 transition-colors"
                             onClick={() => galleryFileInputRef.current?.click()}
                         >
                             <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
-                            <p className="text-sm text-muted-foreground">Drag &amp; drop photos or records here, or click to browse.</p>
+                            <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
                             <input
                                 ref={galleryFileInputRef}
                                 type="file"
@@ -265,52 +255,71 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                                 onChange={handleGalleryUpload}
                                 accept="image/*,.pdf,.doc,.docx"
                             />
-                            <Button variant="secondary">Upload Files</Button>
                         </div>
-                    </div>
-                     <canvas ref={canvasRef} style={{ display: 'none' }} />
-                </CardContent>
-            </Card>
-            
-            <Card>
-                <CardHeader>
-                    <CardTitle className="font-headline text-xl sm:text-2xl">Memory Lane</CardTitle>
-                    <CardDescription>A gallery of your cherished moments and important records. (Up to {MAX_PHOTOS} photos)</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
-                         {photos.map((photo, index) => (
-                             <div key={index} className="relative aspect-square">
-                                <Image src={photo} alt={`Photo ${index + 1}`} fill objectFit="cover" className="rounded-md" />
-                             </div>
-                         ))}
-                         {photos.length === 0 && (
-                            <div className="col-span-full text-center text-muted-foreground py-8">
-                                <ImageIcon className="mx-auto h-12 w-12" />
-                                <p>Your photo gallery is empty.</p>
-                                <p>Add some photos to start your story!</p>
-                            </div>
-                         )}
-                    </div>
-                     <div className="mt-6 space-y-4">
-                        {milestones.map(m => (
-                            <div key={m.id} className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
-                                <div className="p-2 bg-background rounded-full">
-                                    <m.icon className="h-5 w-5 text-primary" />
-                                </div>
-                                <div className="flex-grow">
-                                    <p className="font-medium text-sm sm:text-base">{m.text}</p>
-                                </div>
-                                <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-                                    <Calendar className="h-4 w-4"/>
-                                    <span>{m.date}</span>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </CardContent>
-            </Card>
+                         <canvas ref={canvasRef} style={{ display: 'none' }} />
+                    </CardContent>
+                </Card>
+            </div>
 
+            {/* Right Column: Display */}
+            <div className="space-y-8">
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline text-xl sm:text-2xl">Memory Lane</CardTitle>
+                        <CardDescription>A gallery of your cherished moments and important records. (Up to {MAX_PHOTOS} photos)</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
+                             {photos.map((photo, index) => (
+                                 <div key={index} className="relative aspect-square">
+                                    <Image src={photo} alt={`Photo ${index + 1}`} fill objectFit="cover" className="rounded-md" />
+                                 </div>
+                             ))}
+                             {photos.length === 0 && (
+                                <div className="col-span-full text-center text-muted-foreground py-8">
+                                    <ImageIcon className="mx-auto h-12 w-12" />
+                                    <p>Your photo gallery is empty.</p>
+                                    <p>Add some photos to start your story!</p>
+                                </div>
+                             )}
+                        </div>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline">Milestone Journal</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                         <div className="space-y-2">
+                            <Textarea 
+                                placeholder={`What's a new memory with ${dogName}?`} 
+                                value={milestone} 
+                                onChange={(e) => setMilestone(e.target.value)}
+                            />
+                        </div>
+                        <Button onClick={handleAddMilestone} className="w-full">
+                            <PlusCircle className="mr-2" />
+                            Save Milestone
+                        </Button>
+                         <div className="mt-6 space-y-4">
+                            {milestones.map(m => (
+                                <div key={m.id} className="flex items-center gap-4 p-3 bg-muted/50 rounded-lg">
+                                    <div className="p-2 bg-background rounded-full">
+                                        <m.icon className="h-5 w-5 text-primary" />
+                                    </div>
+                                    <div className="flex-grow">
+                                        <p className="font-medium text-sm sm:text-base">{m.text}</p>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
+                                        <Calendar className="h-4 w-4"/>
+                                        <span>{m.date}</span>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
     </div>
   );
