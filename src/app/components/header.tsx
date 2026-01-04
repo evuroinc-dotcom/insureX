@@ -57,14 +57,8 @@ export function Header() {
             <Link href="/symptom-checker" className="text-foreground hover:text-primary font-medium transition">
               Symptom Checker
             </Link>
-             <Link href="/research" className="text-foreground hover:text-primary font-medium transition">
-              Research
-            </Link>
             <Link href="/contact" className="text-foreground hover:text-primary font-medium transition">
               Contact Us
-            </Link>
-             <Link href="/faq" className="text-foreground hover:text-primary font-medium transition">
-              FAQ
             </Link>
           </nav>
 
@@ -103,14 +97,8 @@ export function Header() {
             <Link href="/symptom-checker" className="block py-2 text-foreground hover:text-primary font-medium">
               Symptom Checker
             </Link>
-             <Link href="/research" className="block py-2 text-foreground hover:text-primary font-medium">
-              Research
-            </Link>
             <Link href="/contact" className="block py-2 text-foreground hover:text-primary font-medium">
               Contact Us
-            </Link>
-             <Link href="/faq" className="block py-2 text-foreground hover:text-primary font-medium">
-              FAQ
             </Link>
             <div className="pt-3 border-t space-y-2">
               <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
