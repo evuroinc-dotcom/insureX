@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog, Video, VideoOff } from 'lucide-react';
+import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog, Video, VideoOff, Loader2 } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
@@ -37,6 +37,8 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
   const profileFileInputRef = useRef<HTMLInputElement>(null);
   const galleryFileInputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const [isUploading, setIsUploading] = useState(false);
+
 
   const dogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
 
@@ -101,26 +103,59 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
         description: "Your new memory has been saved.",
     });
   }
+
+  const uploadFile = async (file: File) => {
+    if (photos.length >= MAX_PHOTOS) {
+      toast({
+        variant: 'destructive',
+        title: 'Gallery Full',
+        description: `You can only upload up to ${MAX_PHOTOS} photos. Please remove some photos before adding new ones.`,
+      });
+      return;
+    }
+
+    setIsUploading(true);
+    const formData = new FormData();
+    formData.append('file', file);
+
+    try {
+      const response = await fetch('/api/upload-image', {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Upload failed');
+      }
+      
+      setPhotos(prevPhotos => [result.secure_url, ...prevPhotos]);
+      toast({
+        title: 'Photo Uploaded!',
+        description: 'Your new memory has been saved to the vault.',
+      });
+
+    } catch (error: any) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'Upload Error',
+        description: error.message || 'Could not upload the photo.',
+      });
+    } finally {
+      setIsUploading(false);
+    }
+  };
   
   const handleGalleryUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const files = event.target.files;
-    if (files) {
-      if (photos.length + files.length > MAX_PHOTOS) {
-        toast({
-          variant: 'destructive',
-          title: 'Gallery Full',
-          description: `You can only upload up to ${MAX_PHOTOS} photos. Please remove some photos before adding new ones.`,
-        });
-        if (galleryFileInputRef.current) {
-          galleryFileInputRef.current.value = '';
-        }
-        return;
-      }
-      const newPhotos: string[] = [];
-      for (let i = 0; i < files.length; i++) {
-        newPhotos.push(URL.createObjectURL(files[i]));
-      }
-      setPhotos(prevPhotos => [...prevPhotos, ...newPhotos]);
+    const file = event.target.files?.[0];
+    if (file) {
+      uploadFile(file);
+    }
+    // Clear the input value to allow re-uploading the same file
+    if (galleryFileInputRef.current) {
+        galleryFileInputRef.current.value = '';
     }
   };
 
@@ -141,13 +176,12 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
         canvasRef.current.width = video.videoWidth;
         canvasRef.current.height = video.videoHeight;
         context.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-        const dataUrl = canvasRef.current.toDataURL('image/png');
-        setPhotos(prev => [dataUrl, ...prev]);
-
-        toast({
-            title: "Photo Captured!",
-            description: "A new memory added to the vault.",
-        });
+        canvasRef.current.toBlob(async (blob) => {
+            if(blob) {
+                const file = new File([blob], `capture-${Date.now()}.png`, { type: 'image/png' });
+                await uploadFile(file);
+            }
+        }, 'image/png');
       }
     }
   };
@@ -218,16 +252,17 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                            )}
                            <div className="flex gap-2">
                             {!isCameraOn ? (
-                                <Button onClick={startCamera} className="w-full">
+                                <Button onClick={startCamera} className="w-full" disabled={isUploading}>
                                     <Video className="mr-2" /> Start Camera
                                 </Button>
                             ) : (
                                 <>
-                                <Button onClick={stopCamera} variant="outline" className="w-full">
+                                <Button onClick={stopCamera} variant="outline" className="w-full" disabled={isUploading}>
                                     <VideoOff className="mr-2" /> Stop Camera
                                 </Button>
-                                <Button onClick={takePicture} className="w-full">
-                                   <Camera className="mr-2" /> Take Picture
+                                <Button onClick={takePicture} className="w-full" disabled={isUploading}>
+                                   {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Camera className="mr-2" />}
+                                   {isUploading ? "Uploading..." : "Take Picture"}
                                </Button>
                                </>
                             )}
@@ -243,17 +278,26 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                         </div>
                         <div 
                             className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-muted-foreground/30 p-4 sm:p-8 text-center h-full cursor-pointer hover:border-primary/50 hover:bg-primary/10 transition-colors"
-                            onClick={() => galleryFileInputRef.current?.click()}
+                            onClick={() => !isUploading && galleryFileInputRef.current?.click()}
                         >
-                            <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
-                            <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
+                            {isUploading ? (
+                                <>
+                                 <Loader2 className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground animate-spin" />
+                                 <p className="text-sm text-muted-foreground">Uploading, please wait...</p>
+                                </>
+                            ) : (
+                                <>
+                                    <Upload className="w-8 h-8 sm:w-10 sm:h-10 text-muted-foreground" />
+                                    <p className="text-sm text-muted-foreground">Drag & drop photos or records here, or click to browse.</p>
+                                </>
+                            )}
                             <input
                                 ref={galleryFileInputRef}
                                 type="file"
-                                multiple
                                 className="hidden"
                                 onChange={handleGalleryUpload}
                                 accept="image/*,.pdf,.doc,.docx"
+                                disabled={isUploading}
                             />
                         </div>
                          <canvas ref={canvasRef} style={{ display: 'none' }} />
@@ -270,9 +314,9 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                     </CardHeader>
                     <CardContent>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-4">
-                             {photos.map((photo, index) => (
+                             {photos.map((photoUrl, index) => (
                                  <div key={index} className="relative aspect-square">
-                                    <Image src={photo} alt={`Photo ${index + 1}`} fill objectFit="cover" className="rounded-md" />
+                                    <Image src={photoUrl} alt={`Photo ${index + 1}`} fill style={{objectFit:"cover"}} className="rounded-md" />
                                  </div>
                              ))}
                              {photos.length === 0 && (
