@@ -106,6 +106,13 @@ export default function SymptomCheckerPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
+                <Alert className="mb-6 bg-primary/5 border-primary/20">
+                  <Lightbulb className="h-4 w-4 text-primary" />
+                  <AlertTitle className="font-bold text-primary">A Message from Our CEO</AlertTitle>
+                  <AlertDescription className="text-primary/80">
+                    "At InsureChime, we believe in proactive pet care. That's why customers who use our Scooperleash scanner to monitor their pet's health get a special discount on their coverage. It's our way of rewarding responsible pet parents."
+                  </AlertDescription>
+                </Alert>
               <form onSubmit={handleSubmit} className="space-y-6">
                 
                 {/* Scooperleash Section */}
