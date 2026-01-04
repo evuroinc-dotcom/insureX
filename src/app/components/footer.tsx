@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Phone, Mail, MapPin, Twitter, Instagram, PawPrint } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 
 export function Footer() {
   const [isSubscribing, setIsSubscribing] = useState(false);
@@ -79,34 +79,46 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
-            <h4 className="text-white font-semibold mb-4">Get in Touch</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start">
-                <Phone className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
-                <div>
-                  <p className="text-white font-medium">Customer Support</p>
-                  <a href="tel:+14108009258" className="hover:text-yellow-400 transition">(410) 800-9258</a>
-                  <p className="text-xs text-gray-500 mt-1">Mon-Fri 8AM-8PM</p>
-                </div>
-              </li>
-              <li className="flex items-start">
-                  <Mail className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
-                  <div>
-                    <p className="text-white font-medium">Email Support</p>
-                    <a href="mailto:support@insurechimepets.com" className="hover:text-yellow-400 transition">support@insurechimepets.com</a>
-                  </div>
-              </li>
-              <li className="flex items-start">
-                <MapPin className="w-4 h-4 mt-1 mr-2 text-yellow-400 flex-shrink-0" />
-                <div>
-                  <p className="text-white font-medium">Office</p>
-                  <p className="text-gray-400">414 Light Street, Suite #104</p>
-                  <p className="text-gray-400">Baltimore, MD 21230</p>
-                </div>
-              </li>
-            </ul>
-          </div>
+           <div>
+            <Dialog>
+                <DialogTrigger asChild>
+                    <h4 className="text-white font-semibold mb-4 cursor-pointer hover:text-yellow-400 transition">Get in Touch</h4>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-md bg-gray-900 text-white border-gray-700">
+                    <DialogHeader>
+                        <DialogTitle>Contact Information</DialogTitle>
+                        <DialogDescription>
+                            We're here to help. Reach out to us through any of the channels below.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <ul className="space-y-4 pt-4">
+                      <li className="flex items-start">
+                        <Phone className="w-4 h-4 mt-1 mr-3 text-yellow-400 flex-shrink-0" />
+                        <div>
+                          <p className="text-white font-medium">Customer Support</p>
+                          <a href="tel:+14108009258" className="hover:text-yellow-400 transition">(410) 800-9258</a>
+                          <p className="text-xs text-gray-500 mt-1">Mon-Fri 8AM-8PM</p>
+                        </div>
+                      </li>
+                      <li className="flex items-start">
+                          <Mail className="w-4 h-4 mt-1 mr-3 text-yellow-400 flex-shrink-0" />
+                          <div>
+                            <p className="text-white font-medium">Email Support</p>
+                            <a href="mailto:support@insurechimepets.com" className="hover:text-yellow-400 transition">support@insurechimepets.com</a>
+                          </div>
+                      </li>
+                      <li className="flex items-start">
+                        <MapPin className="w-4 h-4 mt-1 mr-3 text-yellow-400 flex-shrink-0" />
+                        <div>
+                          <p className="text-white font-medium">Office</p>
+                          <p className="text-gray-400">414 Light Street, Suite #104</p>
+                          <p className="text-gray-400">Baltimore, MD 21230</p>
+                        </div>
+                      </li>
+                    </ul>
+                </DialogContent>
+            </Dialog>
+           </div>
         </div>
       </div>
 
@@ -124,32 +136,6 @@ export function Footer() {
         </div>
       </div>
     </footer>
-    <Dialog open={isSubscribing} onOpenChange={setIsSubscribing}>
-        <DialogContent className="sm:max-w-md bg-gray-900 text-white border-gray-700">
-            <DialogHeader>
-                <DialogTitle>Contact Us</DialogTitle>
-                <DialogDescription>
-                    Enter your email and message below. We'll get back to you shortly.
-                </DialogDescription>
-            </DialogHeader>
-            <form onSubmit={handleSubscribe} className="space-y-4">
-                 <Input
-                    type="email"
-                    placeholder="Your Email"
-                    className="bg-gray-800 border-gray-700 text-white"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
-                <textarea
-                    placeholder="Your Message..."
-                    className="w-full min-h-[100px] bg-gray-800 border-gray-700 text-white rounded-md p-2"
-                    required
-                ></textarea>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90">Send Message</Button>
-            </form>
-        </DialogContent>
-    </Dialog>
     </>
   );
 }
