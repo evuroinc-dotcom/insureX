@@ -13,6 +13,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Lightbulb, TriangleAlert, CheckCircle2, ScanLine } from 'lucide-react';
 import { checkSymptoms, type SymptomCheckerOutput } from '@/ai/flows/symptom-checker-flow';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 // Mock data that would come from the Scooperleash
 const mockWasteAnalysis = {
@@ -37,7 +38,8 @@ export default function SymptomCheckerPage() {
   const [isScannerConnected, setIsScannerConnected] = useState(false);
 
   const handleConnectScanner = () => {
-    // Simulate connecting to the device
+    // This function is no longer used to connect, but we might keep it for simulation if needed elsewhere.
+    // For now, navigation is handled by the Link component.
     setIsScannerConnected(true);
     setFormData(prev => ({
         ...prev,
@@ -136,8 +138,10 @@ export default function SymptomCheckerPage() {
                                 </AlertDescription>
                             </Alert>
                         ) : (
-                             <Button type="button" onClick={handleConnectScanner} variant="secondary" className="w-full">
-                                Connect to Scooperleash
+                             <Button asChild variant="secondary" className="w-full">
+                                <Link href="/symptom-checker/connect-scooperleash">
+                                    Connect to Scooperleash
+                                </Link>
                             </Button>
                         )}
                     </CardContent>
