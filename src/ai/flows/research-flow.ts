@@ -35,27 +35,35 @@ async function getKnowledgeBaseContent(): Promise<string> {
             files.map(file => fs.readFile(path.join(UPLOAD_DIR, file), 'utf-8'))
         );
         return contents.join('\n\n---\n\n');
-    } catch (error) {
-        console.error("Error reading knowledge base:", error);
-        // If the directory doesn't exist, we can just return an empty string.
+    } catch (error: any) {
         if (error.code === 'ENOENT') {
             return "";
         }
+        console.error("Error reading knowledge base:", error);
         return "Error accessing the knowledge base.";
     }
 }
 
 
-export async function performResearch(input: ResearchInput): Promise<ResearchOutput> {
-  const knowledgeBase = await getKnowledgeBaseContent();
-  return researchFlow({ ...input, knowledgeBase });
-}
+export const performResearchTool = ai.defineTool(
+    {
+        name: 'performResearch',
+        description: 'Performs in-depth research on a given pet health topic using internal knowledge base and external scientific sources. Use this for broad, complex research questions.',
+        inputSchema: ResearchInputSchema,
+        outputSchema: ResearchOutputSchema,
+    },
+    async (input) => {
+        const knowledgeBase = await getKnowledgeBaseContent();
+        const { output } = await researchPrompt({ ...input, knowledgeBase });
+        return output!;
+    }
+);
 
 const researchFlowInputSchema = ResearchInputSchema.extend({
     knowledgeBase: z.string(),
 });
 
-const prompt = ai.definePrompt({
+const researchPrompt = ai.definePrompt({
   name: 'researchPrompt',
   input: {schema: researchFlowInputSchema},
   output: {schema: ResearchOutputSchema},
@@ -82,15 +90,3 @@ Internal Knowledge Base:
 ---
 `,
 });
-
-const researchFlow = ai.defineFlow(
-  {
-    name: 'researchFlow',
-    inputSchema: researchFlowInputSchema,
-    outputSchema: ResearchOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    return output!;
-  }
-);

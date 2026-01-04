@@ -7,13 +7,14 @@ import { Footer } from '@/app/components/footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { BookOpenCheck, BrainCircuit, Loader2, TriangleAlert, Dog, Search } from 'lucide-react';
-import { performResearch, type ResearchOutput } from '@/ai/flows/research-flow';
+import { BrainCircuit, Loader2, TriangleAlert, Dog, Search, Sparkles, User, Bot } from 'lucide-react';
+import { conversationalResearch } from '@/ai/flows/conversational-research-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import BreedProfile from '@/app/components/BreedProfile.js';
 import { useDogBreed } from '@/hooks/useDogBreed.js';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 // A simple debounce function
 function debounce<F extends (...args: any[]) => any>(func: F, waitFor: number) {
@@ -29,16 +30,19 @@ function debounce<F extends (...args: any[]) => any>(func: F, waitFor: number) {
     });
 }
 
+type Message = {
+  role: 'user' | 'bot';
+  content: string | React.ReactNode;
+};
 
 export default function ResearchPage() {
-  const [topic, setTopic] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [result, setResult] = useState<ResearchOutput | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  
   const [breedSearch, setBreedSearch] = useState('');
   const [selectedBreedId, setSelectedBreedId] = useState('');
-  
+  const [conversation, setConversation] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const { data: breedData, loading: breedLoading, error: breedError } = useDogBreed(selectedBreedId);
 
   const debouncedSearch = useMemo(
@@ -49,153 +53,163 @@ export default function ResearchPage() {
       }, 300),
     []
   );
-
+  
   const handleBreedSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newSearchTerm = e.target.value;
     setBreedSearch(newSearchTerm);
-    if(newSearchTerm === '') {
-        setSelectedBreedId('');
+    if (newSearchTerm === '') {
+      setSelectedBreedId('');
+      setConversation([]); // Clear conversation when search is cleared
     } else {
-        debouncedSearch(newSearchTerm);
+      debouncedSearch(newSearchTerm);
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!topic) {
-      setError('Please enter a topic to research.');
-      return;
+  // When breed data loads, add it to the conversation
+  useCallback(() => {
+    if (breedData) {
+      setConversation([{
+        role: 'bot',
+        content: <BreedProfile breed={breedData} loading={false} />
+      }]);
     }
+  }, [breedData])();
+
+
+  const handleChatSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input) return;
+
     setError(null);
+    const userMessage: Message = { role: 'user', content: input };
+    setConversation(prev => [...prev, userMessage]);
+    setInput('');
     setIsLoading(true);
-    setResult(null);
 
     try {
-      const researchTopic = selectedBreedId && breedData ? `Regarding the ${breedData.name}, ${topic}` : topic;
-      const response = await performResearch({ topic: researchTopic });
-      setResult(response);
-    } catch (e) {
-      console.error(e);
-      setError('An error occurred while performing research. Please try again.');
+      const stream = await conversationalResearch({
+        breedContext: breedData ? JSON.stringify(breedData) : undefined,
+        question: input,
+        history: conversation.map(msg => ({
+            role: msg.role,
+            // handle ReactNode case for breed profile
+            content: typeof msg.content === 'string' ? msg.content : `Breed Profile for ${breedData?.name} was displayed.`
+        }))
+      });
+
+      let botMessageContent = '';
+      const botMessage: Message = { role: 'bot', content: '' };
+      setConversation(prev => [...prev, botMessage]);
+
+      for await (const chunk of stream) {
+        botMessageContent += chunk;
+        setConversation(prev => {
+          const newConversation = [...prev];
+          newConversation[newConversation.length - 1].content = botMessageContent;
+          return newConversation;
+        });
+      }
+
+    } catch (err) {
+      console.error(err);
+      setError('Sorry, the AI researcher encountered an error. Please try again.');
     } finally {
       setIsLoading(false);
     }
   };
 
-  const LoadingSkeleton = () => (
-    <div className="mt-8 space-y-6">
-      <Separator />
-      <div className="text-center">
-        <h3 className="text-2xl font-bold font-headline text-primary">Researching...</h3>
-      </div>
-      <Card>
-        <CardHeader>
-          <Skeleton className="h-6 w-1/4" />
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-5/6" />
-        </CardContent>
-      </Card>
-    </div>
-  );
 
   return (
     <div className="flex flex-col min-h-screen bg-muted/20">
       <Header />
       <main className="flex-1 py-12 md:py-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
-            {/* Left Column: Input and Results */}
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
+            {/* Left Column: Search */}
             <div className="space-y-8">
-              <Card className="shadow-lg">
+              <Card className="shadow-lg sticky top-24">
                 <CardHeader className="text-center">
                   <div className="flex justify-center items-center mb-4">
                     <BrainCircuit className="w-12 h-12 text-primary" />
                   </div>
                   <CardTitle className="text-3xl md:text-4xl font-headline text-primary">AI Veterinary Researcher</CardTitle>
                   <CardDescription className="text-base md:text-lg">
-                    Enter a pet health topic to get a detailed summary from scientific journals and veterinary publications.
+                    Search for a dog breed to load its knowledge base, then ask our AI researcher any questions you have.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input
                             type="text"
-                            placeholder="Optional: Type a breed for context (e.g. Labrador Retriever)"
+                            placeholder="Type a breed to start... (e.g. Labrador Retriever)"
                             value={breedSearch}
                             onChange={handleBreedSearchChange}
                             className="pl-10"
                         />
                     </div>
-                    <Textarea
-                      name="topic"
-                      placeholder="e.g., 'Canine cognitive dysfunction syndrome treatments' or 'Feline chronic kidney disease management'"
-                      rows={3}
-                      value={topic}
-                      onChange={(e) => setTopic(e.target.value)}
-                    />
-                    <Button type="submit" className="w-full" size="lg" disabled={isLoading || !topic}>
-                      {isLoading ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Researching Topic...
-                        </>
-                      ) : (
-                        'Start Research'
-                      )}
-                    </Button>
-                  </form>
-
-                  {error && (
-                    <Alert variant="destructive" className="mt-6">
-                      <TriangleAlert className="h-4 w-4" />
-                      <AlertTitle>Error</AlertTitle>
-                      <AlertDescription>{error}</AlertDescription>
-                    </Alert>
-                  )}
-                  
-                  {isLoading && <LoadingSkeleton />}
-
-                  {result && (
-                    <div className="mt-8 space-y-6">
-                      <Separator />
-                      <div className="text-center">
-                         <h3 className="text-2xl font-bold font-headline text-primary">Research Summary</h3>
-                      </div>
-                      <Card className="bg-background">
-                        <CardHeader>
-                           <div className="flex items-center gap-3">
-                               <BookOpenCheck className="w-6 h-6 text-primary" />
-                               <CardTitle className="text-lg">Summary for: "{topic}"</CardTitle>
-                           </div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="prose prose-sm max-w-none text-muted-foreground whitespace-pre-wrap">
-                                {result.summary}
-                            </div>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  )}
                 </CardContent>
               </Card>
             </div>
             
-            {/* Right Column: Breed Profile */}
+            {/* Right Column: Chat Interface */}
             <div className="space-y-8">
-                <Card className="shadow-lg sticky top-24">
-                     <CardHeader>
+                <Card className="shadow-lg h-[70vh] flex flex-col">
+                    <CardHeader>
                         <div className="flex items-center gap-3">
-                            <Dog className="w-6 h-6 text-primary" />
-                            <CardTitle>Breed Knowledge Base</CardTitle>
+                            <Sparkles className="w-6 h-6 text-primary" />
+                            <CardTitle>Research Assistant</CardTitle>
                         </div>
-                        <CardDescription>Type a breed in the search box to view its profile from our database.</CardDescription>
+                        <CardDescription>Ask questions based on the loaded knowledge base.</CardDescription>
                     </CardHeader>
-                    <CardContent>
-                       <BreedProfile breed={breedData} loading={breedLoading} />
+                    <CardContent className="flex-1 flex flex-col gap-4 overflow-hidden">
+                       <ScrollArea className="flex-1 pr-4">
+                           <div className="space-y-4">
+                            {conversation.map((msg, index) => (
+                                <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                                    {msg.role === 'bot' && (
+                                        <Avatar className="w-8 h-8 bg-primary/20 text-primary">
+                                            <AvatarFallback><Bot size={20} /></AvatarFallback>
+                                        </Avatar>
+                                    )}
+                                     <div className={`rounded-lg p-3 max-w-[85%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                        {typeof msg.content === 'string' ? (
+                                             <div className="prose prose-sm max-w-none whitespace-pre-wrap">{msg.content}</div>
+                                        ) : (
+                                            msg.content
+                                        )}
+                                    </div>
+                                    {msg.role === 'user' && (
+                                        <Avatar className="w-8 h-8">
+                                            <AvatarFallback><User size={20} /></AvatarFallback>
+                                        </Avatar>
+                                    )}
+                                </div>
+                            ))}
+                             {isLoading && conversation[conversation.length - 1].role !== 'bot' && (
+                                <div className="flex items-start gap-3">
+                                    <Avatar className="w-8 h-8 bg-primary/20 text-primary">
+                                        <AvatarFallback><Bot size={20} /></AvatarFallback>
+                                    </Avatar>
+                                    <div className="rounded-lg p-3 max-w-[85%] bg-muted">
+                                        <Loader2 className="h-5 w-5 animate-spin" />
+                                    </div>
+                                </div>
+                            )}
+                            {(breedLoading && !breedError) && <BreedProfile loading={true} />}
+                           </div>
+                       </ScrollArea>
+                       <form onSubmit={handleChatSubmit} className="flex items-center gap-2 pt-4 border-t">
+                            <Input 
+                                placeholder={breedData ? `Ask about ${breedData.name}...` : "Load a breed to start chatting"}
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                disabled={!breedData || isLoading}
+                            />
+                            <Button type="submit" disabled={!input || isLoading}>
+                                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Ask"}
+                            </Button>
+                       </form>
+                       {error && <Alert variant="destructive" className="mt-4">{error}</Alert>}
                        {breedError && <Alert variant="destructive" className="mt-4">Error loading breed data.</Alert>}
                     </CardContent>
                 </Card>
@@ -205,8 +219,4 @@ export default function ResearchPage() {
       <Footer />
     </div>
   );
-}
-
-function Separator() {
-    return <div className="border-t border-border my-4" />;
 }

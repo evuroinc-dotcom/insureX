@@ -4,3 +4,4 @@
 import '@/ai/flows/symptom-checker-flow';
 import '@/ai/flows/research-flow';
 import '@/ai/flows/market-analyst-flow';
+import '@/ai/flows/conversational-research-flow';
