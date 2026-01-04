@@ -33,7 +33,7 @@ export default function Home() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-white border-primary text-primary font-semibold hover:bg-orange-50 transition">
-              <Link href="/dashboard#claims">
+              <Link href="/claims/track">
                 Track My Claims
               </Link>
             </Button>
