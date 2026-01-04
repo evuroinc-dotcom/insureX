@@ -60,8 +60,8 @@ export function Header() {
              <Link href="/research" className="text-foreground hover:text-primary font-medium transition">
               Research
             </Link>
-            <Link href="/dashboard#claims" className="text-foreground hover:text-primary font-medium transition">
-              Claims
+            <Link href="/contact" className="text-foreground hover:text-primary font-medium transition">
+              Contact Us
             </Link>
              <Link href="/faq" className="text-foreground hover:text-primary font-medium transition">
               FAQ
@@ -106,8 +106,8 @@ export function Header() {
              <Link href="/research" className="block py-2 text-foreground hover:text-primary font-medium">
               Research
             </Link>
-            <Link href="/dashboard#claims" className="block py-2 text-foreground hover:text-primary font-medium">
-              Claims
+            <Link href="/contact" className="block py-2 text-foreground hover:text-primary font-medium">
+              Contact Us
             </Link>
              <Link href="/faq" className="block py-2 text-foreground hover:text-primary font-medium">
               FAQ

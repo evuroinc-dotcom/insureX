@@ -70,6 +70,7 @@ export function Footer() {
               <li><Link href="/faq" className="hover:text-yellow-400 transition">Help Center</Link></li>
               <li><Link href="/dashboard#claims" className="hover:text-yellow-400 transition">File a Claim</Link></li>
               <li><Link href="/research" className="hover:text-yellow-400 transition">AI Research</Link></li>
+              <li><Link href="/contact" className="hover:text-yellow-400 transition">Live Chat</Link></li>
               <li><Link href="/law-library" className="hover:text-yellow-400 transition">Insurance Buzzwords</Link></li>
               <li><Link href="/terms" className="hover:text-yellow-400 transition">Terms of Service</Link></li>
               <li><Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy Policy</Link></li>
