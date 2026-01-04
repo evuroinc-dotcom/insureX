@@ -109,8 +109,8 @@ export function Footer() {
                         <MapPin className="w-4 h-4 mt-1 mr-3 text-yellow-400 flex-shrink-0" />
                         <div>
                           <p className="text-white font-medium">Office</p>
-                          <p className="text-gray-400">414 Light Street, Suite #104</p>
-                          <p className="text-gray-400">Baltimore, MD 21230</p>
+                          <p className="text-gray-400">1234 Lake View</p>
+                          <p className="text-gray-400">Delray Beach, Florida 33340</p>
                         </div>
                       </li>
                     </ul>

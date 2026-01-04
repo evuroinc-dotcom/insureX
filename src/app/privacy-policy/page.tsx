@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
               <strong>InsureChime by Evuro Inc.</strong><br />
               📧 Email: privacy@insurechimepets.com<br />
               📞 Phone: (410) 800-9258<br />
-              📍 Address: 414 Light Street, Suite #104, Baltimore, MD 21230
+              📍 Address: 1234 Lake View, Delray Beach, Florida 33340
             </p>
           </div>
         </div>

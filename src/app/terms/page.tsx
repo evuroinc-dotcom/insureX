@@ -253,7 +253,7 @@ export default function TermsOfServicePage() {
             <p>
               📧 Email: support@insurechimepets.com | claims@insurechimepets.com<br />
               🌐 Website: www.insurechimepets.com<br />
-              📍 Address: 414 Light Street, Baltimore, MD 21230<br />
+              📍 Address: 1234 Lake View, Delray Beach, Florida 33340<br />
               📞 Phone: (410) 800-9258
             </p>
             <p className="font-bold">A product of Evuro Inc. © 2025</p>
