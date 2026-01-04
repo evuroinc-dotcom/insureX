@@ -23,10 +23,8 @@ export function Footer() {
     <>
     <footer className="bg-gray-900 text-gray-300">
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex flex-col items-center md:items-start text-center md:text-left mb-8">
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-10 h-10 bg-gradient-to-br from-primary to-yellow-500 rounded-xl flex items-center justify-center shadow-lg">
                 <PawPrint className="w-6 h-6 text-white" />
@@ -38,7 +36,7 @@ export function Footer() {
                 <p className="text-xs text-gray-400">by Evuro Inc</p>
               </div>
             </div>
-            <p className="text-sm text-gray-400 mb-4">
+            <p className="text-sm text-gray-400 mb-4 max-w-sm">
               Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
             </p>
             <div className="flex space-x-3">
@@ -49,8 +47,8 @@ export function Footer() {
                 <Instagram className="w-4 h-4" />
               </a>
             </div>
-          </div>
-
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
           {/* Products */}
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
@@ -82,7 +80,7 @@ export function Footer() {
            <div>
             <Dialog>
                 <DialogTrigger asChild>
-                    <h4 className="text-white font-semibold mb-4 cursor-pointer hover:text-yellow-400 transition">Get in Touch</h4>
+                    <h4 className="text-white font-semibold mb-4 cursor-pointer hover:text-yellow-400 transition inline-block">Get in Touch</h4>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-md bg-gray-900 text-white border-gray-700">
                     <DialogHeader>
