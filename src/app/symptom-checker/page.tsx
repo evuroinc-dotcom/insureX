@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
 import { Button } from '@/components/ui/button';
@@ -11,88 +12,29 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Lightbulb, TriangleAlert, CheckCircle2, ScanLine } from 'lucide-react';
-import { checkSymptoms, type SymptomCheckerOutput } from '@/ai/flows/symptom-checker-flow';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 
-// Mock data that would come from the Scooperleash
-const mockWasteAnalysis = {
-    hydration: "Normal",
-    consistency: "Firm",
-    color: "Brown",
-    bloodPresence: "None",
-    parasites: "Not Detected",
-    inflammationMarkers: "Low"
-};
-
 export default function SymptomCheckerPage() {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     species: '',
     age: '',
     symptoms: '',
-    wasteAnalysisData: '',
   });
-  const [isLoading, setIsLoading] = useState(false);
-  const [result, setResult] = useState<SymptomCheckerOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isScannerConnected, setIsScannerConnected] = useState(false);
 
-  const handleConnectScanner = () => {
-    // This function is no longer used to connect, but we might keep it for simulation if needed elsewhere.
-    // For now, navigation is handled by the Link component.
-    setIsScannerConnected(true);
-    setFormData(prev => ({
-        ...prev,
-        wasteAnalysisData: JSON.stringify(mockWasteAnalysis, null, 2)
-    }));
-  };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.species || !formData.age || !formData.symptoms) {
       setError('Please fill out all fields.');
       return;
     }
     setError(null);
-    setIsLoading(true);
-    setResult(null);
-
-    try {
-      const response = await checkSymptoms(formData);
-      setResult(response);
-    } catch (e) {
-      console.error(e);
-      setError('An error occurred while analyzing symptoms. Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const UrgencyIndicator = ({ urgency }: { urgency: 'low' | 'medium' | 'high' }) => {
-    const urgencyConfig = {
-      low: {
-        icon: <CheckCircle2 className="h-5 w-5" />,
-        text: 'Low Urgency',
-        className: 'bg-green-100 text-green-800 border-green-200',
-      },
-      medium: {
-        icon: <Lightbulb className="h-5 w-5" />,
-        text: 'Medium Urgency',
-        className: 'bg-yellow-100 text-yellow-800 border-yellow-200',
-      },
-      high: {
-        icon: <TriangleAlert className="h-5 w-5" />,
-        text: 'High Urgency',
-        className: 'bg-red-100 text-red-800 border-red-200',
-      },
-    };
-    const config = urgencyConfig[urgency];
-    return (
-      <div className={cn('flex items-center gap-2 rounded-full px-3 py-1 text-sm font-medium border', config.className)}>
-        {config.icon}
-        <span>{config.text}</span>
-      </div>
-    );
+    // Redirect to the report page
+    router.push('/symptom-checker/report');
   };
 
   return (
@@ -173,8 +115,8 @@ export default function SymptomCheckerPage() {
                   value={formData.symptoms}
                   onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
                 />
-                <Button type="submit" className="w-full" size="lg" disabled={isLoading}>
-                  {isLoading ? 'Analyzing...' : 'Check Symptoms'}
+                <Button type="submit" className="w-full" size="lg">
+                  Check Symptoms
                 </Button>
               </form>
 
@@ -184,32 +126,6 @@ export default function SymptomCheckerPage() {
                   <AlertTitle>Error</AlertTitle>
                   <AlertDescription>{error}</AlertDescription>
                 </Alert>
-              )}
-
-              {result && (
-                <div className="mt-8 space-y-6">
-                  <Separator />
-                  <div className="text-center">
-                     <h3 className="text-2xl font-bold font-headline text-primary">Analysis Results</h3>
-                  </div>
-                  <Card className="bg-background">
-                    <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-                       <CardTitle>Recommendation</CardTitle>
-                       <UrgencyIndicator urgency={result.urgency} />
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-lg font-semibold">{result.recommendation}</p>
-                    </CardContent>
-                  </Card>
-                   <Card>
-                    <CardHeader>
-                       <CardTitle>Preliminary Analysis</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-muted-foreground whitespace-pre-wrap">{result.analysis}</p>
-                    </CardContent>
-                  </Card>
-                </div>
               )}
             </CardContent>
           </Card>
