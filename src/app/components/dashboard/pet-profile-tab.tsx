@@ -191,35 +191,37 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     <div className="space-y-8">
         <Card className="overflow-hidden">
             {dogProfileImage && (
-              <div className="h-48 bg-cover bg-center" style={{backgroundImage: `url(${dogProfileImage.imageUrl})`}} data-ai-hint={dogProfileImage.imageHint}>
+              <div className="h-40 bg-cover bg-center" style={{backgroundImage: `url(${dogProfileImage.imageUrl})`}} data-ai-hint={dogProfileImage.imageHint}>
               </div>
             )}
-            <CardHeader className="flex flex-col sm:flex-row items-center gap-4 -mt-16 sm:-mt-12 z-10 p-4">
-                <div 
-                  className="relative w-24 h-24 sm:w-32 sm:h-32 p-1 bg-background rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors ring-4 ring-background"
-                  onClick={() => profileFileInputRef.current?.click()}
-                >
-                   {profileImage ? (
-                        <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-cover aspect-square" />
-                   ) : (
-                        <Dog className="w-16 h-16 text-primary" />
-                   )}
-                   <div className="absolute bottom-1 right-1 bg-primary text-primary-foreground rounded-full p-1.5">
-                       <Camera className="w-4 h-4"/>
-                   </div>
-                </div>
-                <input
-                    ref={profileFileInputRef}
-                    type="file"
-                    className="hidden"
-                    onChange={onProfileImageUpload}
-                    accept="image/*"
-                />
-                <div className="text-center sm:text-left">
-                    <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
-                    <CardDescription className="text-base">This is the beginning of {dogName}'s beautiful story. Upload photos, vet records, and log milestones to cherish every moment.</CardDescription>
-                </div>
-            </CardHeader>
+            <div className="bg-card p-4">
+                <CardHeader className="flex flex-col sm:flex-row items-center gap-4 -mt-20 z-10 p-0">
+                    <div 
+                      className="relative w-28 h-28 sm:w-32 sm:h-32 p-1 bg-background rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors ring-4 ring-background shrink-0"
+                      onClick={() => profileFileInputRef.current?.click()}
+                    >
+                       {profileImage ? (
+                            <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-cover aspect-square" />
+                       ) : (
+                            <Dog className="w-16 h-16 text-primary" />
+                       )}
+                       <div className="absolute bottom-1 right-1 bg-primary text-primary-foreground rounded-full p-1.5">
+                           <Camera className="w-4 h-4"/>
+                       </div>
+                    </div>
+                    <input
+                        ref={profileFileInputRef}
+                        type="file"
+                        className="hidden"
+                        onChange={onProfileImageUpload}
+                        accept="image/*"
+                    />
+                    <div className="text-center sm:text-left">
+                        <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
+                        <CardDescription className="text-base">This is the beginning of {dogName}'s beautiful story. Upload photos, vet records, and log milestones to cherish every moment.</CardDescription>
+                    </div>
+                </CardHeader>
+            </div>
         </Card>
         
         <div className="grid gap-8 md:grid-cols-2">
@@ -263,8 +265,8 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                                 <Button onClick={takePicture} className="w-full" disabled={isUploading}>
                                    {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Camera className="mr-2" />}
                                    {isUploading ? "Uploading..." : "Take Picture"}
-                               </Button>
-                               </>
+                                </Button>
+                                </>
                             )}
                            </div>
                         </div>
@@ -368,3 +370,5 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     </div>
   );
 }
+
+    
