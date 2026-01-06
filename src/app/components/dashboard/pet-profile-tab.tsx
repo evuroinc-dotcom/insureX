@@ -201,7 +201,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                       onClick={() => profileFileInputRef.current?.click()}
                     >
                        {profileImage ? (
-                            <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-cover aspect-square" />
+                            <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-contain aspect-square" />
                        ) : (
                             <Dog className="w-16 h-16 text-primary" />
                        )}
@@ -370,5 +370,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     </div>
   );
 }
+
+    
 
     
