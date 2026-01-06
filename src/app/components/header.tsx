@@ -1,12 +1,19 @@
-
 'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Phone, Mail, Menu, X, PawPrint, User, Bell } from 'lucide-react';
+import { useAuth, useUser } from '@/firebase';
+import { signOut } from 'firebase/auth';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user } = useUser();
+  const auth = useAuth();
+
+  const handleLogout = () => {
+    signOut(auth);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-card shadow-md">
@@ -68,10 +75,21 @@ export function Header() {
               <Bell className="w-5 h-5" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
             </button>
-            <Link href="/dashboard" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition flex items-center">
-              <User className="w-4 h-4 mr-2" />
-              Login
-            </Link>
+            {user ? (
+              <>
+                <Link href="/dashboard" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition flex items-center">
+                  Dashboard
+                </Link>
+                <button onClick={handleLogout} className="px-4 py-2 text-muted-foreground hover:text-primary font-medium transition flex items-center">
+                  Logout
+                </button>
+              </>
+            ) : (
+               <Link href="/login" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition flex items-center">
+                <User className="w-4 h-4 mr-2" />
+                Login
+              </Link>
+            )}
             <Link href="/coverage" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
               Get a Quote
             </Link>
@@ -101,9 +119,20 @@ export function Header() {
               Contact Us
             </Link>
             <div className="pt-3 border-t space-y-2">
-              <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
-                Login
-              </Link>
+              {user ? (
+                 <>
+                  <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
+                    Dashboard
+                  </Link>
+                   <button onClick={handleLogout} className="w-full text-center block px-4 py-2 text-muted-foreground rounded-lg font-medium">
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link href="/login" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
+                  Login
+                </Link>
+              )}
               <Link href="/coverage" className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">
                 Get a Quote
               </Link>
