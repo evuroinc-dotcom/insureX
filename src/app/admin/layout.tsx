@@ -1,5 +1,5 @@
 
-import { Home, ShieldCheck, Users, Settings, ImageIcon, Megaphone, MapPin, Building, ScanLine, FlaskConical } from 'lucide-react';
+import { Home, ShieldCheck, Users, Settings, ImageIcon, Megaphone, MapPin, Building, ScanLine, FlaskConical, Github } from 'lucide-react';
 import Link from 'next/link';
 import {
   Sidebar,
@@ -103,6 +103,14 @@ export default function AdminLayout({
                       <Settings />
                       <span>Admin Settings</span>
                     </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton asChild tooltip="GitHub Repository">
+                    <a href="https://github.com/scooperleashusa/Insurechime--app" target="_blank" rel="noopener noreferrer">
+                      <Github />
+                      <span>GitHub</span>
+                    </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
