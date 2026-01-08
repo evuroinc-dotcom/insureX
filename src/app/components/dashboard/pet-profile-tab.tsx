@@ -5,13 +5,20 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog, Video, VideoOff, Loader2 } from 'lucide-react';
+import { PawPrint, Gift, Camera, Upload, PlusCircle, Image as ImageIcon, Calendar, Dog, Video, VideoOff, Loader2, Edit, Check } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const milestones = [
+type Milestone = {
+    id: number;
+    icon: React.ElementType;
+    text: string;
+    date: string;
+};
+
+const initialMilestones: Milestone[] = [
     { id: 1, icon: Gift, text: "Birthday Party", date: "2023-11-20" },
     { id: 2, icon: PawPrint, text: "First Park Visit", date: "2023-08-15" },
 ];
@@ -25,8 +32,10 @@ type PetProfileTabProps = {
 
 
 export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfileTabProps) {
-  const [dogName, setDogName] = useState('');
-  const [milestone, setMilestone] = useState('');
+  const [dogName, setDogName] = useState('Your Pup');
+  const [isEditingName, setIsEditingName] = useState(false);
+  const [newMilestoneText, setNewMilestoneText] = useState('');
+  const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones);
   const [photos, setPhotos] = useState<string[]>([]);
   const { toast } = useToast();
   
@@ -44,13 +53,28 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
 
 
   useEffect(() => {
-    const name = localStorage.getItem('dogName') || 'Your Pup';
-    setDogName(name);
-
+    const savedName = localStorage.getItem('dogName');
+    if (savedName) {
+      setDogName(savedName);
+    }
     return () => {
         stopCamera();
     }
   }, []);
+  
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      setDogName(e.target.value);
+  }
+
+  const handleSaveName = () => {
+      localStorage.setItem('dogName', dogName);
+      setIsEditingName(false);
+      toast({
+          title: "Name Updated!",
+          description: `Your pet's name has been changed to ${dogName}.`,
+      });
+  };
+
 
   const startCamera = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -94,10 +118,17 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
 
 
   const handleAddMilestone = () => {
-    if (milestone.trim() === '') return;
-    // In a real app, you'd add this to a backend
-    console.log("New Milestone:", milestone);
-    setMilestone('');
+    if (newMilestoneText.trim() === '') return;
+    
+    const newMilestone: Milestone = {
+        id: Date.now(),
+        icon: PawPrint, // Default icon for new milestones
+        text: newMilestoneText.trim(),
+        date: new Date().toISOString().split('T')[0], // a YYYY-MM-DD format
+    };
+    
+    setMilestones(prev => [newMilestone, ...prev]);
+    setNewMilestoneText('');
     toast({
         title: "Milestone Added!",
         description: "Your new memory has been saved.",
@@ -217,7 +248,23 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                         accept="image/*"
                     />
                     <div className="text-center sm:text-left">
-                        <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
+                         <div className="flex items-center gap-2 justify-center sm:justify-start">
+                            {isEditingName ? (
+                                <Input 
+                                    value={dogName} 
+                                    onChange={handleNameChange}
+                                    onBlur={handleSaveName}
+                                    onKeyDown={(e) => e.key === 'Enter' && handleSaveName()}
+                                    autoFocus
+                                    className="text-2xl sm:text-4xl font-bold font-headline h-auto p-1"
+                                />
+                            ) : (
+                                <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
+                            )}
+                            <Button variant="ghost" size="icon" onClick={() => isEditingName ? handleSaveName() : setIsEditingName(true)} className="h-8 w-8">
+                                {isEditingName ? <Check className="h-5 w-5 text-primary" /> : <Edit className="h-5 w-5 text-muted-foreground" />}
+                            </Button>
+                        </div>
                         <CardDescription className="text-base">This is the beginning of {dogName}'s beautiful story. Upload photos, vet records, and log milestones to cherish every moment.</CardDescription>
                     </div>
                 </CardHeader>
@@ -339,8 +386,8 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
                          <div className="space-y-2">
                             <Textarea 
                                 placeholder={`What's a new memory with ${dogName}?`} 
-                                value={milestone} 
-                                onChange={(e) => setMilestone(e.target.value)}
+                                value={newMilestoneText} 
+                                onChange={(e) => setNewMilestoneText(e.target.value)}
                             />
                         </div>
                         <Button onClick={handleAddMilestone} className="w-full">
@@ -370,7 +417,5 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     </div>
   );
 }
-
-    
 
     
