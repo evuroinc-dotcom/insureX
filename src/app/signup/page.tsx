@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/firebase';
-import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
@@ -13,8 +14,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
-import { onAuthStateChanged } from 'firebase/auth';
-
 
 export default function SignupPage() {
   const [email, setEmail] = useState('');
@@ -39,37 +38,23 @@ export default function SignupPage() {
     }
 
     try {
-        initiateEmailSignUp(auth, email, password);
-
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-             if (user) {
-                toast({
-                    title: 'Account Created!',
-                    description: 'Welcome to InsureChime.',
-                });
-                router.push('/dashboard');
-                unsubscribe();
-             }
-        });
-        
-        setTimeout(() => {
-            if (auth.currentUser === null) {
-                 toast({
-                    variant: 'destructive',
-                    title: 'Signup Failed',
-                    description: 'Could not create an account. The email might be in use.',
-                });
-                setIsLoading(false);
-                unsubscribe();
-            }
-        }, 3000);
-
+      await createUserWithEmailAndPassword(auth, email, password);
+      toast({
+        title: 'Account Created!',
+        description: 'Welcome to InsureChime.',
+      });
+      router.push('/dashboard');
     } catch (error: any) {
+      let description = 'An unexpected error occurred.';
+      if (error.code === 'auth/email-already-in-use') {
+        description = 'This email address is already in use. Please try another one.';
+      }
       toast({
         variant: 'destructive',
         title: 'Signup Failed',
-        description: error.message || 'An unexpected error occurred.',
+        description: description,
       });
+    } finally {
       setIsLoading(false);
     }
   };

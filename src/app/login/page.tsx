@@ -1,10 +1,11 @@
+
 'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/firebase';
-import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
@@ -13,7 +14,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
-import { onAuthStateChanged } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -28,44 +28,20 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-        initiateEmailSignIn(auth, email, password);
-
-        // Listen for the auth state change to confirm login
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
-            if (user) {
-                toast({
-                    title: 'Login Successful',
-                    description: 'Welcome back!',
-                });
-                router.push('/dashboard');
-                unsubscribe(); // Clean up listener
-            }
-        });
-
-        // Handle login failure
-        // signInWithEmailAndPassword throws an error on failure, which we can catch.
-        // We'll set up a listener for that.
-        // For simplicity in this example, we'll just show a generic error after a timeout.
-        setTimeout(() => {
-            if (auth.currentUser === null) {
-                 toast({
-                    variant: 'destructive',
-                    title: 'Login Failed',
-                    description: 'Invalid email or password. Please try again.',
-                });
-                setIsLoading(false);
-                unsubscribe();
-            }
-        }, 3000);
-
-
+      await signInWithEmailAndPassword(auth, email, password);
+      toast({
+        title: 'Login Successful',
+        description: 'Welcome back!',
+      });
+      router.push('/dashboard');
     } catch (error: any) {
-        toast({
-            variant: 'destructive',
-            title: 'Login Failed',
-            description: error.message || 'An unexpected error occurred.',
-        });
-        setIsLoading(false);
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: 'Invalid email or password. Please try again.',
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
