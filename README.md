@@ -4,11 +4,11 @@ This is a Next.js application for InsureChime, a modern pet insurance platform. 
 
 ## Getting Started in a Codespace
 
-This project is optimized for development environments like GitHub Codespaces. Here’s how to get up and running.
+This project is optimized for development environments like GitHub Codespaces. The setup is automated, but requires a few manual steps after launch.
 
-### 1. Initial Setup
+### 1. Initial Setup (Automated)
 
-Upon launching the Codespace, dependencies will be installed automatically via `npm install`.
+Upon launching the Codespace, dependencies will be installed automatically via `npm install`. The required ports for the Next.js app (3000) and Genkit AI server (4000) will also be forwarded.
 
 ### 2. Environment Variables
 

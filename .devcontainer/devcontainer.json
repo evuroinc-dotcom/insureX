@@ -1,0 +1,38 @@
+
+{
+  "name": "InsureChime Pet Insurance App",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
+
+  "forwardPorts": [3000, 4000],
+
+  "portsAttributes": {
+    "3000": {
+      "label": "Next.js App",
+      "onAutoForward": "openPreview"
+    },
+    "4000": {
+      "label": "Genkit AI"
+    }
+  },
+
+  "postCreateCommand": "npm install",
+
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      },
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "mhutchie.git-graph",
+        "eamodio.gitlens",
+        "genkit-ai.genkit-tools",
+        "humao.rest-client"
+      ]
+    }
+  },
+  "remoteUser": "node"
+}
