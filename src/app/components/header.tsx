@@ -1,18 +1,47 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Phone, Mail, Menu, X, PawPrint, User, Bell } from 'lucide-react';
-import { useAuth, useUser } from '@/firebase';
+import { useAuth, useUser, useRemoteConfig, useAnalytics } from '@/firebase';
 import { signOut } from 'firebase/auth';
+import { fetchAndActivate, getString } from 'firebase/remote-config';
+import { logEvent } from 'firebase/analytics';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user } = useUser();
   const auth = useAuth();
+  const remoteConfig = useRemoteConfig();
+  const analytics = useAnalytics();
+  const [ctaText, setCtaText] = useState('Get a Quote');
+
+  useEffect(() => {
+    if (remoteConfig) {
+        fetchAndActivate(remoteConfig)
+            .then(() => {
+                const newCtaText = getString(remoteConfig, 'header_cta_text');
+                if (newCtaText) {
+                    setCtaText(newCtaText);
+                }
+            })
+            .catch((err) => {
+                console.error('Remote Config fetch failed:', err);
+            });
+    }
+  }, [remoteConfig]);
 
   const handleLogout = () => {
     signOut(auth);
+  };
+  
+  const handleCtaClick = () => {
+    if (analytics) {
+        logEvent(analytics, 'cta_click', {
+            button_text: ctaText,
+            location: 'header',
+        });
+    }
   };
 
   return (
@@ -90,8 +119,8 @@ export function Header() {
                 Login
               </Link>
             )}
-            <Link href="/coverage" className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
-              Get a Quote
+            <Link href="/coverage" onClick={handleCtaClick} className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
+              {ctaText}
             </Link>
           </div>
 
@@ -133,8 +162,8 @@ export function Header() {
                   Login
                 </Link>
               )}
-              <Link href="/coverage" className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">
-                Get a Quote
+              <Link href="/coverage" onClick={handleCtaClick} className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">
+                {ctaText}
               </Link>
             </div>
           </div>

@@ -1,10 +1,11 @@
-
 'use client';
 
 import { firebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore'
+import { getFirestore } from 'firebase/firestore';
+import { getAnalytics } from 'firebase/analytics';
+import { getRemoteConfig } from 'firebase/remote-config';
 
 // IMPORTANT: DO NOT MODIFY THIS FUNCTION
 export function initializeFirebase() {
@@ -34,10 +35,20 @@ export function initializeFirebase() {
 }
 
 export function getSdks(firebaseApp: FirebaseApp) {
+  const remoteConfig = getRemoteConfig(firebaseApp);
+  // Set default values. These are used if no values are fetched from the server.
+  remoteConfig.defaultConfig = {
+      'header_cta_text': 'Get a Quote',
+  };
+  // Set a minimum fetch interval to avoid fetching too frequently.
+  remoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
+
   return {
     firebaseApp,
     auth: getAuth(firebaseApp),
-    firestore: getFirestore(firebaseApp)
+    firestore: getFirestore(firebaseApp),
+    analytics: typeof window !== 'undefined' ? getAnalytics(firebaseApp) : null,
+    remoteConfig: remoteConfig,
   };
 }
 
