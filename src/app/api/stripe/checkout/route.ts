@@ -19,18 +19,15 @@ export async function POST(req: NextRequest) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: 'EvuroPet Standard Plan',
-              description: 'Monthly premium for pet insurance coverage.',
+              name: 'InsureChime Standard Plan - 3 Months',
+              description: 'One-time payment for 3 months of pet insurance coverage.',
             },
-            unit_amount: 4500, // Amount in cents ($45.00)
-            recurring: {
-              interval: 'month',
-            },
+            unit_amount: 13500, // Amount in cents ($135.00 for 3 months)
           },
           quantity: 1,
         },
       ],
-      mode: 'subscription',
+      mode: 'payment',
       success_url: `${origin}/dashboard?payment_success=true`,
       cancel_url: `${origin}/dashboard?payment_canceled=true`,
     });
