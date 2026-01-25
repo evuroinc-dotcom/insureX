@@ -43,11 +43,13 @@ export function getSdks(firebaseApp: FirebaseApp) {
   // Set a minimum fetch interval to avoid fetching too frequently.
   remoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
 
+  const canInitializeAnalytics = typeof window !== 'undefined' && firebaseConfig.measurementId;
+
   return {
     firebaseApp,
     auth: getAuth(firebaseApp),
     firestore: getFirestore(firebaseApp),
-    analytics: typeof window !== 'undefined' ? getAnalytics(firebaseApp) : null,
+    analytics: canInitializeAnalytics ? getAnalytics(firebaseApp) : null,
     remoteConfig: remoteConfig,
   };
 }
