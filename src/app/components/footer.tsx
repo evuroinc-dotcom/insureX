@@ -40,7 +40,7 @@ export function Footer() {
               Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
             </p>
             <div className="flex space-x-3">
-              <a href="https://x.com/insurechime" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
+              <a href="https://x.com/insurechimepets" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
                 <Twitter className="w-4 h-4" />
               </a>
               <a href="https://instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-9 h-9 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">

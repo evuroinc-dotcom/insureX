@@ -276,7 +276,7 @@ const breeds = [
         "Their short snout can make them prone to breathing issues.",
         "House-training a Shih Tzu can require patience and consistency.",
         "They are bred to be companions and thrive on human attention.",
-        "Dental problems are common in this breed due to их small mouths."
+        "Dental problems are common in this breed due to their small mouths."
     ]
   },
   {
@@ -332,7 +332,6 @@ const breeds = [
         "They are loyal and affectionate with their families.",
         "Their small size makes them fragile and not ideal for homes with very young children."
     ]
- Chihuahua
   },
   {
     id: "chihuahua",
@@ -753,9 +752,9 @@ const breeds = [
     name: "Vizsla",
     size: "Medium",
     category: "Sporting",
-senteances: [
+    sentences: [
         "The Vizsla is a versatile, red-coated gundog from Hungary.",
-        "They are known as 'Velcro Vizslas' for their tendency to stick close to jejich owners.",
+        "They are known as 'Velcro Vizslas' for their tendency to stick close to their owners.",
         "This breed is gentle-mannered, affectionate, and sensitive.",
         "Vizslas have a great deal of energy and need vigorous daily exercise.",
         "They are excellent jogging or biking partners.",
@@ -788,7 +787,7 @@ senteances: [
     id: "samoyed",
     name: "Samoyed",
     size: "Medium",
-senteances: [
+    sentences: [
         "The Samoyed is known for its beautiful, thick white coat and 'Sammy smile'.",
         "They are gentle, friendly, and adaptable dogs.",
         "Originally bred for herding reindeer and pulling sleds in Siberia.",

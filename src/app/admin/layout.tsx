@@ -105,14 +105,6 @@ export default function AdminLayout({
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild tooltip="GitHub Repository">
-                    <a href="https://github.com/scooperleashusa/Insurechime--app" target="_blank" rel="noopener noreferrer">
-                      <Github />
-                      <span>GitHub</span>
-                    </a>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
             <SidebarFooter>
