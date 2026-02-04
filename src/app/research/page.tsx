@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
 import { Button } from '@/components/ui/button';
@@ -57,23 +57,21 @@ export default function ResearchPage() {
   const handleBreedSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newSearchTerm = e.target.value;
     setBreedSearch(newSearchTerm);
-    if (newSearchTerm === '') {
-      setSelectedBreedId('');
-      setConversation([]); // Clear conversation when search is cleared
-    } else {
-      debouncedSearch(newSearchTerm);
-    }
+    debouncedSearch(newSearchTerm);
   };
 
-  // When breed data loads, add it to the conversation
-  useCallback(() => {
+  // When breed data loads or search term changes, update the conversation
+  useEffect(() => {
     if (breedData) {
       setConversation([{
         role: 'bot',
         content: <BreedProfile breed={breedData} loading={false} />
       }]);
+    } else if (!breedLoading && breedSearch.trim() !== '') {
+      // Handles case where a search is active but yields no result or is cleared
+      setConversation([]);
     }
-  }, [breedData])();
+  }, [breedData, breedLoading, breedSearch]);
 
 
   const handleChatSubmit = async (e: React.FormEvent) => {
@@ -101,14 +99,23 @@ export default function ResearchPage() {
       const botMessage: Message = { role: 'bot', content: '' };
       setConversation(prev => [...prev, botMessage]);
 
-      for await (const chunk of stream) {
-        botMessageContent += chunk;
+      const reader = stream.getReader();
+      const decoder = new TextDecoder();
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        
+        botMessageContent += decoder.decode(value, { stream: true });
         setConversation(prev => {
           const newConversation = [...prev];
-          newConversation[newConversation.length - 1].content = botMessageContent;
+          const lastMessage = newConversation[newConversation.length - 1];
+          if(lastMessage.role === 'bot') {
+            lastMessage.content = botMessageContent;
+          }
           return newConversation;
         });
       }
+
 
     } catch (err) {
       console.error(err);
@@ -185,7 +192,7 @@ export default function ResearchPage() {
                                     )}
                                 </div>
                             ))}
-                             {isLoading && conversation[conversation.length - 1].role !== 'bot' && (
+                             {isLoading && conversation.length > 0 && conversation[conversation.length - 1].role === 'user' && (
                                 <div className="flex items-start gap-3">
                                     <Avatar className="w-8 h-8 bg-primary/20 text-primary">
                                         <AvatarFallback><Bot size={20} /></AvatarFallback>
@@ -195,7 +202,7 @@ export default function ResearchPage() {
                                     </div>
                                 </div>
                             )}
-                            {(breedLoading && !breedError) && <BreedProfile loading={true} />}
+                            {breedLoading && <BreedProfile loading={true} />}
                            </div>
                        </ScrollArea>
                        <form onSubmit={handleChatSubmit} className="flex items-center gap-2 pt-4 border-t">

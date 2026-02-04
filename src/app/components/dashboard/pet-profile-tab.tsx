@@ -25,13 +25,7 @@ const initialMilestones: Milestone[] = [
 
 const MAX_PHOTOS = 10;
 
-type PetProfileTabProps = {
-  profileImage: string | undefined;
-  onProfileImageUpload: (event: React.ChangeEvent<HTMLInputElement>) => void;
-};
-
-
-export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfileTabProps) {
+export function PetProfileTab() {
   const [dogName, setDogName] = useState('Your Pup');
   const [isEditingName, setIsEditingName] = useState(false);
   const [newMilestoneText, setNewMilestoneText] = useState('');
@@ -47,15 +41,21 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
   const galleryFileInputRef = useRef<HTMLInputElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isProfilePicUploading, setIsProfilePicUploading] = useState(false);
 
 
-  const dogProfileImage = PlaceHolderImages.find(p => p.id === 'dog-profile');
+  const dogProfileImagePlaceholder = PlaceHolderImages.find(p => p.id === 'dog-profile');
+  const [profileImage, setProfileImage] = useState<string | undefined>(dogProfileImagePlaceholder?.imageUrl);
 
 
   useEffect(() => {
     const savedName = localStorage.getItem('dogName');
     if (savedName) {
       setDogName(savedName);
+    }
+     const savedProfileImage = localStorage.getItem('dogProfileImage');
+    if (savedProfileImage) {
+        setProfileImage(savedProfileImage);
     }
     return () => {
         stopCamera();
@@ -135,8 +135,8 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     });
   }
 
-  const uploadFile = async (file: File) => {
-    if (photos.length >= MAX_PHOTOS) {
+  const uploadFile = async (file: File, isProfilePic: boolean = false) => {
+    if (!isProfilePic && photos.length >= MAX_PHOTOS) {
       toast({
         variant: 'destructive',
         title: 'Gallery Full',
@@ -145,7 +145,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
       return;
     }
 
-    setIsUploading(true);
+    isProfilePic ? setIsProfilePicUploading(true) : setIsUploading(true);
     const formData = new FormData();
     formData.append('file', file);
 
@@ -161,11 +161,20 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
         throw new Error(result.error || 'Upload failed');
       }
       
-      setPhotos(prevPhotos => [result.secure_url, ...prevPhotos]);
-      toast({
-        title: 'Photo Uploaded!',
-        description: 'Your new memory has been saved to the vault.',
-      });
+      if (isProfilePic) {
+        setProfileImage(result.secure_url);
+        localStorage.setItem('dogProfileImage', result.secure_url);
+        toast({
+          title: 'Profile Photo Updated!',
+          description: 'Your new photo has been saved.',
+        });
+      } else {
+        setPhotos(prevPhotos => [result.secure_url, ...prevPhotos]);
+        toast({
+          title: 'Photo Uploaded!',
+          description: 'Your new memory has been saved to the vault.',
+        });
+      }
 
     } catch (error: any) {
       console.error(error);
@@ -175,7 +184,7 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
         description: error.message || 'Could not upload the photo.',
       });
     } finally {
-      setIsUploading(false);
+      isProfilePic ? setIsProfilePicUploading(false) : setIsUploading(false);
     }
   };
   
@@ -187,6 +196,17 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
     // Clear the input value to allow re-uploading the same file
     if (galleryFileInputRef.current) {
         galleryFileInputRef.current.value = '';
+    }
+  };
+
+  const handleProfileImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+        uploadFile(file, true);
+    }
+    // Clear the input value
+    if (profileFileInputRef.current) {
+        profileFileInputRef.current.value = '';
     }
   };
 
@@ -221,31 +241,36 @@ export function PetProfileTab({ profileImage, onProfileImageUpload }: PetProfile
   return (
     <div className="space-y-8">
         <Card className="overflow-hidden">
-            {dogProfileImage && (
-              <div className="h-40 bg-cover bg-center" style={{backgroundImage: `url(${dogProfileImage.imageUrl})`}} data-ai-hint={dogProfileImage.imageHint}>
+            {dogProfileImagePlaceholder && (
+              <div className="h-40 bg-cover bg-center" style={{backgroundImage: `url(${dogProfileImagePlaceholder.imageUrl})`}} data-ai-hint={dogProfileImagePlaceholder.imageHint}>
               </div>
             )}
             <div className="bg-card p-4">
                 <CardHeader className="flex flex-col sm:flex-row items-center gap-4 -mt-20 z-10 p-0">
                     <div 
                       className="relative w-28 h-28 sm:w-32 sm:h-32 p-1 bg-background rounded-full flex items-center justify-center cursor-pointer hover:bg-primary/20 transition-colors ring-4 ring-background shrink-0"
-                      onClick={() => profileFileInputRef.current?.click()}
+                      onClick={() => !isProfilePicUploading && profileFileInputRef.current?.click()}
                     >
-                       {profileImage ? (
-                            <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-contain aspect-square" />
+                       {isProfilePicUploading ? (
+                           <Loader2 className="w-16 h-16 text-primary animate-spin" />
+                       ) : profileImage ? (
+                            <Image src={profileImage} alt="Dog Profile" width={120} height={120} className="rounded-full object-cover aspect-square" />
                        ) : (
                             <Dog className="w-16 h-16 text-primary" />
                        )}
-                       <div className="absolute bottom-1 right-1 bg-primary text-primary-foreground rounded-full p-1.5">
-                           <Camera className="w-4 h-4"/>
-                       </div>
+                       {!isProfilePicUploading && (
+                           <div className="absolute bottom-1 right-1 bg-primary text-primary-foreground rounded-full p-1.5">
+                               <Camera className="w-4 h-4"/>
+                           </div>
+                       )}
                     </div>
                     <input
                         ref={profileFileInputRef}
                         type="file"
                         className="hidden"
-                        onChange={onProfileImageUpload}
+                        onChange={handleProfileImageUpload}
                         accept="image/*"
+                        disabled={isProfilePicUploading}
                     />
                     <div className="text-center sm:text-left">
                          <div className="flex items-center gap-2 justify-center sm:justify-start">
