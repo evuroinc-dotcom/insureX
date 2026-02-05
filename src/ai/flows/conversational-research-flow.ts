@@ -1,7 +1,7 @@
 
 'use server';
 /**
- * @fileOverview An AI-powered conversational research agent.
+ * @fileOverview An AI-powered conversational research agent for InsureChime.
  *
  * - conversationalResearch - A function that performs research based on a conversation.
  */
@@ -11,6 +11,7 @@ import { z } from 'genkit';
 import { performResearchTool } from './research-flow';
 import { initializeFirebase } from '@/firebase';
 import { doc, getDoc } from 'firebase/firestore';
+import { insurancePlans } from '@/lib/insurance-plans';
 
 const HistorySchema = z.object({
     role: z.enum(['user', 'bot']),
@@ -49,18 +50,25 @@ const getBreedFromDbTool = ai.defineTool(
   }
 );
 
+const stringifiedPlans = JSON.stringify(insurancePlans, null, 2);
 
 const prompt = ai.definePrompt({
   name: 'conversationalResearchPrompt',
   input: { schema: ConversationalResearchInputSchema },
   tools: [performResearchTool, getBreedFromDbTool],
-  prompt: `You are an expert veterinary research assistant. Your goal is to answer user questions accurately and concisely, using the provided context and tools.
+  prompt: `You are an expert InsureChime assistant, specializing in both pet health and our insurance policies. Your goal is to answer user questions accurately and concisely, using the provided context and tools.
 
-- If the user provides a 'Breed Context', use it as the primary source of information. Only use tools if the breed context is insufficient.
-- If the question is broad or requires deep knowledge (e.g., "treatment options for cancer"), use the 'performResearch' tool.
+- You have access to InsureChime's official insurance plan details below. Use this as the primary source for any questions about coverage, pricing, or plan comparisons.
+- If the user provides a 'Breed Context', use it as the primary source of information for breed-specific questions.
+- If the question is a broad pet health topic (e.g., "treatment options for cancer"), use the 'performResearch' tool.
 - If the question is about a specific breed not in the context, use the 'getBreedFromDb' tool.
 - For simple greetings or follow-ups, answer naturally.
 - Keep your answers conversational and to the point.
+
+InsureChime Plan Details:
+---
+{{{plans}}}
+---
 
 {{#if breedContext}}
 Current Breed Context:
@@ -84,7 +92,7 @@ const conversationalResearchFlow = ai.defineFlow(
     const { stream, response } = await ai.generateStream({
         model: 'googleai/gemini-2.5-flash',
         prompt: {
-            text: prompt.compile({input}).prompt,
+            text: prompt.compile({input: {...input, plans: stringifiedPlans}}).prompt,
             history: input.history,
         },
         tools: [performResearchTool, getBreedFromDbTool],
@@ -106,7 +114,7 @@ const conversationalResearchFlow = ai.defineFlow(
 
 export async function conversationalResearch(input: ConversationalResearchInput): Promise<ReadableStream<string>> {
   const { stream } = await ai.generateStream({
-    prompt: prompt.compile({ input }).prompt,
+    prompt: prompt.compile({ input: {...input, plans: stringifiedPlans} }).prompt,
     history: input.history,
     tools: [performResearchTool, getBreedFromDbTool],
     model: 'googleai/gemini-2.5-flash',

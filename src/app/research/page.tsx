@@ -62,16 +62,24 @@ export default function ResearchPage() {
 
   // When breed data loads or search term changes, update the conversation
   useEffect(() => {
-    if (breedData) {
-      setConversation([{
+    // Set a default welcome message
+    const welcomeMessage: Message = {
         role: 'bot',
-        content: <BreedProfile breed={breedData} loading={false} />
-      }]);
-    } else if (!breedLoading && breedSearch.trim() !== '') {
-      // Handles case where a search is active but yields no result or is cleared
-      setConversation([]);
+        content: "Hi! I'm the InsureChime AI Assistant. I can answer questions about our insurance plans. You can also search for a dog breed to load its health profile, and I can answer questions about that, too!"
+    };
+
+    if (breedData) {
+      setConversation([
+        welcomeMessage,
+        {
+          role: 'bot',
+          content: <BreedProfile breed={breedData} loading={false} />
+        }
+      ]);
+    } else if (breedSearch.trim() === '') {
+       setConversation([welcomeMessage]);
     }
-  }, [breedData, breedLoading, breedSearch]);
+  }, [breedData, breedSearch]);
 
 
   const handleChatSubmit = async (e: React.FormEvent) => {
@@ -119,7 +127,7 @@ export default function ResearchPage() {
 
     } catch (err) {
       console.error(err);
-      setError('Sorry, the AI researcher encountered an error. Please try again.');
+      setError('Sorry, the AI assistant encountered an error. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -138,9 +146,9 @@ export default function ResearchPage() {
                   <div className="flex justify-center items-center mb-4">
                     <BrainCircuit className="w-12 h-12 text-primary" />
                   </div>
-                  <CardTitle className="text-3xl md:text-4xl font-headline text-primary">AI Veterinary Researcher</CardTitle>
+                  <CardTitle className="text-3xl md:text-4xl font-headline text-primary">InsureChime AI Assistant</CardTitle>
                   <CardDescription className="text-base md:text-lg">
-                    Search for a dog breed to load its knowledge base, then ask our AI researcher any questions you have.
+                    Ask about our insurance plans, or search a dog breed to ask specific health questions.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -148,7 +156,7 @@ export default function ResearchPage() {
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input
                             type="text"
-                            placeholder="Type a breed to start... (e.g. Labrador Retriever)"
+                            placeholder="Optional: Type a breed to load its profile"
                             value={breedSearch}
                             onChange={handleBreedSearchChange}
                             className="pl-10"
@@ -164,21 +172,21 @@ export default function ResearchPage() {
                     <CardHeader>
                         <div className="flex items-center gap-3">
                             <Sparkles className="w-6 h-6 text-primary" />
-                            <CardTitle>Research Assistant</CardTitle>
+                            <CardTitle>AI Assistant</CardTitle>
                         </div>
-                        <CardDescription>Ask questions based on the loaded knowledge base.</CardDescription>
+                        <CardDescription>Your expert on pet health and insurance.</CardDescription>
                     </CardHeader>
                     <CardContent className="flex-1 flex flex-col gap-4 overflow-hidden">
                        <ScrollArea className="flex-1 pr-4">
                            <div className="space-y-4">
                             {conversation.map((msg, index) => (
-                                <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                                <div key={index} className={\`flex items-start gap-3 \${msg.role === 'user' ? 'justify-end' : ''}\`}>
                                     {msg.role === 'bot' && (
                                         <Avatar className="w-8 h-8 bg-primary/20 text-primary">
                                             <AvatarFallback><Bot size={20} /></AvatarFallback>
                                         </Avatar>
                                     )}
-                                     <div className={`rounded-lg p-3 max-w-[85%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                     <div className={\`rounded-lg p-3 max-w-[85%] \${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}\`}>
                                         {typeof msg.content === 'string' ? (
                                              <div className="prose prose-sm max-w-none whitespace-pre-wrap">{msg.content}</div>
                                         ) : (
@@ -207,10 +215,10 @@ export default function ResearchPage() {
                        </ScrollArea>
                        <form onSubmit={handleChatSubmit} className="flex items-center gap-2 pt-4 border-t">
                             <Input 
-                                placeholder={breedData ? `Ask about ${breedData.name}...` : "Load a breed to start chatting"}
+                                placeholder="Ask a question..."
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                disabled={!breedData || isLoading}
+                                disabled={isLoading}
                             />
                             <Button type="submit" disabled={!input || isLoading}>
                                 {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Ask"}
