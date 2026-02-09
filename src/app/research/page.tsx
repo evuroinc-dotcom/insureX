@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -15,6 +14,7 @@ import BreedProfile from '@/app/components/BreedProfile.js';
 import { useDogBreed } from '@/hooks/useDogBreed.js';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 // A simple debounce function
 function debounce<F extends (...args: any[]) => any>(func: F, waitFor: number) {
@@ -180,13 +180,13 @@ export default function ResearchPage() {
                        <ScrollArea className="flex-1 pr-4">
                            <div className="space-y-4">
                             {conversation.map((msg, index) => (
-                                <div key={index} className={\`flex items-start gap-3 \${msg.role === 'user' ? 'justify-end' : ''}\`}>
+                                <div key={index} className={cn("flex items-start gap-3", msg.role === 'user' ? 'justify-end' : '')}>
                                     {msg.role === 'bot' && (
                                         <Avatar className="w-8 h-8 bg-primary/20 text-primary">
                                             <AvatarFallback><Bot size={20} /></AvatarFallback>
                                         </Avatar>
                                     )}
-                                     <div className={\`rounded-lg p-3 max-w-[85%] \${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}\`}>
+                                     <div className={cn("rounded-lg p-3 max-w-[85%]", msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted')}>
                                         {typeof msg.content === 'string' ? (
                                              <div className="prose prose-sm max-w-none whitespace-pre-wrap">{msg.content}</div>
                                         ) : (
