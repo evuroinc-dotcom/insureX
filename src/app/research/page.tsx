@@ -88,7 +88,8 @@ export default function ResearchPage() {
 
     setError(null);
     const userMessage: Message = { role: 'user', content: input };
-    setConversation(prev => [...prev, userMessage]);
+    const currentConversation = [...conversation, userMessage];
+    setConversation(currentConversation);
     setInput('');
     setIsLoading(true);
 
@@ -96,16 +97,15 @@ export default function ResearchPage() {
       const stream = await conversationalResearch({
         breedContext: breedData ? JSON.stringify(breedData) : undefined,
         question: input,
-        history: conversation.map(msg => ({
+        history: currentConversation.map(msg => ({
             role: msg.role,
-            // handle ReactNode case for breed profile
             content: typeof msg.content === 'string' ? msg.content : `Breed Profile for ${breedData?.name} was displayed.`
         }))
       });
 
       let botMessageContent = '';
-      const botMessage: Message = { role: 'bot', content: '' };
-      setConversation(prev => [...prev, botMessage]);
+      // Add a placeholder for the bot's message
+      setConversation(prev => [...prev, { role: 'bot', content: '' }]);
 
       const reader = stream.getReader();
       const decoder = new TextDecoder();
@@ -114,6 +114,7 @@ export default function ResearchPage() {
         if (done) break;
         
         botMessageContent += decoder.decode(value, { stream: true });
+        // Update the last message (the bot's) in the conversation
         setConversation(prev => {
           const newConversation = [...prev];
           const lastMessage = newConversation[newConversation.length - 1];
@@ -123,11 +124,10 @@ export default function ResearchPage() {
           return newConversation;
         });
       }
-
-
     } catch (err) {
       console.error(err);
       setError('Sorry, the AI assistant encountered an error. Please try again.');
+       setConversation(prev => prev.slice(0, -1)); // Remove bot placeholder on error
     } finally {
       setIsLoading(false);
     }
@@ -200,7 +200,7 @@ export default function ResearchPage() {
                                     )}
                                 </div>
                             ))}
-                             {isLoading && conversation.length > 0 && conversation[conversation.length - 1].role === 'user' && (
+                             {isLoading && (
                                 <div className="flex items-start gap-3">
                                     <Avatar className="w-8 h-8 bg-primary/20 text-primary">
                                         <AvatarFallback><Bot size={20} /></AvatarFallback>
