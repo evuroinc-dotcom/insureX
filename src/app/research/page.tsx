@@ -108,12 +108,11 @@ export default function ResearchPage() {
       setConversation(prev => [...prev, { role: 'bot', content: '' }]);
 
       const reader = stream.getReader();
-      const decoder = new TextDecoder();
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
         
-        botMessageContent += decoder.decode(value, { stream: true });
+        botMessageContent += value;
         // Update the last message (the bot's) in the conversation
         setConversation(prev => {
           const newConversation = [...prev];
