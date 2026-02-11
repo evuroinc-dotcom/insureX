@@ -2,14 +2,14 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, Gift, PawPrint, Scale, Shield, Plane, Sparkles, BrainCircuit, Stethoscope, Siren } from 'lucide-react';
+import { ArrowRight, Gift, Plane, Sparkles, BrainCircuit, Stethoscope, Siren } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
-import DashboardHeader from '@/app/components/dashboard-header';
+import { Header } from '@/app/components/header';
+import { Footer } from '@/app/components/footer';
 
 const coveragePlans = [
   {
@@ -88,8 +88,8 @@ export default function CoveragePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <DashboardHeader />
-      <main className="flex-1 flex flex-col items-center p-4 sm:p-6 md:p-8">
+      <Header />
+      <main className="flex-1 flex flex-col items-center p-4 sm:p-6 md:p-8 bg-muted/20">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h1 className="font-headline text-3xl sm:text-4xl md:text-5xl font-bold mb-3">Build Your Pet's Plan</h1>
           <p className="text-lg text-muted-foreground">Toggle coverage modules to create the perfect protection for your pup.
@@ -102,7 +102,7 @@ export default function CoveragePage() {
                     key={plan.id}
                     className={cn(
                         "flex flex-col sm:flex-row items-start sm:items-center p-4 transition-all duration-300",
-                        selectedPlans[plan.id] ? 'border-primary/80 bg-card' : 'border-border bg-muted/30'
+                        selectedPlans[plan.id] ? 'border-primary/80 bg-card' : 'border-border bg-card/60'
                     )}
                 >
                     <div className="flex items-center w-full sm:w-auto">
@@ -156,6 +156,7 @@ export default function CoveragePage() {
         </Card>
 
       </main>
+      <Footer />
     </div>
   );
 }
