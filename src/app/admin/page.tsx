@@ -1,6 +1,4 @@
 
-import AdminSidebar from './layout';
-import DashboardHeader from './components/admin-header';
 import ClientCard from './components/client-card';
 
 const clients = [
