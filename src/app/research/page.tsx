@@ -11,7 +11,7 @@ import { BrainCircuit, Loader2, TriangleAlert, Dog, Search, Sparkles, User, Bot 
 import { conversationalResearch } from '@/ai/flows/conversational-research-flow';
 import { Skeleton } from '@/components/ui/skeleton';
 import BreedProfile from '@/app/components/BreedProfile.js';
-import { useDogBreed } from '@/hooks/useDogBreed.js';
+import { useDogBreed } from '@/hooks/useDogBreed';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';

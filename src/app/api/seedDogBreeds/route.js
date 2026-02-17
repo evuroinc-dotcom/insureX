@@ -787,6 +787,7 @@ const breeds = [
     id: "samoyed",
     name: "Samoyed",
     size: "Medium",
+    category: "Working",
     sentences: [
         "The Samoyed is known for its beautiful, thick white coat and 'Sammy smile'.",
         "They are gentle, friendly, and adaptable dogs.",
