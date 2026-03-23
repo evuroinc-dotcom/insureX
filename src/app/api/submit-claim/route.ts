@@ -1,6 +1,5 @@
-
 import { NextRequest, NextResponse } from 'next/server';
-import formidable, { File } from 'formidable';
+import formidable from 'formidable';
 import fs from 'fs';
 import path from 'path';
 
@@ -65,25 +64,7 @@ Visit Date: ${fields.visitDate}
     console.log("Body:", emailBody);
     console.log("----------------------");
 
-    // This is where the actual email sending logic would go.
-    // For example, with Nodemailer:
-    //
-    // let transporter = nodemailer.createTransport({
-    //   host: "smtp.example.com",
-    //   port: 587,
-    //   secure: false, // true for 465, false for other ports
-    //   auth: {
-    //     user: process.env.SMTP_USER,
-    //     pass: process.env.SMTP_PASS,
-    //   },
-    // });
-    //
-    // await transporter.sendMail({
-    //   from: '"InsureChime" <no-reply@insurechimepets.com>',
-    //   to: userEmail,
-    //   subject: emailSubject,
-    //   text: emailBody,
-    // });
+    // Real world: Use support@insurechimepets.com as the sender
     
     return Promise.resolve();
 }

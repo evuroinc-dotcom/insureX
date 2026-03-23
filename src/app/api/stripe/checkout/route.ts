@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -8,7 +7,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 export async function POST(req: NextRequest) {
   try {
-    const origin = req.headers.get('origin') || 'http://localhost:3000';
+    // Determine origin, falling back to production domain for safety
+    const origin = req.headers.get('origin') || 'https://insurechimepets.com';
 
     // In a real app, you would get user details, products, and prices
     // from your database or session. For this demo, we'll use dummy data.

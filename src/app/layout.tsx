@@ -4,8 +4,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'InsureChime Pet Insurance | by Evuro Inc.',
-  description: 'Protect your pup. Earn while you walk.',
+  title: 'InsureChime Pet Insurance | Affordable Coverage for Happy Pets',
+  description: 'Protect your pet with modular coverage and earn rewards for healthy habits. Fast claims, wallet-first reimbursements at insurechimepets.com.',
+  metadataBase: new URL('https://insurechimepets.com'),
 };
 
 export default function RootLayout({

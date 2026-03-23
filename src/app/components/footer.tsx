@@ -1,21 +1,16 @@
-
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Phone, Mail, MapPin, Twitter, Instagram, PawPrint } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 
 export function Footer() {
-  const [isSubscribing, setIsSubscribing] = useState(false);
   const [email, setEmail] = useState('');
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Subscribing with email:', email);
     // Here you would typically call an API to handle the subscription
-    setIsSubscribing(false);
     setEmail('');
   };
 
