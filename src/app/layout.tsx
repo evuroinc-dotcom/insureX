@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'InsureChime Pet Insurance | Affordable Coverage for Happy Pets',
   description: 'Protect your pet with modular coverage and earn rewards for healthy habits. Fast claims, wallet-first reimbursements at insurechimepets.com.',
   metadataBase: new URL('https://insurechimepets.com'),
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function RootLayout({
