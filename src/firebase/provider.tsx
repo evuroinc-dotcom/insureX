@@ -15,7 +15,7 @@ interface FirebaseProviderProps {
   firestore: Firestore;
   auth: Auth;
   analytics: Analytics | null;
-  remoteConfig: RemoteConfig;
+  remoteConfig: RemoteConfig | null;
 }
 
 // Internal state for user authentication
@@ -45,14 +45,14 @@ export interface FirebaseServicesAndUser {
   firestore: Firestore;
   auth: Auth;
   analytics: Analytics | null;
-  remoteConfig: RemoteConfig;
+  remoteConfig: RemoteConfig | null;
   user: User | null;
   isUserLoading: boolean;
   userError: Error | null;
 }
 
 // Return type for useUser() - specific to user auth state
-export interface UserHookResult { // Renamed from UserAuthHookResult for consistency if desired, or keep as UserAuthHookResult
+export interface UserHookResult { 
   user: User | null;
   isUserLoading: boolean;
   userError: Error | null;
@@ -100,14 +100,14 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
 
   // Memoize the context value
   const contextValue = useMemo((): FirebaseContextState => {
-    const servicesAvailable = !!(firebaseApp && firestore && auth && remoteConfig);
+    const servicesAvailable = !!(firebaseApp && firestore && auth);
     return {
       areServicesAvailable: servicesAvailable,
       firebaseApp: servicesAvailable ? firebaseApp : null,
       firestore: servicesAvailable ? firestore : null,
       auth: servicesAvailable ? auth : null,
-      analytics: servicesAvailable ? analytics : null,
-      remoteConfig: servicesAvailable ? remoteConfig : null,
+      analytics: analytics,
+      remoteConfig: remoteConfig,
       user: userAuthState.user,
       isUserLoading: userAuthState.isUserLoading,
       userError: userAuthState.userError,
@@ -133,7 +133,7 @@ export const useFirebase = (): FirebaseServicesAndUser => {
     throw new Error('useFirebase must be used within a FirebaseProvider.');
   }
 
-  if (!context.areServicesAvailable || !context.firebaseApp || !context.firestore || !context.auth || !context.remoteConfig) {
+  if (!context.areServicesAvailable || !context.firebaseApp || !context.firestore || !context.auth) {
     throw new Error('Firebase core services not available. Check FirebaseProvider props.');
   }
 
@@ -174,7 +174,7 @@ export const useAnalytics = (): Analytics | null => {
 };
 
 /** Hook to access Firebase Remote Config instance. */
-export const useRemoteConfig = (): RemoteConfig => {
+export const useRemoteConfig = (): RemoteConfig | null => {
   const { remoteConfig } = useFirebase();
   return remoteConfig;
 };
@@ -195,7 +195,7 @@ export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | 
  * This provides the User object, loading status, and any auth errors.
  * @returns {UserHookResult} Object with user, isUserLoading, userError.
  */
-export const useUser = (): UserHookResult => { // Renamed from useAuthUser
-  const { user, isUserLoading, userError } = useFirebase(); // Leverages the main hook
+export const useUser = (): UserHookResult => { 
+  const { user, isUserLoading, userError } = useFirebase(); 
   return { user, isUserLoading, userError };
 };

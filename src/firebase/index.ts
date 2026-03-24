@@ -35,15 +35,25 @@ export function initializeFirebase() {
 }
 
 export function getSdks(firebaseApp: FirebaseApp) {
-  const remoteConfig = getRemoteConfig(firebaseApp);
-  // Set default values. These are used if no values are fetched from the server.
-  remoteConfig.defaultConfig = {
-      'header_cta_text': 'Get a Quote',
-  };
-  // Set a minimum fetch interval to avoid fetching too frequently.
-  remoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
+  const isClient = typeof window !== 'undefined';
+  
+  // Remote Config and Analytics MUST be initialized on the client only.
+  let remoteConfig = null;
+  if (isClient) {
+    try {
+      remoteConfig = getRemoteConfig(firebaseApp);
+      // Set default values. These are used if no values are fetched from the server.
+      remoteConfig.defaultConfig = {
+          'header_cta_text': 'Get a Quote',
+      };
+      // Set a minimum fetch interval to avoid fetching too frequently.
+      remoteConfig.settings.minimumFetchIntervalMillis = 3600000; // 1 hour
+    } catch (e) {
+      console.warn('Failed to initialize Remote Config:', e);
+    }
+  }
 
-  const canInitializeAnalytics = typeof window !== 'undefined' && firebaseConfig.measurementId;
+  const canInitializeAnalytics = isClient && firebaseConfig.measurementId;
 
   return {
     firebaseApp,
