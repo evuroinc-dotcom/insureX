@@ -1,34 +1,10 @@
-
 'use client';
 import { cn } from "@/lib/utils";
-import React, { useState, useEffect } from "react";
-import Image from 'next/image';
+import React from "react";
 
 export const Logo = ({ className, ...props }: React.SVGProps<SVGSVGElement>) => {
-    const [logoUrl, setLogoUrl] = useState('/logo.svg');
-    const [logoExists, setLogoExists] = useState(false);
-
-    useEffect(() => {
-        // Check if the custom logo exists
-        fetch('/logo.svg')
-            .then(res => {
-                if (res.ok) {
-                    // If it exists, update the state to re-render
-                    setLogoExists(true);
-                     // Add a cache-busting query parameter
-                    setLogoUrl(`/logo.svg?t=${new Date().getTime()}`);
-                }
-            })
-            .catch(() => {
-                // Doesn't exist, will fallback to default SVG
-            });
-    }, []);
-
-    if (logoExists) {
-        return <Image src={logoUrl} alt="Custom Logo" width={100} height={100} className={cn("w-auto h-auto", className)} />;
-    }
-
-    // Fallback to default SVG
+    // Simplified fallback logic: we assume logo.svg is in public folder.
+    // If it's missing, the SVG path below acts as the default brand mark.
     return (
         <svg
             viewBox="0 0 100 100"

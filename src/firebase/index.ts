@@ -2,34 +2,33 @@
 
 import { firebaseConfig } from '@/firebase/config';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
-import { getAnalytics, isSupported as isAnalyticsSupported } from 'firebase/analytics';
-import { getRemoteConfig, isSupported as isRemoteConfigSupported } from 'firebase/remote-config';
+import { getAuth, Auth } from 'firebase/auth';
+import { getFirestore, Firestore } from 'firebase/firestore';
+import { getAnalytics, isSupported as isAnalyticsSupported, Analytics } from 'firebase/analytics';
+import { getRemoteConfig, isSupported as isRemoteConfigSupported, RemoteConfig } from 'firebase/remote-config';
 
-// Robust initialization that handles Next.js build-time vs runtime differences
-export function initializeFirebase() {
+export interface FirebaseSdks {
+  firebaseApp: FirebaseApp;
+  auth: Auth;
+  firestore: Firestore;
+  analytics: Analytics | null;
+  remoteConfig: RemoteConfig | null;
+}
+
+// Global variable to store singleton instances
+let sdkCache: FirebaseSdks | null = null;
+
+export function initializeFirebase(): FirebaseSdks {
+  if (sdkCache) return sdkCache;
+
   const isClient = typeof window !== 'undefined';
   
   let app: FirebaseApp;
   
   if (!getApps().length) {
-    try {
-      // During build-time (server), always prefer the explicit config object
-      // App Hosting environment variables are typically injected at runtime, not build-time
-      if (!isClient) {
-        app = initializeApp(firebaseConfig);
-      } else {
-        // On client, attempt zero-arg init which integrates with App Hosting runtime
-        try {
-          app = initializeApp();
-        } catch (e) {
-          app = initializeApp(firebaseConfig);
-        }
-      }
-    } catch (e) {
-      app = initializeApp(firebaseConfig);
-    }
+    // In App Hosting, environment variables are injected at runtime.
+    // We prefer the hardcoded config for build-time safety.
+    app = initializeApp(firebaseConfig);
   } else {
     app = getApp();
   }
@@ -37,49 +36,45 @@ export function initializeFirebase() {
   const auth = getAuth(app);
   const firestore = getFirestore(app);
   
-  return getSdks(app, auth, firestore);
-}
+  let analytics: Analytics | null = null;
+  let remoteConfig: RemoteConfig | null = null;
 
-export function getSdks(firebaseApp: FirebaseApp, auth: any, firestore: any) {
-  const isClient = typeof window !== 'undefined';
-  
-  // Remote Config and Analytics MUST be initialized on the client only
-  // and ONLY if the App was initialized with a valid API key
-  let remoteConfig = null;
-  let analytics = null;
-
-  if (isClient && firebaseApp.options.apiKey) {
-    // We check for support and initialize asynchronously to prevent build-time dependencies
-    isRemoteConfigSupported().then((supported) => {
+  // Analytics and Remote Config are only supported in the browser
+  if (isClient && app.options.apiKey) {
+    // We check support. Note: these are async in the SDK but we want a sync return for our hooks.
+    // The hooks themselves handle the case where these might be null initially.
+    isAnalyticsSupported().then(supported => {
       if (supported) {
         try {
-          const rc = getRemoteConfig(firebaseApp);
-          rc.defaultConfig = { 'header_cta_text': 'Get a Quote' };
-          rc.settings.minimumFetchIntervalMillis = 3600000;
+          getAnalytics(app);
         } catch (e) {
-          console.warn('Remote Config init failed:', e);
+          console.warn('Analytics init failed', e);
         }
       }
     });
 
-    isAnalyticsSupported().then((supported) => {
+    isRemoteConfigSupported().then(supported => {
       if (supported) {
         try {
-          getAnalytics(firebaseApp);
+          const rc = getRemoteConfig(app);
+          rc.defaultConfig = { 'header_cta_text': 'Get a Quote' };
+          rc.settings.minimumFetchIntervalMillis = 3600000;
         } catch (e) {
-          console.warn('Analytics init failed:', e);
+          console.warn('Remote Config init failed', e);
         }
       }
     });
   }
 
-  return {
-    firebaseApp,
+  sdkCache = {
+    firebaseApp: app,
     auth,
     firestore,
-    analytics: null, // Initialized via global instance, handled by hooks
-    remoteConfig: null, // Initialized via global instance, handled by hooks
+    analytics,
+    remoteConfig,
   };
+
+  return sdkCache;
 }
 
 export * from './provider';

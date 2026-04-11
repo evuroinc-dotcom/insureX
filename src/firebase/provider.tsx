@@ -5,8 +5,8 @@ import { FirebaseApp } from 'firebase/app';
 import { Firestore } from 'firebase/firestore';
 import { Auth, User, onAuthStateChanged } from 'firebase/auth';
 import { FirebaseErrorListener } from '@/components/FirebaseErrorListener';
-import { Analytics } from 'firebase/analytics';
-import { RemoteConfig } from 'firebase/remote-config';
+import { Analytics, getAnalytics } from 'firebase/analytics';
+import { RemoteConfig, getRemoteConfig } from 'firebase/remote-config';
 
 
 interface FirebaseProviderProps {
@@ -69,8 +69,6 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
   firebaseApp,
   firestore,
   auth,
-  analytics,
-  remoteConfig,
 }) => {
   const [userAuthState, setUserAuthState] = useState<UserAuthState>({
     user: auth?.currentUser || null,
@@ -80,10 +78,7 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
 
   // Effect to subscribe to Firebase auth state changes
   useEffect(() => {
-    if (!auth) { // If no Auth service instance, cannot determine user state
-      setUserAuthState({ user: null, isUserLoading: false, userError: new Error("Auth service not provided.") });
-      return;
-    }
+    if (!auth) return;
 
     const unsubscribe = onAuthStateChanged(
       auth,
@@ -101,18 +96,32 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
   // Memoize the context value
   const contextValue = useMemo((): FirebaseContextState => {
     const servicesAvailable = !!(firebaseApp && firestore && auth);
+    
+    // We try to get Analytics and Remote Config singletons directly if in browser
+    let analytics: Analytics | null = null;
+    let remoteConfig: RemoteConfig | null = null;
+    
+    if (typeof window !== 'undefined' && firebaseApp) {
+        try {
+            analytics = getAnalytics(firebaseApp);
+        } catch (e) {}
+        try {
+            remoteConfig = getRemoteConfig(firebaseApp);
+        } catch (e) {}
+    }
+
     return {
       areServicesAvailable: servicesAvailable,
       firebaseApp: servicesAvailable ? firebaseApp : null,
       firestore: servicesAvailable ? firestore : null,
       auth: servicesAvailable ? auth : null,
-      analytics: analytics,
-      remoteConfig: remoteConfig,
+      analytics,
+      remoteConfig,
       user: userAuthState.user,
       isUserLoading: userAuthState.isUserLoading,
       userError: userAuthState.userError,
     };
-  }, [firebaseApp, firestore, auth, analytics, remoteConfig, userAuthState]);
+  }, [firebaseApp, firestore, auth, userAuthState]);
 
   return (
     <FirebaseContext.Provider value={contextValue}>
