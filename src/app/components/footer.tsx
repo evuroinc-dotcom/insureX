@@ -1,7 +1,8 @@
+
 'use client';
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, MapPin, Twitter, Instagram, PawPrint } from 'lucide-react';
+import { Twitter, Instagram, PawPrint, Phone, Mail, MapPin } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 
 export function Footer() {
@@ -10,14 +11,11 @@ export function Footer() {
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Subscribing with email:', email);
-    // Here you would typically call an API to handle the subscription
     setEmail('');
   };
 
   return (
-    <>
     <footer className="bg-gray-900 text-gray-300">
-      {/* Main Footer */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col items-center md:items-start text-center md:text-left mb-8">
             <div className="flex items-center space-x-3 mb-4">
@@ -44,7 +42,6 @@ export function Footer() {
             </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-          {/* Products */}
           <div>
             <h4 className="text-white font-semibold mb-4">Products</h4>
             <ul className="space-y-2 text-sm">
@@ -58,7 +55,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Resources */}
           <div>
             <h4 className="text-white font-semibold mb-4">Resources</h4>
             <ul className="space-y-2 text-sm">
@@ -72,7 +68,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
            <div>
             <Dialog>
                 <DialogTrigger asChild>
@@ -116,7 +111,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="border-t border-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
@@ -130,6 +124,5 @@ export function Footer() {
         </div>
       </div>
     </footer>
-    </>
   );
 }
