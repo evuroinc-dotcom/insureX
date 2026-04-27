@@ -7,7 +7,7 @@ import Script from 'next/script';
 export const metadata: Metadata = {
   title: 'InsureChime Pet Insurance | Affordable Coverage for Happy Pets',
   description: 'Protect your pet with modular coverage and earn rewards for healthy habits. Fast claims, wallet-first reimbursements at insurechimepets.com.',
-  metadataBase: new URL('https://insurechimepets.com'),
+  metadataBase: new URL('https://www.insurechimepets.com'),
   alternates: {
     canonical: '/',
   },

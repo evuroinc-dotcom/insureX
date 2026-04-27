@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://insurechimepets.com/sitemap.xml
+Sitemap: https://www.insurechimepets.com/sitemap.xml

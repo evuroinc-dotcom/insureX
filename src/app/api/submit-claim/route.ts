@@ -48,7 +48,7 @@ async function sendClaimConfirmationEmail(fields: formidable.Fields) {
     const emailBody = `
 Hello,
 
-Claim submitted through InsureChime platform (insurechimepets.com). We will be in touch. Follow medical procedures and common care courtesy. Be healthy be happy, InsureChime
+Claim submitted through InsureChime platform (www.insurechimepets.com). We will be in touch. Follow medical procedures and common care courtesy. Be healthy be happy, InsureChime
 
 Claim Details:
 Policy #: ${fields.policyNumber}
