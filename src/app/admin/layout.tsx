@@ -1,5 +1,4 @@
-
-import { Home, ShieldCheck, Users, Settings, ImageIcon, Megaphone, MapPin, Building, ScanLine, FlaskConical, Github } from 'lucide-react';
+import { Home, ShieldCheck, Users, Settings, ImageIcon, Megaphone, MapPin, Building, ScanLine, FlaskConical } from 'lucide-react';
 import Link from 'next/link';
 import {
   Sidebar,
