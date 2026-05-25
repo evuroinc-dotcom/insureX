@@ -70,10 +70,11 @@ export function Header() {
 
       {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <Logo width={140} height={40} />
+          <Link href="/" className="flex items-center gap-3">
+            <Logo variant="circular" width={100} height={50} />
+            <span className="font-headline font-bold text-xl tracking-tight text-primary hidden sm:block">InsureChime</span>
           </Link>
 
           {/* Desktop Navigation */}
