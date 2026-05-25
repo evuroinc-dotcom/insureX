@@ -1,9 +1,7 @@
-
 'use client';
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Logo } from './components/logo';
 import { Header } from './components/header';
 import { Footer } from './components/footer';
@@ -16,8 +14,8 @@ export default function Home() {
         <section className="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center space-y-8">
           {/* Logo & Hero */}
           <div className="flex justify-center">
-            <div className="w-24 h-24 sm:w-32 sm:h-32 p-4 bg-white/50 rounded-full shadow-lg">
-                 <Logo className="text-primary" />
+            <div className="p-6 bg-white/50 rounded-2xl shadow-xl backdrop-blur-md">
+                 <Logo width={280} height={80} />
             </div>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Welcome to InsureChime</h1>

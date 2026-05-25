@@ -2,11 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Phone, Mail, Menu, X, PawPrint, User, Bell } from 'lucide-react';
+import { Phone, Mail, Menu, X, User, Bell } from 'lucide-react';
 import { useAuth, useUser, useRemoteConfig, useAnalytics } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { fetchAndActivate, getString } from 'firebase/remote-config';
 import { logEvent } from 'firebase/analytics';
+import { Logo } from './logo';
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -72,17 +73,7 @@ export function Header() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-yellow-500 rounded-xl flex items-center justify-center shadow-lg">
-                <PawPrint className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-yellow-600 bg-clip-text text-transparent">
-                  InsureChime
-                </h1>
-                <p className="text-xs text-muted-foreground -mt-1 font-medium">by Evuro</p>
-              </div>
-            </div>
+            <Logo width={140} height={40} />
           </Link>
 
           {/* Desktop Navigation */}

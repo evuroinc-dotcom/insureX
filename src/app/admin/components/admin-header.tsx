@@ -3,7 +3,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from 'next/link';
 import { Logo } from "@/app/components/logo";
-import { Button } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 
 export default function DashboardHeader() {
@@ -11,13 +10,10 @@ export default function DashboardHeader() {
     <header className="sticky top-0 z-50 flex items-center justify-between p-4 border-b bg-gradient-to-r from-primary to-pink-700 text-primary-foreground">
       <div className="flex items-center gap-2 sm:gap-4">
         <SidebarTrigger className="md:hidden" />
-        <Link href="/admin" className="flex items-center gap-2 sm:gap-3 group">
-            <div className="p-1.5 bg-primary-foreground/20 rounded-lg">
-                <Logo className="w-6 h-6 text-primary-foreground" />
+        <Link href="/admin" className="flex items-center group">
+            <div className="p-1 bg-white/10 rounded-md backdrop-blur-sm">
+                <Logo width={120} height={32} />
             </div>
-            <h1 className="text-md sm:text-xl font-bold font-headline text-primary-foreground">
-                InsureChime
-            </h1>
         </Link>
       </div>
       <div className="flex items-center gap-2 sm:gap-4">
