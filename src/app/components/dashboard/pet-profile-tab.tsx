@@ -10,6 +10,8 @@ import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc, setDoc } from 'firebase/firestore';
 
 type Milestone = {
     id: number;
@@ -26,12 +28,23 @@ const initialMilestones: Milestone[] = [
 const MAX_PHOTOS = 10;
 
 export function PetProfileTab() {
+  const { user } = useUser();
+  const db = useFirestore();
+  const { toast } = useToast();
+
+  // Firestore Fetch for Pet Data
+  const petDocRef = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return doc(db, 'users', user.uid, 'pets', 'pet_1');
+  }, [db, user]);
+
+  const { data: petData, isLoading: isPetLoading } = useDoc(petDocRef);
+
   const [dogName, setDogName] = useState('Your Pup');
   const [isEditingName, setIsEditingName] = useState(false);
   const [newMilestoneText, setNewMilestoneText] = useState('');
   const [milestones, setMilestones] = useState<Milestone[]>(initialMilestones);
   const [photos, setPhotos] = useState<string[]>([]);
-  const { toast } = useToast();
   
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isCameraOn, setIsCameraOn] = useState(false);
@@ -43,16 +56,16 @@ export function PetProfileTab() {
   const [isUploading, setIsUploading] = useState(false);
   const [isProfilePicUploading, setIsProfilePicUploading] = useState(false);
 
-
   const dogProfileImagePlaceholder = PlaceHolderImages.find(p => p.id === 'dog-profile');
   const [profileImage, setProfileImage] = useState<string | undefined>(dogProfileImagePlaceholder?.imageUrl);
 
+  useEffect(() => {
+    if (petData?.name) {
+        setDogName(petData.name);
+    }
+  }, [petData]);
 
   useEffect(() => {
-    const savedName = localStorage.getItem('dogName');
-    if (savedName) {
-      setDogName(savedName);
-    }
      const savedProfileImage = localStorage.getItem('dogProfileImage');
     if (savedProfileImage) {
         setProfileImage(savedProfileImage);
@@ -66,13 +79,19 @@ export function PetProfileTab() {
       setDogName(e.target.value);
   }
 
-  const handleSaveName = () => {
-      localStorage.setItem('dogName', dogName);
-      setIsEditingName(false);
-      toast({
-          title: "Name Updated!",
-          description: `Your pet's name has been changed to ${dogName}.`,
-      });
+  const handleSaveName = async () => {
+      if (user && db) {
+        try {
+            await setDoc(doc(db, 'users', user.uid, 'pets', 'pet_1'), { name: dogName }, { merge: true });
+            setIsEditingName(false);
+            toast({
+                title: "Name Updated!",
+                description: `Your pet's name has been updated to ${dogName} in the vault.`,
+            });
+        } catch (e) {
+            toast({ variant: 'destructive', title: 'Error', description: 'Failed to update name.' });
+        }
+      }
   };
 
 
@@ -272,7 +291,7 @@ export function PetProfileTab() {
                         accept="image/*"
                         disabled={isProfilePicUploading}
                     />
-                    <div className="text-center sm:text-left">
+                    <div className="text-center sm:text-left flex-1 min-w-0">
                          <div className="flex items-center gap-2 justify-center sm:justify-start">
                             {isEditingName ? (
                                 <Input 
@@ -281,16 +300,20 @@ export function PetProfileTab() {
                                     onBlur={handleSaveName}
                                     onKeyDown={(e) => e.key === 'Enter' && handleSaveName()}
                                     autoFocus
-                                    className="text-2xl sm:text-4xl font-bold font-headline h-auto p-1"
+                                    className="text-2xl sm:text-4xl font-bold font-headline h-auto p-1 max-w-[250px]"
                                 />
                             ) : (
-                                <CardTitle className="font-headline text-2xl sm:text-4xl">{dogName}'s Story Vault</CardTitle>
+                                <CardTitle className="font-headline text-2xl sm:text-4xl truncate">
+                                    {isPetLoading ? '...' : dogName}'s Story Vault
+                                </CardTitle>
                             )}
                             <Button variant="ghost" size="icon" onClick={() => isEditingName ? handleSaveName() : setIsEditingName(true)} className="h-8 w-8">
                                 {isEditingName ? <Check className="h-5 w-5 text-primary" /> : <Edit className="h-5 w-5 text-muted-foreground" />}
                             </Button>
                         </div>
-                        <CardDescription className="text-base">This is the beginning of {dogName}'s beautiful story. Upload photos, vet records, and log milestones to cherish every moment.</CardDescription>
+                        <CardDescription className="text-base">
+                            {petData ? `${petData.type} • ${petData.breed || 'Mixed Breed'} • ${petData.age || '0'} years old` : 'This is the beginning of your beautiful story.'}
+                        </CardDescription>
                     </div>
                 </CardHeader>
             </div>
@@ -442,5 +465,3 @@ export function PetProfileTab() {
     </div>
   );
 }
-
-    

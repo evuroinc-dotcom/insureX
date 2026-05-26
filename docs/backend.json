@@ -37,6 +37,64 @@
         "category",
         "sentences"
       ]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "type": "object",
+      "description": "Stores basic profile information for each user.",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "phone"
+      ]
+    },
+    "Pet": {
+      "title": "Pet",
+      "type": "object",
+      "description": "Stores pet details for each user.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "dog",
+            "cat",
+            "bird",
+            "rabbit",
+            "other"
+          ]
+        },
+        "breed": {
+          "type": "string"
+        },
+        "age": {
+          "type": "string"
+        },
+        "addedAt": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ]
     }
   },
   "auth": {
@@ -51,6 +109,18 @@
         "$ref": "#/entities/DogBreed"
       },
       "description": "Stores a curated collection of dog breed profiles, used as a foundational knowledge base for the AI Veterinary Researcher."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores basic profile information for each user."
+    },
+    "/users/{userId}/pets/{petId}": {
+      "schema": {
+        "$ref": "#/entities/Pet"
+      },
+      "description": "Stores pet details for each user."
     }
   }
 }
