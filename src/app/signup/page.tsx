@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -18,6 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Loader2, ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/app/components/logo';
+import { sendApplicationReceivedEmail } from '@/lib/email';
 
 export default function SignupPage() {
   const [step, setStep] = useState(1); // 1 = Account, 2 = Pet
@@ -95,6 +95,13 @@ export default function SignupPage() {
         age: form.petAge,
         addedAt: serverTimestamp(),
       }, { merge: true });
+
+      // 4. Send "Application Received" email via Server Action
+      // We use the email utility from src/lib/email.ts
+      await sendApplicationReceivedEmail({ 
+        to: form.email, 
+        petName: form.petName 
+      });
 
       toast({
         title: 'Account Created!',
