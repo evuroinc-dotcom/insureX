@@ -1,3 +1,4 @@
+
 import { sendApplicationReceivedEmail } from '@/lib/email';
 import { NextRequest, NextResponse } from 'next/server';
 

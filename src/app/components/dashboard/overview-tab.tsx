@@ -9,6 +9,7 @@ import { Dog, Cat, Bird, Rabbit, PawPrint, Mail, Phone, Calendar, ArrowRight, Us
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const petTypeEmojis: Record<string, string> = {
   dog: '🐶',

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -17,7 +18,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Loader2, ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/app/components/logo';
-import { sendApplicationReceivedEmail } from '@/lib/email';
 
 export default function SignupPage() {
   const [step, setStep] = useState(1); // 1 = Account, 2 = Pet
@@ -87,7 +87,7 @@ export default function SignupPage() {
         createdAt: serverTimestamp(),
       }, { merge: true });
 
-      // 3. Save pet details as a subcollection (pet_1 as requested)
+      // 3. Save pet details as a subcollection
       setDocumentNonBlocking(doc(db, 'users', user.uid, 'pets', 'pet_1'), {
         name: form.petName,
         type: form.petType,
@@ -96,12 +96,11 @@ export default function SignupPage() {
         addedAt: serverTimestamp(),
       }, { merge: true });
 
-      // 4. Send "Application Received" email via Server Action
-      // We use the email utility from src/lib/email.ts
-      await sendApplicationReceivedEmail({ 
-        to: form.email, 
-        petName: form.petName 
-      });
+      // 4. Trigger "Application Received" email simulation via API
+      fetch('/api/email/received', {
+        method: 'POST',
+        body: JSON.stringify({ email: form.email, petName: form.petName }),
+      }).catch(console.error);
 
       toast({
         title: 'Account Created!',
