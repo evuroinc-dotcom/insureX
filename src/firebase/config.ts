@@ -1,3 +1,4 @@
+
 export const firebaseConfig = {
   "projectId": "studio-9893300227-892de",
   "appId": "1:7689020708:web:38900e76563ba9fef0bfb1",

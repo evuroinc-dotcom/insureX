@@ -87,7 +87,7 @@ export default function SignupPage() {
         createdAt: serverTimestamp(),
       }, { merge: true });
 
-      // 3. Save pet details as a subcollection
+      // 3. Save pet details as a subcollection (pet_1 as requested)
       setDocumentNonBlocking(doc(db, 'users', user.uid, 'pets', 'pet_1'), {
         name: form.petName,
         type: form.petType,
@@ -124,23 +124,23 @@ export default function SignupPage() {
             </div>
             <div className="flex justify-center mb-6">
               <div className="flex items-center gap-2">
-                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110" : "bg-muted")} />
-                <div className={cn("w-12 h-1 transition-all duration-300", step >= 2 ? "bg-primary" : "bg-muted")} />
-                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 2 ? "bg-primary scale-110" : "bg-muted")} />
+                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110 shadow-[0_0_8px_rgba(var(--primary),0.5)]" : "bg-muted")} />
+                <div className={cn("w-12 h-1 transition-all duration-300 rounded-full", step >= 2 ? "bg-primary" : "bg-muted")} />
+                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 2 ? "bg-primary scale-110 shadow-[0_0_8px_rgba(var(--primary),0.5)]" : "bg-muted")} />
               </div>
             </div>
             <CardTitle className="text-3xl font-headline text-primary">
-              {step === 1 ? 'Join InsureChime' : 'Tell us about your pet'}
+              {step === 1 ? 'Your Account' : 'Your Pet'}
             </CardTitle>
-            <CardDescription>
-              {step === 1 ? 'Create your secure account to protect your furry family.' : 'We need a few details to personalize your dashboard.'}
+            <CardDescription className="text-sm">
+              {step === 1 ? 'Join the pack and protect your pet today.' : 'Tell us a bit about your furry family member.'}
             </CardDescription>
           </CardHeader>
           <CardContent>
             {step === 1 ? (
-              <form onSubmit={handleAccountNext} className="space-y-4">
+              <form onSubmit={handleAccountNext} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
+                  <Label htmlFor="email" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Email</Label>
                   <Input
                     id="email"
                     name="email"
@@ -148,11 +148,12 @@ export default function SignupPage() {
                     placeholder="you@example.com"
                     value={form.email}
                     onChange={handleChange}
+                    className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
+                  <Label htmlFor="phone" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Phone Number</Label>
                   <Input
                     id="phone"
                     name="phone"
@@ -160,11 +161,12 @@ export default function SignupPage() {
                     placeholder="+1 (555) 000-0000"
                     value={form.phone}
                     onChange={handleChange}
+                    className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Password</Label>
                   <Input
                     id="password"
                     name="password"
@@ -172,54 +174,57 @@ export default function SignupPage() {
                     placeholder="Min 6 characters"
                     value={form.password}
                     onChange={handleChange}
+                    className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full group py-6 text-lg font-bold">
-                  Next: Your Pet <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <Button type="submit" className="w-full group h-14 text-lg font-bold shadow-lg shadow-primary/20">
+                  Next Step <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </form>
             ) : (
-              <form onSubmit={handleSignup} className="space-y-4">
+              <form onSubmit={handleSignup} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="petName">Pet Name</Label>
+                  <Label htmlFor="petName" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Pet Name</Label>
                   <Input
                     id="petName"
                     name="petName"
                     placeholder="e.g. Biscuit"
                     value={form.petName}
                     onChange={handleChange}
+                    className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     required
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="petType">Pet Type</Label>
+                  <Label htmlFor="petType" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Pet Type</Label>
                   <Select onValueChange={handlePetTypeChange} value={form.petType} required>
-                    <SelectTrigger>
+                    <SelectTrigger className="h-12 bg-muted/30 focus:bg-background transition-colors">
                       <SelectValue placeholder="Select type..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="dog">Dog</SelectItem>
-                      <SelectItem value="cat">Cat</SelectItem>
-                      <SelectItem value="bird">Bird</SelectItem>
-                      <SelectItem value="rabbit">Rabbit</SelectItem>
-                      <SelectItem value="other">Other</SelectItem>
+                      <SelectItem value="dog">Dog 🐶</SelectItem>
+                      <SelectItem value="cat">Cat 🐱</SelectItem>
+                      <SelectItem value="bird">Bird 🐦</SelectItem>
+                      <SelectItem value="rabbit">Rabbit 🐰</SelectItem>
+                      <SelectItem value="other">Other 🐾</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="petBreed">Breed</Label>
+                    <Label htmlFor="petBreed" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Breed</Label>
                     <Input
                       id="petBreed"
                       name="petBreed"
                       placeholder="e.g. Golden"
                       value={form.petBreed}
                       onChange={handleChange}
+                      className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="petAge">Age (years)</Label>
+                    <Label htmlFor="petAge" className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Age (years)</Label>
                     <Input
                       id="petAge"
                       name="petAge"
@@ -229,14 +234,15 @@ export default function SignupPage() {
                       max="30"
                       value={form.petAge}
                       onChange={handleChange}
+                      className="h-12 bg-muted/30 focus:bg-background transition-colors"
                     />
                   </div>
                 </div>
                 <div className="flex gap-3 pt-2">
-                  <Button type="button" variant="outline" className="flex-1 py-6" onClick={() => setStep(1)}>
+                  <Button type="button" variant="outline" className="flex-1 h-14" onClick={() => setStep(1)}>
                     <ArrowLeft className="mr-2 w-4 h-4" /> Back
                   </Button>
-                  <Button type="submit" className="flex-[2] py-6 text-lg font-bold" disabled={isLoading}>
+                  <Button type="submit" className="flex-[2] h-14 text-lg font-bold shadow-lg shadow-primary/20" disabled={isLoading}>
                     {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <CheckCircle2 className="mr-2 h-5 w-5" />}
                     {isLoading ? 'Creating...' : 'Create Account'}
                   </Button>
