@@ -1,43 +1,6 @@
 
 {
   "entities": {
-    "DogBreed": {
-      "title": "Dog Breed",
-      "type": "object",
-      "description": "Represents a dog breed with its attributes, characteristics, and a collection of descriptive sentences for AI context.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique, machine-readable identifier for the dog breed (e.g., 'labrador_retriever')."
-        },
-        "name": {
-          "type": "string",
-          "description": "The common display name of the dog breed (e.g., 'Labrador Retriever')."
-        },
-        "size": {
-          "type": "string",
-          "description": "The general size category of the dog breed (e.g., 'Small', 'Medium', 'Large', 'Giant')."
-        },
-        "category": {
-          "type": "string",
-          "description": "The AKC-style group or category of the dog breed (e.g., 'Sporting', 'Hound', 'Herding')."
-        },
-        "sentences": {
-          "type": "array",
-          "description": "An array of 10-12 concise sentences describing the breed's temperament, history, health, and needs. This is used as a primary knowledge source for the AI.",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "size",
-        "category",
-        "sentences"
-      ]
-    },
     "UserProfile": {
       "title": "User Profile",
       "type": "object",
@@ -54,7 +17,8 @@
           "type": "string"
         },
         "createdAt": {
-          "type": "object"
+          "type": "object",
+          "description": "Firestore serverTimestamp"
         }
       },
       "required": [
@@ -88,12 +52,45 @@
           "type": "string"
         },
         "addedAt": {
-          "type": "object"
+          "type": "object",
+          "description": "Firestore serverTimestamp"
         }
       },
       "required": [
         "name",
         "type"
+      ]
+    },
+    "DogBreed": {
+      "title": "Dog Breed",
+      "type": "object",
+      "description": "Represents a dog breed with its attributes, characteristics, and a collection of descriptive sentences for AI context.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "sentences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "size",
+        "category",
+        "sentences"
       ]
     }
   },
@@ -104,12 +101,6 @@
     ]
   },
   "firestore": {
-    "/dogBreeds/{dogBreedId}": {
-      "schema": {
-        "$ref": "#/entities/DogBreed"
-      },
-      "description": "Stores a curated collection of dog breed profiles, used as a foundational knowledge base for the AI Veterinary Researcher."
-    },
     "/users/{userId}": {
       "schema": {
         "$ref": "#/entities/UserProfile"
@@ -121,6 +112,12 @@
         "$ref": "#/entities/Pet"
       },
       "description": "Stores pet details for each user."
+    },
+    "/dogBreeds/{dogBreedId}": {
+      "schema": {
+        "$ref": "#/entities/DogBreed"
+      },
+      "description": "Stores curated collection of dog breed profiles for AI research."
     }
   }
 }
