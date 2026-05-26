@@ -10,7 +10,7 @@
  */
 
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
-const FROM_EMAIL = 'no-reply@insurechimepets.com';
+const FROM_EMAIL = 'support@insurechimepets.com';
 const FROM_NAME = 'InsureChimePets';
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.insurechimepets.com';
 
@@ -18,6 +18,7 @@ async function send({ to, subject, html }: { to: string; subject: string; html: 
   if (!SENDGRID_API_KEY) {
     console.warn('SENDGRID_API_KEY is not set. Email simulation active in console.');
     console.log(`--- SIMULATING EMAIL TO: ${to} ---`);
+    console.log(`From: ${FROM_NAME} <${FROM_EMAIL}>`);
     console.log(`Subject: ${subject}`);
     console.log(`Body snippet: ${html.substring(0, 100)}...`);
     return;
