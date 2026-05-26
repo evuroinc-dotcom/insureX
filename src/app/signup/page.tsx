@@ -1,12 +1,11 @@
-
 'use client';
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useAuth, useFirestore } from '@/firebase';
+import { useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { doc, serverTimestamp } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
@@ -17,10 +16,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Loader2, ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { setDocumentNonBlocking } from '@/firebase';
 
 export default function SignupPage() {
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(1); // 1 = Account, 2 = Pet
   const [isLoading, setIsLoading] = useState(false);
   const auth = useAuth();
   const db = useFirestore();
@@ -42,8 +40,8 @@ export default function SignupPage() {
   };
 
   const handlePetTypeChange = (value: string) => {
-      setForm({ ...form, petType: value });
-  }
+    setForm({ ...form, petType: value });
+  };
 
   const handleAccountNext = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,12 +54,12 @@ export default function SignupPage() {
       return;
     }
     if (form.password.length < 6) {
-        toast({
-            variant: 'destructive',
-            title: 'Password Too Short',
-            description: 'Your password must be at least 6 characters long.',
-        });
-        return;
+      toast({
+        variant: 'destructive',
+        title: 'Password Too Short',
+        description: 'Your password must be at least 6 characters long.',
+      });
+      return;
     }
     setStep(2);
   };
@@ -79,7 +77,7 @@ export default function SignupPage() {
       );
       const user = userCredential.user;
 
-      // 2. Save user profile to Firestore (using non-blocking for better UX)
+      // 2. Save user profile to Firestore
       setDocumentNonBlocking(doc(db, 'users', user.uid), {
         uid: user.uid,
         email: form.email,
@@ -103,14 +101,11 @@ export default function SignupPage() {
       
       router.push('/dashboard');
     } catch (error: any) {
-      let description = 'An unexpected error occurred.';
-      if (error.code === 'auth/email-already-in-use') {
-        description = 'This email address is already in use.';
-      }
+      console.error(error);
       toast({
         variant: 'destructive',
         title: 'Signup Failed',
-        description: description,
+        description: error.message || 'An unexpected error occurred.',
       });
       setIsLoading(false);
     }
@@ -123,17 +118,17 @@ export default function SignupPage() {
         <Card className="w-full max-w-md shadow-2xl border-primary/10 bg-card">
           <CardHeader className="text-center">
             <div className="flex justify-center mb-6">
-                <div className="flex items-center gap-2">
-                    <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110" : "bg-muted")} />
-                    <div className={cn("w-12 h-1 transition-all duration-300", step >= 2 ? "bg-primary" : "bg-muted")} />
-                    <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 2 ? "bg-primary scale-110" : "bg-muted")} />
-                </div>
+              <div className="flex items-center gap-2">
+                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110" : "bg-muted")} />
+                <div className={cn("w-12 h-1 transition-all duration-300", step >= 2 ? "bg-primary" : "bg-muted")} />
+                <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 2 ? "bg-primary scale-110" : "bg-muted")} />
+              </div>
             </div>
             <CardTitle className="text-3xl font-headline text-primary">
-                {step === 1 ? 'Join InsureChime' : 'Tell us about your pet'}
+              {step === 1 ? 'Join InsureChime' : 'Tell us about your pet'}
             </CardTitle>
             <CardDescription>
-                {step === 1 ? 'Create your secure account to protect your furry family.' : 'We need a few details to personalize your dashboard.'}
+              {step === 1 ? 'Create your secure account to protect your furry family.' : 'We need a few details to personalize your dashboard.'}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -169,7 +164,7 @@ export default function SignupPage() {
                     id="password"
                     name="password"
                     type="password"
-                    placeholder="••••••••"
+                    placeholder="Min 6 characters"
                     value={form.password}
                     onChange={handleChange}
                     required
@@ -196,50 +191,50 @@ export default function SignupPage() {
                   <Label htmlFor="petType">Pet Type</Label>
                   <Select onValueChange={handlePetTypeChange} value={form.petType} required>
                     <SelectTrigger>
-                        <SelectValue placeholder="Select type..." />
+                      <SelectValue placeholder="Select type..." />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="dog">Dog</SelectItem>
-                        <SelectItem value="cat">Cat</SelectItem>
-                        <SelectItem value="bird">Bird</SelectItem>
-                        <SelectItem value="rabbit">Rabbit</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                      <SelectItem value="dog">Dog</SelectItem>
+                      <SelectItem value="cat">Cat</SelectItem>
+                      <SelectItem value="bird">Bird</SelectItem>
+                      <SelectItem value="rabbit">Rabbit</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
+                  <div className="space-y-2">
                     <Label htmlFor="petBreed">Breed</Label>
                     <Input
-                        id="petBreed"
-                        name="petBreed"
-                        placeholder="e.g. Golden"
-                        value={form.petBreed}
-                        onChange={handleChange}
+                      id="petBreed"
+                      name="petBreed"
+                      placeholder="e.g. Golden"
+                      value={form.petBreed}
+                      onChange={handleChange}
                     />
-                    </div>
-                    <div className="space-y-2">
+                  </div>
+                  <div className="space-y-2">
                     <Label htmlFor="petAge">Age (years)</Label>
                     <Input
-                        id="petAge"
-                        name="petAge"
-                        type="number"
-                        placeholder="e.g. 3"
-                        min="0"
-                        max="30"
-                        value={form.petAge}
-                        onChange={handleChange}
+                      id="petAge"
+                      name="petAge"
+                      type="number"
+                      placeholder="e.g. 3"
+                      min="0"
+                      max="30"
+                      value={form.petAge}
+                      onChange={handleChange}
                     />
-                    </div>
+                  </div>
                 </div>
                 <div className="flex gap-3 pt-2">
-                    <Button type="button" variant="outline" className="flex-1 py-6" onClick={() => setStep(1)}>
-                        <ArrowLeft className="mr-2 w-4 h-4" /> Back
-                    </Button>
-                    <Button type="submit" className="flex-[2] py-6 text-lg font-bold" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <CheckCircle2 className="mr-2 h-5 w-5" />}
-                        {isLoading ? 'Creating...' : 'Create Account'}
-                    </Button>
+                  <Button type="button" variant="outline" className="flex-1 py-6" onClick={() => setStep(1)}>
+                    <ArrowLeft className="mr-2 w-4 h-4" /> Back
+                  </Button>
+                  <Button type="submit" className="flex-[2] py-6 text-lg font-bold" disabled={isLoading}>
+                    {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <CheckCircle2 className="mr-2 h-5 w-5" />}
+                    {isLoading ? 'Creating...' : 'Create Account'}
+                  </Button>
                 </div>
               </form>
             )}
