@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -16,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Loader2, ArrowRight, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { Logo } from '@/app/components/logo';
 
 export default function SignupPage() {
   const [step, setStep] = useState(1); // 1 = Account, 2 = Pet
@@ -117,6 +119,9 @@ export default function SignupPage() {
       <main className="flex-1 flex items-center justify-center py-12 md:py-20 px-4">
         <Card className="w-full max-w-md shadow-2xl border-primary/10 bg-card">
           <CardHeader className="text-center">
+            <div className="flex justify-center mb-6">
+              <Logo variant="circular" width={60} height={60} />
+            </div>
             <div className="flex justify-center mb-6">
               <div className="flex items-center gap-2">
                 <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110" : "bg-muted")} />
