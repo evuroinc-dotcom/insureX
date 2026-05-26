@@ -120,20 +120,20 @@ export default function SignupPage() {
     <div className="flex flex-col min-h-screen bg-muted/20">
       <Header />
       <main className="flex-1 flex items-center justify-center py-12 md:py-20 px-4">
-        <Card className="w-full max-w-md shadow-xl border-primary/10">
+        <Card className="w-full max-w-md shadow-2xl border-primary/10 bg-card">
           <CardHeader className="text-center">
-            <div className="flex justify-center mb-4">
+            <div className="flex justify-center mb-6">
                 <div className="flex items-center gap-2">
-                    <div className={cn("w-3 h-3 rounded-full transition-colors", step >= 1 ? "bg-primary" : "bg-muted")} />
-                    <div className={cn("w-12 h-0.5 transition-colors", step >= 2 ? "bg-primary" : "bg-muted")} />
-                    <div className={cn("w-3 h-3 rounded-full transition-colors", step >= 2 ? "bg-primary" : "bg-muted")} />
+                    <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 1 ? "bg-primary scale-110" : "bg-muted")} />
+                    <div className={cn("w-12 h-1 transition-all duration-300", step >= 2 ? "bg-primary" : "bg-muted")} />
+                    <div className={cn("w-3 h-3 rounded-full transition-all duration-300", step >= 2 ? "bg-primary scale-110" : "bg-muted")} />
                 </div>
             </div>
             <CardTitle className="text-3xl font-headline text-primary">
                 {step === 1 ? 'Join InsureChime' : 'Tell us about your pet'}
             </CardTitle>
             <CardDescription>
-                {step === 1 ? 'Create your secure account to get started.' : 'We need a few details to personalize your plan.'}
+                {step === 1 ? 'Create your secure account to protect your furry family.' : 'We need a few details to personalize your dashboard.'}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -175,8 +175,8 @@ export default function SignupPage() {
                     required
                   />
                 </div>
-                <Button type="submit" className="w-full group">
-                  Next: Your Pet <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                <Button type="submit" className="w-full group py-6 text-lg font-bold">
+                  Next: Your Pet <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
                 </Button>
               </form>
             ) : (
@@ -232,21 +232,21 @@ export default function SignupPage() {
                     />
                     </div>
                 </div>
-                <div className="flex gap-3">
-                    <Button type="button" variant="outline" className="flex-1" onClick={() => setStep(1)}>
+                <div className="flex gap-3 pt-2">
+                    <Button type="button" variant="outline" className="flex-1 py-6" onClick={() => setStep(1)}>
                         <ArrowLeft className="mr-2 w-4 h-4" /> Back
                     </Button>
-                    <Button type="submit" className="flex-[2]" disabled={isLoading}>
-                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle2 className="mr-2 w-4 h-4" />}
+                    <Button type="submit" className="flex-[2] py-6 text-lg font-bold" disabled={isLoading}>
+                        {isLoading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <CheckCircle2 className="mr-2 h-5 w-5" />}
                         {isLoading ? 'Creating...' : 'Create Account'}
                     </Button>
                 </div>
               </form>
             )}
-            <div className="mt-6 text-center text-sm">
+            <div className="mt-8 text-center text-sm border-t pt-6">
               <p className="text-muted-foreground">
                 Already have an account?{' '}
-                <Link href="/login" className="font-medium text-primary hover:underline">
+                <Link href="/login" className="font-bold text-primary hover:underline">
                   Sign In
                 </Link>
               </p>
