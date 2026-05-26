@@ -13,7 +13,7 @@
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 const FROM_EMAIL = 'support@insurechimepets.com';
 const FROM_NAME = 'InsureChimePets';
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.insurechimepets.com';
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://insurechimepets.com';
 
 async function send({ to, subject, html }: { to: string; subject: string; html: string }) {
   if (!SENDGRID_API_KEY) {
