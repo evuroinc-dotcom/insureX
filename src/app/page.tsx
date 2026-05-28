@@ -19,7 +19,7 @@ export default function Home() {
                  <Logo width={320} height={120} />
                  <div className="mt-6 flex flex-col items-center">
                     <div className="h-1 w-12 bg-primary/20 rounded-full mb-4"></div>
-                    <p className="text-[10px] tracking-[0.3em] font-bold text-muted-foreground/50 uppercase">Cinematic Care by Evuro Inc</p>
+                    <p className="text-[10px] tracking-[0.3em] font-bold text-muted-foreground/50 uppercase">Pet health care by EVURO inc</p>
                  </div>
             </div>
           </div>
@@ -29,7 +29,7 @@ export default function Home() {
               Welcome to <span className="text-primary">InsureChime</span>
             </h1>
             <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium">
-              Empowering pet parents with cinematic care, modular claims, and wallet-first reimbursements. <span className="block mt-2 text-muted-foreground text-base">A consumer product from Evuro Inc.</span>
+              Empowering pet parents with comprehensive pet health care, modular claims, and wallet-first reimbursements. <span className="block mt-2 text-muted-foreground text-base">A consumer product from Evuro Inc.</span>
             </p>
           </div>
 
