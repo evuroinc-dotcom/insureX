@@ -28,9 +28,18 @@ export default function Home() {
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight font-headline text-gray-900 leading-tight">
               Welcome to <span className="text-primary">InsureChime</span>
             </h1>
-            <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium">
-              Empowering pet parents with comprehensive pet health care, modular claims, and wallet-first reimbursements. <span className="block mt-2 text-muted-foreground text-base">A consumer product from Evuro Inc.</span>
-            </p>
+            <div className="space-y-6">
+              <p className="text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed font-medium">
+                Empowering pet parents with comprehensive pet health care, modular claims, and wallet-first reimbursements.
+              </p>
+              
+              <div className="py-4 px-6 bg-white/40 backdrop-blur-sm rounded-3xl border border-white/60 inline-block">
+                <h2 className="text-xl sm:text-2xl font-bold font-headline text-gray-800">Web3 payment integration with Fiat</h2>
+                <p className="text-sm text-muted-foreground mt-1 max-w-lg mx-auto">The ultimate bridge between modern digital assets and traditional currency for your pet's wellness.</p>
+              </div>
+              
+              <p className="text-muted-foreground text-base">A consumer product from Evuro Inc.</p>
+            </div>
           </div>
 
           {/* CTA Buttons */}
