@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from 'next/server';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -16,7 +15,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'deviceId, uid and model are required' }, { status: 400 });
     }
 
-    // Register device globally
+    // 1. Register device globally
     await setDoc(doc(db, 'devices', deviceId), {
       deviceId,
       uid,
@@ -26,7 +25,7 @@ export async function POST(req: NextRequest) {
       status: 'active'
     });
 
-    // Update user profile to mark scanner as connected
+    // 2. Update user profile to mark scanner as connected
     const userRef = doc(db, 'users', uid);
     await setDoc(userRef, {
       scannerConnected: true,
@@ -38,4 +37,15 @@ export async function POST(req: NextRequest) {
     console.error('Device Registration API Error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
+}
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    },
+  });
 }
