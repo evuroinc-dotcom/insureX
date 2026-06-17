@@ -10,9 +10,12 @@ export default function DashboardHeader() {
     <header className="sticky top-0 z-50 flex items-center justify-between p-4 border-b bg-gradient-to-r from-primary to-pink-700 text-primary-foreground">
       <div className="flex items-center gap-2 sm:gap-4">
         <SidebarTrigger className="md:hidden" />
-        <Link href="/admin" className="flex items-center group">
+        <Link href="/admin" className="flex items-center group gap-3">
             <div className="p-1 bg-white/10 rounded-md backdrop-blur-sm">
                 <Logo width={120} height={32} />
+            </div>
+            <div className="flex flex-col">
+                <span className="text-sm text-blue-200 font-bold uppercase tracking-widest leading-none">Maximus Seneca, CEO</span>
             </div>
         </Link>
       </div>

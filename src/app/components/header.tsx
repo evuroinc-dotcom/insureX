@@ -76,7 +76,7 @@ export function Header() {
             <Logo variant="circular" width={100} height={50} />
             <div className="flex flex-col">
               <span className="font-headline font-bold text-xl tracking-tight text-primary leading-none hidden sm:block">InsureChime</span>
-              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-widest leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
+              <span className="text-sm text-blue-600 font-bold uppercase tracking-widest leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
             </div>
           </Link>
 

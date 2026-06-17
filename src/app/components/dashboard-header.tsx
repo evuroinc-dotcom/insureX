@@ -11,7 +11,7 @@ export default function DashboardHeader() {
         <Logo variant="circular" width={80} height={40} />
         <div className="flex flex-col">
             <span className="font-headline font-bold text-lg tracking-tight text-primary leading-none">InsureChime</span>
-            <span className="text-[9px] text-muted-foreground font-bold uppercase tracking-widest leading-none mt-1">Maximus Seneca, CEO</span>
+            <span className="text-sm text-blue-600 font-bold uppercase tracking-widest leading-none mt-1">Maximus Seneca, CEO</span>
         </div>
       </Link>
       <div className="flex items-center gap-4">
