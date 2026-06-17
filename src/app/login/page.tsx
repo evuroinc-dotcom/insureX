@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -15,12 +14,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Loader2 } from 'lucide-react';
 
-declare global {
-  interface Window {
-    grecaptcha: any;
-  }
-}
-
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -34,24 +27,6 @@ export default function LoginPage() {
     setIsLoading(true);
 
     try {
-      // Execute reCAPTCHA Enterprise
-      if (typeof window !== 'undefined' && window.grecaptcha) {
-        await new Promise<void>((resolve) => {
-          window.grecaptcha.enterprise.ready(async () => {
-            try {
-              const token = await window.grecaptcha.enterprise.execute('6LdJ7_wsAAAAAJ3ebOITP7psRQXVlYezw52yreeu', { action: 'LOGIN' });
-              console.log('reCAPTCHA Enterprise token obtained:', token);
-              // In a production environment, you would send this token to your server
-              // for verification using the Google reCAPTCHA Enterprise API.
-              resolve();
-            } catch (err) {
-              console.error('reCAPTCHA execution failed:', err);
-              resolve(); // Resolve to not block login if reCAPTCHA fails locally
-            }
-          });
-        });
-      }
-
       await signInWithEmailAndPassword(auth, email, password);
       toast({
         title: 'Login Successful',
