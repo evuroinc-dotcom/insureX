@@ -5,7 +5,7 @@ import { useUser, useFirestore, useDoc, useCollection, useMemoFirebase } from '@
 import { doc, collection } from 'firebase/firestore';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Dog, Cat, Bird, Rabbit, PawPrint, Mail, Phone, Calendar, ArrowRight, UserCircle } from 'lucide-react';
+import { Dog, Cat, Bird, Rabbit, PawPrint, Mail, Phone, Calendar, ArrowRight, UserCircle, ScanLine, Activity, Droplets } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -66,7 +66,7 @@ export function OverviewTab() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Profile Card */}
+        {/* Profile & Biomarkers Column */}
         <div className="lg:col-span-1 space-y-6">
           <Card className="shadow-xl border-primary/10 overflow-hidden bg-card/50 backdrop-blur-sm">
             <div className="h-2 bg-gradient-to-r from-primary to-orange-500" />
@@ -100,19 +100,45 @@ export function OverviewTab() {
                   <p className="font-semibold text-xs text-foreground/80">{profile?.phone || 'Not provided'}</p>
                 </div>
               </div>
-              {profile?.createdAt && (
-                <div className="p-3 bg-muted/40 rounded-xl flex items-center gap-3 border border-border/50">
-                    <div className="p-2 bg-background rounded-lg shadow-sm">
-                       <Calendar className="text-primary w-4 h-4 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest">Member Since</p>
-                      <p className="font-semibold text-xs text-foreground/80">
-                        {new Date(profile.createdAt.toDate()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                      </p>
-                    </div>
+            </CardContent>
+          </Card>
+
+          {/* Biomarkers Card */}
+          <Card className="shadow-lg border-blue-100 bg-blue-50/30">
+            <CardHeader className="pb-2">
+                <div className="flex items-center justify-between">
+                    <CardTitle className="text-lg font-headline flex items-center gap-2">
+                        <Activity className="w-5 h-5 text-blue-500" /> Biomarkers
+                    </CardTitle>
+                    <Badge variant="outline" className="bg-white border-blue-200 text-blue-600 font-bold">
+                        ScooperInsight™
+                    </Badge>
                 </div>
-              )}
+                <CardDescription>Live health markers from your ScooperLeash.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4 pt-2">
+                {profile?.scannerConnected ? (
+                    <div className="grid grid-cols-2 gap-3">
+                         <div className="bg-white p-3 rounded-xl border border-blue-100 flex flex-col items-center text-center">
+                            <Droplets className="w-6 h-6 text-blue-500 mb-1" />
+                            <p className="text-[10px] font-bold uppercase text-muted-foreground">Hydration</p>
+                            <p className="text-xl font-bold text-blue-700">{pets?.[0]?.metrics?.hydration || '0.00'}</p>
+                        </div>
+                        <div className="bg-white p-3 rounded-xl border border-blue-100 flex flex-col items-center text-center">
+                            <ScanLine className="w-6 h-6 text-green-500 mb-1" />
+                            <p className="text-[10px] font-bold uppercase text-muted-foreground">Scanner</p>
+                            <p className="text-xs font-bold text-green-700">Online</p>
+                        </div>
+                    </div>
+                ) : (
+                    <div className="text-center py-4 px-2">
+                        <ScanLine className="w-10 h-10 text-muted-foreground/30 mx-auto mb-2" />
+                        <p className="text-xs text-muted-foreground mb-3 font-medium">No scanner connected. Unlock biometric discounts today.</p>
+                        <Button variant="outline" size="sm" className="w-full text-xs font-bold h-8" asChild>
+                            <Link href="/symptom-checker/connect-scooperleash">Link Hardware</Link>
+                        </Button>
+                    </div>
+                )}
             </CardContent>
           </Card>
           
@@ -175,11 +201,18 @@ export function OverviewTab() {
                         <p className="text-sm text-muted-foreground font-semibold tracking-tight">
                           {pet.breed || 'Mixed Breed'}
                         </p>
-                        {pet.age && (
-                          <div className="text-xs text-muted-foreground mt-3 flex items-center justify-center sm:justify-start gap-1.5 font-medium bg-muted/50 w-fit px-3 py-1 rounded-full border">
-                            <Calendar className="w-3.5 h-3.5 text-primary" /> {pet.age} year{pet.age !== '1' ? 's' : ''} old
-                          </div>
-                        )}
+                        <div className="flex flex-wrap gap-2 mt-3 justify-center sm:justify-start">
+                             {pet.age && (
+                                <div className="text-[10px] text-muted-foreground flex items-center gap-1.5 font-bold bg-muted/50 w-fit px-3 py-1 rounded-full border">
+                                    <Calendar className="w-3 h-3 text-primary" /> {pet.age} YEARS OLD
+                                </div>
+                             )}
+                             {pet.metrics?.hydration && (
+                                <div className="text-[10px] text-blue-700 flex items-center gap-1.5 font-bold bg-blue-100/50 w-fit px-3 py-1 rounded-full border border-blue-200">
+                                    <Droplets className="w-3 h-3" /> {pet.metrics.hydration} HYDRATION
+                                </div>
+                             )}
+                        </div>
                       </div>
                       <div className="flex flex-col items-center sm:items-end gap-3 shrink-0">
                         <Button variant="ghost" size="sm" className="group/btn text-muted-foreground hover:text-primary transition-colors font-bold rounded-full pr-2">

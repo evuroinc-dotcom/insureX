@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/app/components/header';
 import { Footer } from '@/app/components/footer';
@@ -11,20 +11,49 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Lightbulb, TriangleAlert, CheckCircle2, ScanLine } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Lightbulb, TriangleAlert, CheckCircle2, ScanLine, Droplets } from 'lucide-react';
+import { useUser, useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import Link from 'next/link';
 
 export default function SymptomCheckerPage() {
   const router = useRouter();
+  const { user } = useUser();
+  const db = useFirestore();
+
   const [formData, setFormData] = useState({
     species: '',
     age: '',
     symptoms: '',
   });
   const [error, setError] = useState<string | null>(null);
-  const [isScannerConnected, setIsScannerConnected] = useState(false);
 
+  // Fetch pet and profile data to auto-detect ScooperLeash
+  const profileRef = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return doc(db, 'users', user.uid);
+  }, [db, user]);
+
+  const petRef = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return doc(db, 'users', user.uid, 'pets', 'pet_1');
+  }, [db, user]);
+
+  const { data: profile } = useDoc(profileRef);
+  const { data: pet } = useDoc(petRef);
+
+  const isScannerConnected = profile?.scannerConnected === true;
+  const latestHydration = pet?.metrics?.hydration;
+
+  useEffect(() => {
+    if (pet) {
+      setFormData(prev => ({
+        ...prev,
+        species: pet.type || '',
+        age: pet.age ? `${pet.age} years` : '',
+      }));
+    }
+  }, [pet]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +62,13 @@ export default function SymptomCheckerPage() {
       return;
     }
     setError(null);
-    // Redirect to the report page
+    
+    // Store data in session for the report page
+    sessionStorage.setItem('symptomCheck', JSON.stringify({
+        ...formData,
+        wasteAnalysisData: latestHydration ? JSON.stringify({ hydration: latestHydration }) : undefined
+    }));
+    
     router.push('/symptom-checker/report');
   };
 
@@ -52,37 +87,48 @@ export default function SymptomCheckerPage() {
             <CardContent>
                 <Alert className="mb-6 bg-primary/5 border-primary/20">
                   <Lightbulb className="h-4 w-4 text-primary" />
-                  <AlertTitle className="font-bold text-primary">A Message from Our CEO</AlertTitle>
+                  <AlertTitle className="font-bold text-primary">Proactive Care Discount</AlertTitle>
                   <AlertDescription className="text-primary/80">
-                    "At InsureChime, we believe in proactive pet care. That's why customers who use our Scooperleash scanner to monitor their pet's health get a special discount on their coverage. It's our way of rewarding responsible pet parents."
+                    "At InsureChime, we reward responsible pet parents. Using ScooperInsight™ data for your symptom checks unlocks a 5% safety credit on your next premium." — Maximus Seneca, CEO
                   </AlertDescription>
                 </Alert>
               <form onSubmit={handleSubmit} className="space-y-6">
                 
                 {/* Scooperleash Section */}
-                <Card className="bg-muted/50">
-                    <CardHeader>
-                        <div className="flex items-center gap-3">
-                            <ScanLine className="w-6 h-6 text-primary" />
-                            <CardTitle>Scooperleash Scanner</CardTitle>
+                <Card className={cn("transition-colors", isScannerConnected ? "bg-green-50 border-green-200" : "bg-muted/50")}>
+                    <CardHeader className="pb-3">
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-3">
+                                <ScanLine className={cn("w-6 h-6", isScannerConnected ? "text-green-600" : "text-primary")} />
+                                <CardTitle className={cn(isScannerConnected && "text-green-800")}>ScooperInsight™ Scanner</CardTitle>
+                            </div>
+                            {isScannerConnected && (
+                                <Badge variant="outline" className="bg-white border-green-200 text-green-700 font-bold">
+                                    LIVE LINK
+                                </Badge>
+                            )}
                         </div>
-                        <CardDescription>
-                            Connect your Scooperleash to include waste analysis data from its NIR BLE scanner for a more accurate result.
-                        </CardDescription>
                     </CardHeader>
                     <CardContent>
                         {isScannerConnected ? (
-                            <Alert variant="default" className="bg-green-50 border-green-200">
-                                <CheckCircle2 className="h-4 w-4 text-green-600" />
-                                <AlertTitle className="text-green-800">Scooperleash Connected</AlertTitle>
-                                <AlertDescription className="text-green-700">
-                                    Waste analysis data has been imported.
-                                </AlertDescription>
-                            </Alert>
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <div className="flex items-center gap-3">
+                                    <div className="p-2 bg-white rounded-lg shadow-sm border border-green-100">
+                                        <Droplets className="w-5 h-5 text-blue-500" />
+                                    </div>
+                                    <div>
+                                        <p className="text-xs font-bold text-green-700 uppercase tracking-tight">Latest Biomarker</p>
+                                        <p className="text-sm font-semibold text-green-900">Hydration Index: {latestHydration || 'Pending'}</p>
+                                    </div>
+                                </div>
+                                <div className="text-xs text-green-600 font-medium flex items-center gap-1">
+                                    <CheckCircle2 className="w-3 h-3" /> Data ready for analysis
+                                </div>
+                            </div>
                         ) : (
                              <Button asChild variant="secondary" className="w-full">
                                 <Link href="/symptom-checker/connect-scooperleash">
-                                    Connect to Scooperleash
+                                    Connect ScooperLeash Hardware
                                 </Link>
                             </Button>
                         )}
@@ -91,14 +137,17 @@ export default function SymptomCheckerPage() {
 
                 {/* Manual Input Section */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <Select onValueChange={(value) => setFormData({ ...formData, species: value })}>
+                  <Select 
+                    onValueChange={(value) => setFormData({ ...formData, species: value })}
+                    value={formData.species}
+                  >
                     <SelectTrigger>
                       <SelectValue placeholder="Select Pet Species" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Dog">Dog</SelectItem>
-                      <SelectItem value="Cat">Cat</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
+                      <SelectItem value="dog">Dog</SelectItem>
+                      <SelectItem value="cat">Cat</SelectItem>
+                      <SelectItem value="other">Other</SelectItem>
                     </SelectContent>
                   </Select>
                   <Input
@@ -116,7 +165,7 @@ export default function SymptomCheckerPage() {
                   onChange={(e) => setFormData({ ...formData, symptoms: e.target.value })}
                 />
                 <Button type="submit" className="w-full" size="lg">
-                  Check Symptoms
+                  Analyze with AI Assistant
                 </Button>
               </form>
 
@@ -134,8 +183,4 @@ export default function SymptomCheckerPage() {
       <Footer />
     </div>
   );
-}
-
-function Separator() {
-    return <div className="border-t border-border my-4" />;
 }
