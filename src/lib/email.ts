@@ -13,7 +13,7 @@
 const SENDGRID_API_KEY = process.env.SENDGRID_API_KEY;
 const FROM_EMAIL = 'support@insurechimepets.com';
 const FROM_NAME = 'InsureChimePets';
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://insurechimepets.com';
+const BASE_URL = 'https://insurechimepets.com';
 
 async function send({ to, subject, html }: { to: string; subject: string; html: string }) {
   if (!SENDGRID_API_KEY) {
@@ -45,7 +45,6 @@ async function send({ to, subject, html }: { to: string; subject: string; html: 
   }
 }
 
-// Shared email wrapper styling
 const wrap = (body: string) => `
 <!DOCTYPE html>
 <html>
@@ -54,7 +53,6 @@ const wrap = (body: string) => `
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f0e8;padding:40px 16px;">
     <tr><td align="center">
       <table width="100%" style="max-width:520px;background:#fffdf8;border:1px solid #e8dfc8;border-radius:16px;overflow:hidden;">
-        <!-- Header -->
         <tr>
           <td style="background:#1a1a1a;padding:24px 32px;text-align:center;">
             <span style="font-size:28px;">🐾</span>
@@ -62,9 +60,7 @@ const wrap = (body: string) => `
             <div style="color:#E8791A;font-size:11px;letter-spacing:1px;margin-top:2px;">BY EVURO INC.</div>
           </td>
         </tr>
-        <!-- Body -->
         <tr><td style="padding:32px;">${body}</td></tr>
-        <!-- Footer -->
         <tr>
           <td style="background:#fdf6ea;border-top:1px solid #e8dfc8;padding:20px 32px;text-align:center;">
             <p style="margin:0;font-size:11px;color:#a08060;line-height:1.7;">
@@ -91,7 +87,6 @@ const p = (text: string) =>
 const chip = (text: string, color = '#E8791A') =>
   `<div style="display:inline-block;background:rgba(232,121,26,.1);border:1px solid ${color};color:${color};border-radius:20px;padding:5px 14px;font-size:12px;font-weight:700;margin-bottom:20px;">${text}</div>`;
 
-// ── EMAIL 1: Confirm your email ──────────────────────────────────────────────
 export async function sendConfirmationEmail({ to, confirmUrl }: { to: string; confirmUrl: string }) {
   await send({
     to,
@@ -109,7 +104,6 @@ export async function sendConfirmationEmail({ to, confirmUrl }: { to: string; co
   });
 }
 
-// ── EMAIL 2: Application received, under review ──────────────────────────────
 export async function sendApplicationReceivedEmail({ to, petName }: { to: string; petName?: string }) {
   await send({
     to,
@@ -129,7 +123,6 @@ export async function sendApplicationReceivedEmail({ to, petName }: { to: string
   });
 }
 
-// ── EMAIL 3a: Approved + welcome ─────────────────────────────────────────────
 export async function sendApprovedEmail({ to, petName }: { to: string; petName?: string }) {
   await send({
     to,
@@ -149,7 +142,6 @@ export async function sendApprovedEmail({ to, petName }: { to: string; petName?:
   });
 }
 
-// ── EMAIL 3b: Declined ───────────────────────────────────────────────────────
 export async function sendDeclinedEmail({ to }: { to: string }) {
   await send({
     to,

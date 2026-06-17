@@ -8,11 +8,8 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
 
 export async function POST(req: NextRequest) {
   try {
-    // Determine origin, falling back to production domain for safety
     const origin = req.headers.get('origin') || 'https://insurechimepets.com';
 
-    // In a real app, you would get user details, products, and prices
-    // from your database or session. For this demo, we'll use dummy data.
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [
@@ -23,7 +20,7 @@ export async function POST(req: NextRequest) {
               name: 'InsureChime Standard Plan - 3 Months',
               description: 'One-time payment for 3 months of pet insurance coverage.',
             },
-            unit_amount: 13500, // Amount in cents ($135.00 for 3 months)
+            unit_amount: 13500,
           },
           quantity: 1,
         },
