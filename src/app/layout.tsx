@@ -1,4 +1,3 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
@@ -9,6 +8,7 @@ export const metadata: Metadata = {
   title: 'InsureChime Pet Insurance | Affordable Coverage for Happy Pets',
   description: 'Protect your pet with modular coverage and earn rewards for healthy habits. Fast claims, wallet-first reimbursements at insurechimepets.com.',
   metadataBase: new URL('https://insurechimepets.com'),
+  manifest: '/manifest.json',
   alternates: {
     canonical: '/',
     languages: {
