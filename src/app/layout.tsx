@@ -2,7 +2,6 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
-import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: 'InsureChime Pets | ScooperInsight',
@@ -57,19 +56,6 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="font-body antialiased min-h-screen">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-C2JGLJ2FT2"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-C2JGLJ2FT2');
-          `}
-        </Script>
-        
         <FirebaseClientProvider>
             {children}
         </FirebaseClientProvider>
