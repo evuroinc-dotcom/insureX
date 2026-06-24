@@ -57,17 +57,17 @@ export default function Home() {
           
           {/* Inline Info Squares */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-20">
-            <div className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
+            <Link href="/dashboard?tab=claims" className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
               <div className="w-14 h-14 bg-orange-100/50 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/10 transition-all">
                 <span className="text-3xl">🧾</span>
               </div>
-              <h3 className="font-bold text-xl font-headline mb-3 text-gray-900">Fast Filing</h3>
+              <h3 className="font-bold text-xl font-headline mb-3 text-gray-900">Fast Filling</h3>
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
                 Submit vet visit claims in minutes with modular forms and smart uploads.
               </p>
-            </div>
+            </Link>
             
-            <div className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
+            <Link href="/dashboard?tab=wallet" className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
               <div className="w-14 h-14 bg-orange-100/50 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/10 transition-all">
                 <span className="text-3xl">💸</span>
               </div>
@@ -75,9 +75,9 @@ export default function Home() {
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
                 Get reimbursed directly to your wallet—no paperwork, no delays.
               </p>
-            </div>
+            </Link>
             
-            <div className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
+            <Link href="/law-library" className="bg-white/90 backdrop-blur-md rounded-[2rem] shadow-xl p-10 text-left border border-white hover:border-primary/30 transition-all duration-300 group">
               <div className="w-14 h-14 bg-orange-100/50 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 group-hover:bg-primary/10 transition-all">
                 <span className="text-3xl">🔐</span>
               </div>
@@ -85,7 +85,7 @@ export default function Home() {
               <p className="text-sm text-gray-600 leading-relaxed font-medium">
                 Built with consent flows, audit trails, and credit reporting logic.
               </p>
-            </div>
+            </Link>
           </div>
         </section>
       </main>
