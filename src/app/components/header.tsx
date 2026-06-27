@@ -71,12 +71,12 @@ export function Header() {
       {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo */}
+          {/* Logo & CEO Branding */}
           <Link href="/" className="flex items-center gap-3 group">
             <Logo variant="circular" width={100} height={50} />
             <div className="flex flex-col">
               <span className="font-headline font-bold text-xl tracking-tight text-primary leading-none hidden sm:block">InsureChime</span>
-              <span className="text-sm text-blue-600 font-bold uppercase tracking-widest leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
+              <span className="text-sm text-blue-600 font-bold uppercase tracking-[0.25em] leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
             </div>
           </Link>
 

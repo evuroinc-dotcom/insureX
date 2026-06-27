@@ -1,4 +1,3 @@
-
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 import { NextRequest, NextResponse } from 'next/server';
@@ -177,7 +176,7 @@ const breeds = [
       "They are energetic, athletic dogs bred for sled pulling.",
       "Huskies are known escape artists and require a secure enclosure.",
       "They have a thick double coat that protects them in cold weather but sheds profusely.",
-      "This breed is friendly and gentle, but also independent and mischiev.",
+      "This breed is friendly and gentle, but also independent and mischievous.",
       "They have a high prey drive and may not be suitable for homes with small animals.",
       "Huskies are not typically big barkers, but they are known to howl.",
       "They require a great deal of exercise to prevent boredom and destructive behavior.",

@@ -1,16 +1,6 @@
-
 import { NextRequest, NextResponse } from 'next/server';
-import formidable from 'formidable';
 import { v2 as cloudinary } from 'cloudinary';
-import fs from 'fs/promises';
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-// IMPORTANT: Move these to .env.local in a real application
 cloudinary.config({
     cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
     api_key: process.env.CLOUDINARY_API_KEY,
@@ -18,35 +8,29 @@ cloudinary.config({
     secure: true,
 });
 
-const formidableParse = (req: NextRequest): Promise<{ fields: formidable.Fields; files: formidable.Files }> => {
-    return new Promise((resolve, reject) => {
-        const form = formidable({});
-        form.parse(req as any, (err, fields, files) => {
-            if (err) {
-                reject(err);
-            }
-            resolve({ fields, files });
-        });
-    });
-};
-
-
 export async function POST(req: NextRequest) {
   try {
-    const { files } = await formidableParse(req);
-    const file = Array.isArray(files.file) ? files.file[0] : files.file;
+    const formData = await req.formData();
+    const file = formData.get('file') as File;
 
     if (!file) {
       return NextResponse.json({ error: 'No file uploaded.' }, { status: 400 });
     }
 
-    // Upload the file to Cloudinary
-    const uploadResult = await cloudinary.uploader.upload(file.filepath, {
-      folder: 'insurechime_pets', // Optional: organize uploads in a folder
-    });
+    // Convert file to buffer for Cloudinary upload
+    const bytes = await file.arrayBuffer();
+    const buffer = Buffer.from(bytes);
 
-    // Clean up the temporary file
-    await fs.unlink(file.filepath);
+    // Upload using Cloudinary stream or buffer
+    const uploadResult = await new Promise((resolve, reject) => {
+      cloudinary.uploader.upload_stream(
+        { folder: 'insurechime_pets' },
+        (error, result) => {
+          if (error) reject(error);
+          else resolve(result);
+        }
+      ).end(buffer);
+    }) as any;
 
     return NextResponse.json({ 
         secure_url: uploadResult.secure_url,

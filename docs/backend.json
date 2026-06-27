@@ -1,4 +1,3 @@
-
 {
   "entities": {
     "UserProfile": {
@@ -16,6 +15,12 @@
         "phone": {
           "type": "string"
         },
+        "scannerConnected": {
+          "type": "boolean"
+        },
+        "activeDeviceId": {
+          "type": "string"
+        },
         "createdAt": {
           "type": "object",
           "description": "Firestore serverTimestamp"
@@ -23,14 +28,13 @@
       },
       "required": [
         "uid",
-        "email",
-        "phone"
+        "email"
       ]
     },
     "Pet": {
       "title": "Pet",
       "type": "object",
-      "description": "Stores pet details for each user.",
+      "description": "Stores pet details for each user, including biomarker metrics.",
       "properties": {
         "name": {
           "type": "string"
@@ -51,6 +55,14 @@
         "age": {
           "type": "string"
         },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "hydration": { "type": "string" },
+            "lastScanId": { "type": "string" },
+            "updatedAt": { "type": "object" }
+          }
+        },
         "addedAt": {
           "type": "object",
           "description": "Firestore serverTimestamp"
@@ -61,43 +73,24 @@
         "type"
       ]
     },
-    "DogBreed": {
-      "title": "Dog Breed",
+    "Scan": {
+      "title": "Biomarker Scan",
       "type": "object",
-      "description": "Represents a dog breed with its attributes, characteristics, and a collection of descriptive sentences for AI context.",
+      "description": "Raw biomarker data received from ScooperLeash BLE scanner.",
       "properties": {
-        "id": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "size": {
-          "type": "string"
-        },
-        "category": {
-          "type": "string"
-        },
-        "sentences": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "size",
-        "category",
-        "sentences"
-      ]
+        "deviceId": { "type": "string" },
+        "uid": { "type": "string" },
+        "hydration": { "type": "string" },
+        "snr": { "type": "string" },
+        "r2": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "receivedAt": { "type": "object" }
+      }
     }
   },
   "auth": {
     "providers": [
-      "password",
-      "anonymous"
+      "password"
     ]
   },
   "firestore": {
@@ -113,11 +106,11 @@
       },
       "description": "Stores pet details for each user."
     },
-    "/dogBreeds/{dogBreedId}": {
+    "/scans/{scanId}": {
       "schema": {
-        "$ref": "#/entities/DogBreed"
+        "$ref": "#/entities/Scan"
       },
-      "description": "Stores curated collection of dog breed profiles for AI research."
+      "description": "Historical log of biomarker scans."
     }
   }
 }
