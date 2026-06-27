@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect, useRef } from 'react';
@@ -7,7 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { BrainCircuit, Search, Send, Bot, User, Loader2, Sparkles } from 'lucide-react';
-import BreedProfile from '@/app/components/BreedProfile.js';
+import BreedProfile from '@/app/components/BreedProfile';
 import { useDogBreed } from '@/hooks/useDogBreed';
 import { conversationalResearch } from '@/ai/flows/conversational-research-flow';
 import { ScrollArea } from '@/components/ui/scroll-area';

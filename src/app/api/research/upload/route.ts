@@ -1,29 +1,13 @@
 
 import { NextRequest, NextResponse } from 'next/server';
-import formidable from 'formidable';
 import fs from 'fs/promises';
 import path from 'path';
 
-export const config = {
-  api: {
-    bodyParser: false,
-  },
-};
-
-const UPLOAD_DIR = path.join(process.cwd(), '/private/research_papers');
-
-// Ensure the upload directory exists
-const ensureUploadDir = async () => {
-  try {
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
-  } catch (error) {
-    console.error('Error creating upload directory:', error);
-  }
-};
-ensureUploadDir();
+const UPLOAD_DIR = path.join(process.cwd(), 'private/research_papers');
 
 export async function GET(req: NextRequest) {
   try {
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
     const files = await fs.readdir(UPLOAD_DIR);
     return NextResponse.json({ files });
   } catch (error) {
@@ -33,39 +17,29 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const form = formidable({
-    uploadDir: UPLOAD_DIR,
-    keepExtensions: true,
-    // @ts-ignore
-    filename: (name, ext, part) => {
-      // Sanitize the filename to prevent directory traversal
-      const sanitizedName = part.originalFilename?.replace(/[^a-zA-Z0-9._-]/g, '') || 'upload';
-      return sanitizedName;
-    },
-    filter: ({ mimetype }) => {
-      // Allow only text files
-      return mimetype?.startsWith('text/') === true;
-    },
-  });
-
   try {
-    await new Promise<void>((resolve, reject) => {
-      form.parse(req as any, (err, fields, files) => {
-        if (err) {
-          reject(err);
-          return;
-        }
-        if (!files.file) {
-            reject(new Error('No file uploaded or file type not allowed.'));
-            return;
-        }
-        resolve();
-      });
-    });
+    await fs.mkdir(UPLOAD_DIR, { recursive: true });
+    const formData = await req.formData();
+    const file = formData.get('file') as File;
+
+    if (!file) {
+      return NextResponse.json({ error: 'No file uploaded.' }, { status: 400 });
+    }
+
+    if (!file.name.endsWith('.txt') && !file.name.endsWith('.md')) {
+        return NextResponse.json({ error: 'Invalid file type. Only .txt and .md allowed.' }, { status: 400 });
+    }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const sanitizedName = file.name.replace(/[^a-zA-Z0-9._-]/g, '');
+    const filePath = path.join(UPLOAD_DIR, sanitizedName);
+    
+    await fs.writeFile(filePath, buffer);
+
     return NextResponse.json({ success: true, message: 'File uploaded successfully' });
   } catch (error: any) {
     console.error('File upload error:', error);
-    return NextResponse.json({ error: error.message || 'File upload failed.' }, { status: 400 });
+    return NextResponse.json({ error: error.message || 'File upload failed.' }, { status: 500 });
   }
 }
 
@@ -77,15 +51,9 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: 'Invalid filename provided.' }, { status: 400 });
     }
 
-    // Sanitize filename to prevent directory traversal attacks
     const sanitizedFilename = path.basename(filename);
-    if (sanitizedFilename !== filename) {
-        return NextResponse.json({ error: 'Invalid file path.' }, { status: 400 });
-    }
-
     const filePath = path.join(UPLOAD_DIR, sanitizedFilename);
     
-    // Check if file exists before attempting to delete
     await fs.access(filePath);
     await fs.unlink(filePath);
     
