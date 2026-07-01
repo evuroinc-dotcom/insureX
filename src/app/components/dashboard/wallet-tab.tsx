@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -94,7 +95,7 @@ export function WalletTab() {
             shape: 'rect',
             label: 'checkout'
           },
-          createOrder: async () => {
+          createOrder: async function () {
             try {
               const response = await fetch("/api/paypal/create-order", { 
                 method: "POST",
@@ -104,14 +105,19 @@ export function WalletTab() {
               if (orderData.id) {
                 return orderData.id;
               } else {
-                throw new Error('Order creation failed');
+                const errorDetail = orderData?.details?.[0];
+                const errorMessage = errorDetail
+                  ? `${errorDetail.issue} ${errorDetail.description}`
+                  : 'Order creation failed';
+                throw new Error(errorMessage);
               }
-            } catch (error) {
+            } catch (error: any) {
               console.error(error);
-              toast({ variant: "destructive", title: "PayPal Error", description: "Could not create order." });
+              toast({ variant: "destructive", title: "PayPal Error", description: error.message || "Could not create order." });
+              throw error;
             }
           },
-          onApprove: async (data: any, actions: any) => {
+          onApprove: async function (data: any, actions: any) {
             try {
               const response = await fetch("/api/paypal/capture-order", {
                 method: "POST",
@@ -120,16 +126,22 @@ export function WalletTab() {
               });
               const orderData = await response.json();
               
-              if (orderData.details?.[0]?.issue === 'INSTRUMENT_DECLINED') {
-                  return actions.restart();
-              }
-              
-              if (orderData.status === "COMPLETED") {
+              const errorDetail = orderData?.details?.[0];
+
+              if (errorDetail?.issue === 'INSTRUMENT_DECLINED') {
+                return actions.restart();
+              } else if (errorDetail) {
+                throw new Error(errorDetail.description);
+              } else if (!orderData.purchase_units) {
+                throw new Error(JSON.stringify(orderData));
+              } else {
                 toast({ title: "Payment Successful!", description: "Your financial vault has been funded." });
+                const transaction = orderData.purchase_units[0].payments.captures[0];
+                console.log('Transaction completed:', transaction);
               }
-            } catch (error) {
+            } catch (error: any) {
               console.error(error);
-              toast({ variant: "destructive", title: "Capture Error", description: "Payment was not captured." });
+              toast({ variant: "destructive", title: "Capture Error", description: error.message || "Payment was not captured." });
             }
           },
           onError: (err: any) => {
@@ -164,6 +176,9 @@ export function WalletTab() {
             if (orderData.status === "COMPLETED") {
               toast({ title: "Pay Later Approved!", description: "Funding complete." });
             }
+          },
+          onError: (err: any) => {
+            console.error('Pay Later Error:', err);
           }
         }).render("#paypal-paylater-container");
       }
