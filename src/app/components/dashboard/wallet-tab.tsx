@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -86,7 +85,7 @@ export function WalletTab() {
 
   const initPayPal = () => {
     if (window.paypal) {
-      // Standard Checkout Button
+      // Main Checkout Button
       if (document.getElementById('paypal-button-container')) {
         window.paypal.Buttons({
           style: {
