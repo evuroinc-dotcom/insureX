@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -64,7 +65,7 @@ export function Header() {
             <Logo variant="circular" width={100} height={50} />
             <div className="flex flex-col">
               <span className="font-headline font-bold text-xl tracking-tight text-primary leading-none hidden sm:block">InsureChime</span>
-              <span className="text-[14px] text-blue-600 font-light uppercase tracking-[0.25em] leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
+              <span className="text-[7px] text-blue-600 font-light uppercase tracking-[0.25em] leading-none mt-1 hidden sm:block">Maximus Seneca, CEO</span>
             </div>
           </Link>
 

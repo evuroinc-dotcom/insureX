@@ -16,7 +16,7 @@ export default function DashboardHeader() {
                 <Logo width={120} height={32} />
             </div>
             <div className="flex flex-col">
-                <span className="text-[14px] text-blue-200 font-light uppercase tracking-[0.25em] leading-none">Maximus Seneca, CEO</span>
+                <span className="text-[7px] text-blue-200 font-light uppercase tracking-[0.25em] leading-none">Maximus Seneca, CEO</span>
             </div>
         </Link>
       </div>
