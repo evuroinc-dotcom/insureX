@@ -149,7 +149,7 @@ export function WalletTab() {
           }
         },
         onError: (err: any) => {
-            console.error('PayPal Checkout Error:', err);
+            console.error('PayPal Checkout error:', err);
             toast({ variant: 'destructive', title: 'Payment Failed', description: 'PayPal checkout encountered a runtime error.' });
         }
       }).render("#paypal-button-container");
@@ -180,7 +180,7 @@ export function WalletTab() {
           }
         },
         onError: (err: any) => {
-          console.error('PayPal Pay Later Error:', err);
+          console.error('Pay Later error:', err);
         }
       }).render("#paypal-paylater-container");
     }
