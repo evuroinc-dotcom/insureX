@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -22,32 +23,22 @@ export function Header() {
         fetchAndActivate(remoteConfig)
             .then(() => {
                 const newCtaText = getString(remoteConfig, 'header_cta_text');
-                if (newCtaText) {
-                    setCtaText(newCtaText);
-                }
+                if (newCtaText) setCtaText(newCtaText);
             })
-            .catch((err) => {
-                console.error('Remote Config fetch failed:', err);
-            });
+            .catch(console.error);
     }
   }, [remoteConfig]);
 
-  const handleLogout = () => {
-    signOut(auth);
-  };
+  const handleLogout = () => signOut(auth);
   
   const handleCtaClick = () => {
     if (analytics) {
-        logEvent(analytics, 'cta_click', {
-            button_text: ctaText,
-            location: 'header',
-        });
+        logEvent(analytics, 'cta_click', { button_text: ctaText, location: 'header' });
     }
   };
 
   return (
     <header className="sticky top-0 z-50 bg-card shadow-md">
-      {/* Top Bar */}
       <div className="bg-gradient-to-r from-orange-500 to-yellow-500 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-2 text-sm">
@@ -68,10 +59,8 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main Navigation */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
-          {/* Logo & CEO Branding */}
           <Link href="/" className="flex items-center gap-3 group">
             <Logo variant="circular" width={100} height={50} />
             <div className="flex flex-col">
@@ -80,20 +69,12 @@ export function Header() {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <Link href="/coverage" className="text-foreground hover:text-primary font-medium transition">
-              Coverage
-            </Link>
-            <Link href="/symptom-checker" className="text-foreground hover:text-primary font-medium transition">
-              Symptom Checker
-            </Link>
-            <Link href="/contact" className="text-foreground hover:text-primary font-medium transition">
-              Contact Us
-            </Link>
+            <Link href="/coverage" className="text-foreground hover:text-primary font-medium transition">Coverage</Link>
+            <Link href="/symptom-checker" className="text-foreground hover:text-primary font-medium transition">Symptom Checker</Link>
+            <Link href="/contact" className="text-foreground hover:text-primary font-medium transition">Contact Us</Link>
           </nav>
 
-          {/* Action Buttons */}
           <div className="hidden md:flex items-center space-x-4">
             <button className="p-2 text-muted-foreground hover:text-primary transition relative">
               <Bell className="w-5 h-5" />
@@ -101,17 +82,12 @@ export function Header() {
             </button>
             {user ? (
               <>
-                <Link href="/dashboard" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition flex items-center">
-                  Dashboard
-                </Link>
-                <button onClick={handleLogout} className="px-4 py-2 text-muted-foreground hover:text-primary font-medium transition flex items-center">
-                  Logout
-                </button>
+                <Link href="/dashboard" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition">Dashboard</Link>
+                <button onClick={handleLogout} className="px-4 py-2 text-muted-foreground hover:text-primary font-medium transition">Logout</button>
               </>
             ) : (
                <Link href="/login" className="px-4 py-2 text-primary hover:text-orange-700 font-medium transition flex items-center">
-                <User className="w-4 h-4 mr-2" />
-                Login
+                <User className="w-4 h-4 mr-2" /> Login
               </Link>
             )}
             <Link href="/coverage" onClick={handleCtaClick} className="px-6 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg hover:shadow-lg hover:scale-105 transition-all font-medium">
@@ -119,47 +95,28 @@ export function Header() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-muted-foreground hover:text-primary"
-          >
+          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-2 text-muted-foreground hover:text-primary">
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-card border-t">
           <div className="px-4 py-4 space-y-3">
-            <Link href="/coverage" className="block py-2 text-foreground hover:text-primary font-medium">
-              Coverage
-            </Link>
-            <Link href="/symptom-checker" className="block py-2 text-foreground hover:text-primary font-medium">
-              Symptom Checker
-            </Link>
-            <Link href="/contact" className="block py-2 text-foreground hover:text-primary font-medium">
-              Contact Us
-            </Link>
+            <Link href="/coverage" className="block py-2 text-foreground hover:text-primary font-medium">Coverage</Link>
+            <Link href="/symptom-checker" className="block py-2 text-foreground hover:text-primary font-medium">Symptom Checker</Link>
+            <Link href="/contact" className="block py-2 text-foreground hover:text-primary font-medium">Contact Us</Link>
             <div className="pt-3 border-t space-y-2">
               {user ? (
                  <>
-                  <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
-                    Dashboard
-                  </Link>
-                   <button onClick={handleLogout} className="w-full text-center block px-4 py-2 text-muted-foreground rounded-lg font-medium">
-                    Logout
-                  </button>
+                  <Link href="/dashboard" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">Dashboard</Link>
+                   <button onClick={handleLogout} className="w-full text-center block px-4 py-2 text-muted-foreground rounded-lg font-medium">Logout</button>
                 </>
               ) : (
-                <Link href="/login" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">
-                  Login
-                </Link>
+                <Link href="/login" className="w-full text-center block px-4 py-2 text-primary border border-primary rounded-lg font-medium">Login</Link>
               )}
-              <Link href="/coverage" onClick={handleCtaClick} className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">
-                {ctaText}
-              </Link>
+              <Link href="/coverage" onClick={handleCtaClick} className="w-full text-center block px-4 py-2 bg-gradient-to-r from-orange-500 to-yellow-500 text-white rounded-lg font-medium">{ctaText}</Link>
             </div>
           </div>
         </div>
