@@ -1,11 +1,10 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
-import { Wallet, Link as LinkIcon, CheckCircle, CreditCard, Loader2 } from 'lucide-react';
+import { Wallet, Link as LinkIcon, CheckCircle, CreditCard, Loader2, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { getWeb3Provider } from '@/lib/web3';
@@ -23,6 +22,8 @@ export function WalletTab() {
   const [isWeb3Loading, setIsWeb3Loading] = useState(false);
   const [isStripeLoading, setIsStripeLoading] = useState(false);
   const { toast } = useToast();
+
+  const PAYPAL_CLIENT_ID = "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF";
 
   useEffect(() => {
     const savedAddress = localStorage.getItem('linked_wallet_address');
@@ -84,19 +85,60 @@ export function WalletTab() {
 
   const initPayPal = () => {
     if (window.paypal) {
-      window.paypal.Buttons({
-        createOrder: async () => {
-          try {
+      // Standard Checkout Button
+      if (document.getElementById('paypal-button-container')) {
+        window.paypal.Buttons({
+          style: {
+            layout: 'vertical',
+            color: 'gold',
+            shape: 'rect',
+            label: 'checkout'
+          },
+          createOrder: async () => {
+            try {
+              const response = await fetch("/api/paypal/create-order", { method: "POST" });
+              const orderData = await response.json();
+              return orderData.id;
+            } catch (error) {
+              console.error(error);
+              toast({ variant: "destructive", title: "PayPal Error", description: "Could not create order." });
+            }
+          },
+          onApprove: async (data: any) => {
+            try {
+              const response = await fetch("/api/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderID: data.orderID }),
+              });
+              const orderData = await response.json();
+              if (orderData.status === "COMPLETED") {
+                toast({ title: "Payment Successful!", description: "Your wallet has been funded via PayPal." });
+              }
+            } catch (error) {
+              console.error(error);
+              toast({ variant: "destructive", title: "Capture Error", description: "Payment was not captured." });
+            }
+          },
+        }).render("#paypal-button-container");
+      }
+
+      // Pay Later Button
+      if (document.getElementById('paypal-paylater-container')) {
+        window.paypal.Buttons({
+          style: {
+            layout: 'vertical',
+            color: 'blue',
+            shape: 'rect',
+            label: 'paylater'
+          },
+          fundingSource: window.paypal.FUNDING.PAYLATER,
+          createOrder: async () => {
             const response = await fetch("/api/paypal/create-order", { method: "POST" });
             const orderData = await response.json();
             return orderData.id;
-          } catch (error) {
-            console.error(error);
-            toast({ variant: "destructive", title: "PayPal Error", description: "Could not create order." });
-          }
-        },
-        onApprove: async (data: any) => {
-          try {
+          },
+          onApprove: async (data: any) => {
             const response = await fetch("/api/paypal/capture-order", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -104,94 +146,125 @@ export function WalletTab() {
             });
             const orderData = await response.json();
             if (orderData.status === "COMPLETED") {
-              toast({ title: "Payment Successful!", description: "Your wallet has been funded via PayPal." });
+              toast({ title: "Pay Later Approved!", description: "Funding complete." });
             }
-          } catch (error) {
-            console.error(error);
-            toast({ variant: "destructive", title: "Capture Error", description: "Payment was not captured." });
           }
-        },
-      }).render("#paypal-button-container");
+        }).render("#paypal-paylater-container");
+      }
     }
   };
 
   return (
-    <Card>
+    <Card className="border-none shadow-none bg-transparent">
       <Script 
-        src={`https://www.paypal.com/sdk/js?client-id=${process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'test'}&currency=USD`} 
+        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=paylater`} 
         onLoad={initPayPal}
       />
-      <CardHeader>
+      <CardHeader className="px-0">
         <div className="flex items-center gap-4">
-          <Wallet className="w-8 h-8 text-primary" />
+          <div className="p-3 bg-primary/10 rounded-2xl">
+            <Wallet className="w-8 h-8 text-primary" />
+          </div>
           <div>
-            <CardTitle className="font-headline text-2xl">My Wallet</CardTitle>
-            <CardDescription>Manage your balance, payments, and funding methods.</CardDescription>
+            <CardTitle className="font-headline text-3xl font-bold tracking-tight">Financial Vault</CardTitle>
+            <CardDescription className="text-base font-medium">Manage your premiums, reimbursements, and funding sources.</CardDescription>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="space-y-6 pt-2">
-        <div className="p-6 rounded-lg bg-muted flex items-center justify-between">
-          <div>
-            <p className="text-sm text-muted-foreground">Current Balance</p>
-            <p className="text-4xl font-bold font-headline text-foreground">$150.00</p>
+      
+      <CardContent className="space-y-8 px-0 pt-4">
+        {/* Balance Display */}
+        <div className="p-8 rounded-[2.5rem] bg-white border shadow-xl shadow-primary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4 opacity-5">
+            <Wallet className="w-32 h-32 rotate-12" />
           </div>
-          <p className="text-sm font-semibold text-muted-foreground bg-background/50 px-3 py-1 rounded-full">USDC / USD</p>
+          <div className="z-10">
+            <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-1">Available Balance</p>
+            <div className="flex items-baseline gap-2">
+                <p className="text-5xl font-bold font-headline text-foreground">$150.00</p>
+                <span className="text-xl font-medium text-muted-foreground">USD</span>
+            </div>
+          </div>
+          <div className="flex flex-col gap-2 z-10 w-full sm:w-auto">
+             <div className="flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full border border-green-100 text-xs font-bold">
+                <CheckCircle className="w-3 h-3" /> Fully Funded
+             </div>
+             <p className="text-[10px] font-bold text-muted-foreground uppercase text-center sm:text-right px-2 tracking-tighter">Settles in USDC/USD</p>
+          </div>
         </div>
         
-        <div className="flex items-center justify-between rounded-lg border p-4">
-          <div className="space-y-0.5">
-            <Label htmlFor="auto-debit" className="text-base">Auto-Debit Enabled</Label>
-            <p className="text-sm text-muted-foreground">Premiums deducted monthly. Rewards deposited instantly.</p>
+        {/* Auto Debit Settings */}
+        <div className="flex items-center justify-between rounded-[2rem] border bg-white p-6 shadow-sm">
+          <div className="space-y-1">
+            <Label htmlFor="auto-debit" className="text-lg font-bold font-headline">Auto-Debit Intelligence</Label>
+            <p className="text-sm text-muted-foreground font-medium italic">"Set and forget. Premiums are handled, rewards are instant."</p>
           </div>
-          <Switch id="auto-debit" checked={autoDebit} onCheckedChange={setAutoDebit} />
+          <Switch id="auto-debit" checked={autoDebit} onCheckedChange={setAutoDebit} className="data-[state=checked]:bg-primary" />
         </div>
         
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Funding Methods</CardTitle>
-            <CardDescription>Fund your policy with crypto or traditional currency.</CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-6">
-             <div className="p-4 bg-muted/50 rounded-lg">
-                 <h4 className="font-semibold mb-2">Fund with Crypto (Web3 Gateway)</h4>
-                 <p className="text-sm text-muted-foreground mb-4">Use the secure InsureChime gateway for on-chain reimbursements.</p>
+        {/* Funding Methods */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Crypto Section */}
+            <Card className="rounded-[2rem] border-primary/10 shadow-lg overflow-hidden flex flex-col">
+              <CardHeader className="bg-primary/5 border-b">
+                <CardTitle className="text-xl font-bold font-headline flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-primary" /> Web3 Gateway
+                </CardTitle>
+                <CardDescription>On-chain reimbursements via Coinbase.</CardDescription>
+              </CardHeader>
+              <CardContent className="p-6 flex-1 flex flex-col justify-center">
+                 <p className="text-sm text-muted-foreground mb-6 font-medium">Link your wallet for instant, gas-optimized claims processing on the EVURO network.</p>
                 {linkedWallet ? (
-                   <div className="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+                   <div className="flex items-center justify-between p-4 bg-green-50 border border-green-200 rounded-2xl">
                       <div className="flex items-center gap-3">
-                        <CheckCircle className="w-5 h-5 text-green-600" />
-                        <p className="font-mono text-xs text-green-800 truncate">{linkedWallet}</p>
+                        <div className="p-2 bg-green-500 rounded-full">
+                           <CheckCircle className="w-4 h-4 text-white" />
+                        </div>
+                        <p className="font-mono text-xs font-bold text-green-800 truncate">{linkedWallet}</p>
                       </div>
-                      <Button variant="ghost" size="sm" onClick={handleUnlinkWallet}>Unlink</Button>
+                      <Button variant="ghost" size="sm" onClick={handleUnlinkWallet} className="text-green-700 hover:text-green-800 hover:bg-green-100 font-bold">Unlink</Button>
                   </div>
                 ) : (
-                    <Button onClick={handleConnectWallet} disabled={isWeb3Loading} className="w-full sm:w-auto">
-                        {isWeb3Loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <LinkIcon className="mr-2 h-4 w-4" />}
+                    <Button onClick={handleConnectWallet} disabled={isWeb3Loading} className="w-full h-14 rounded-2xl text-lg font-bold shadow-lg shadow-primary/20">
+                        {isWeb3Loading ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <LinkIcon className="mr-2 h-5 w-5" />}
                         Connect Coinbase Wallet
                     </Button>
                 )}
-             </div>
-             
-             <div className="grid gap-4 sm:grid-cols-2">
-                <div className="p-4 bg-muted/50 rounded-lg flex flex-col justify-between">
-                    <div>
-                        <h4 className="font-semibold mb-1">Fund with Card</h4>
-                        <p className="text-xs text-muted-foreground mb-4">Secure credit/debit payments via Stripe.</p>
-                    </div>
-                    <Button variant="secondary" onClick={handleStripeCheckout} disabled={isStripeLoading} className="w-full">
+              </CardContent>
+            </Card>
+
+            {/* Fiat Section */}
+            <Card className="rounded-[2rem] border-accent/20 shadow-lg overflow-hidden flex flex-col">
+              <CardHeader className="bg-accent/5 border-b">
+                <CardTitle className="text-xl font-bold font-headline flex items-center gap-2">
+                    <CreditCard className="w-5 h-5 text-accent" /> Fiat Funding
+                </CardTitle>
+                <CardDescription>Standard payment processing.</CardDescription>
+              </CardHeader>
+              <CardContent className="p-6 space-y-6">
+                <div className="space-y-4">
+                    <Button variant="outline" onClick={handleStripeCheckout} disabled={isStripeLoading} className="w-full h-12 rounded-xl border-2 hover:bg-muted/50 font-bold transition-all">
                         {isStripeLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CreditCard className="mr-2 h-4 w-4" />}
-                        Stripe Checkout
+                        Fund with Card (Stripe)
                     </Button>
+                    
+                    <div className="relative">
+                        <div className="absolute inset-0 flex items-center">
+                            <span className="w-full border-t" />
+                        </div>
+                        <div className="relative flex justify-center text-[10px] uppercase font-bold">
+                            <span className="bg-card px-2 text-muted-foreground tracking-widest">Premium Checkout</span>
+                        </div>
+                    </div>
+
+                    <div className="space-y-3">
+                         <div id="paypal-button-container" className="min-h-[45px]"></div>
+                         <div id="paypal-paylater-container" className="min-h-[45px]"></div>
+                    </div>
                 </div>
-                
-                <div className="p-4 bg-muted/50 rounded-lg">
-                    <h4 className="font-semibold mb-1">Fund with PayPal</h4>
-                    <p className="text-xs text-muted-foreground mb-3">Pay via PayPal or Pay Later options.</p>
-                    <div id="paypal-button-container" className="min-h-[40px]"></div>
-                </div>
-             </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
+        </div>
       </CardContent>
     </Card>
   );
