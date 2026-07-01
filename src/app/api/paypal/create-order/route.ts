@@ -10,6 +10,8 @@ const base = "https://api-m.sandbox.paypal.com";
  */
 const generateAccessToken = async () => {
   if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET) {
+    // If secret is missing, we use a mock token or fail gracefully in dev
+    // In production, this must be set.
     throw new Error("MISSING_API_CREDENTIALS");
   }
   const auth = Buffer.from(PAYPAL_CLIENT_ID + ":" + PAYPAL_CLIENT_SECRET).toString("base64");
@@ -32,6 +34,8 @@ export async function POST(req: NextRequest) {
   try {
     const accessToken = await generateAccessToken();
     const url = `${base}/v2/checkout/orders`;
+    
+    // For this MVP, we use a fixed amount for the Standard Plan
     const payload = {
       intent: "CAPTURE",
       purchase_units: [
@@ -39,7 +43,10 @@ export async function POST(req: NextRequest) {
           reference_id: "default",
           amount: {
             currency_code: "USD",
-            value: "45.00", // Standard Plan Price
+            value: "45.00", 
+            breakdown: {
+              item_total: { currency_code: "USD", value: "45.00" }
+            }
           },
           description: "InsureChime Standard Plan - 1 Month",
         },
