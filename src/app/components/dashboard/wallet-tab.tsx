@@ -74,9 +74,9 @@ export function WalletTab() {
         const response = await fetch('/api/stripe/checkout', {
             method: 'POST',
         });
-        const { url } = await response.json();
-        if(!response.ok || !url) throw new Error('Payment initialization failed.');
-        window.location.href = url;
+        const data = await response.json();
+        if(!response.ok || !data.url) throw new Error(data.error?.message || 'Payment initialization failed.');
+        window.location.href = data.url;
     } catch (error: any) {
         toast({ variant: 'destructive', title: 'Payment Error', description: error.message });
         setIsStripeLoading(false);
@@ -96,15 +96,22 @@ export function WalletTab() {
           },
           createOrder: async () => {
             try {
-              const response = await fetch("/api/paypal/create-order", { method: "POST" });
+              const response = await fetch("/api/paypal/create-order", { 
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+              });
               const orderData = await response.json();
-              return orderData.id;
+              if (orderData.id) {
+                return orderData.id;
+              } else {
+                throw new Error('Order creation failed');
+              }
             } catch (error) {
               console.error(error);
               toast({ variant: "destructive", title: "PayPal Error", description: "Could not create order." });
             }
           },
-          onApprove: async (data: any) => {
+          onApprove: async (data: any, actions: any) => {
             try {
               const response = await fetch("/api/paypal/capture-order", {
                 method: "POST",
@@ -112,27 +119,36 @@ export function WalletTab() {
                 body: JSON.stringify({ orderID: data.orderID }),
               });
               const orderData = await response.json();
+              
+              if (orderData.details?.[0]?.issue === 'INSTRUMENT_DECLINED') {
+                  return actions.restart();
+              }
+              
               if (orderData.status === "COMPLETED") {
-                toast({ title: "Payment Successful!", description: "Your wallet has been funded via PayPal." });
+                toast({ title: "Payment Successful!", description: "Your financial vault has been funded." });
               }
             } catch (error) {
               console.error(error);
               toast({ variant: "destructive", title: "Capture Error", description: "Payment was not captured." });
             }
           },
+          onError: (err: any) => {
+              console.error('PayPal Error:', err);
+              toast({ variant: 'destructive', title: 'Payment Failed', description: 'PayPal checkout encountered an error.' });
+          }
         }).render("#paypal-button-container");
       }
 
       // Pay Later Button
       if (document.getElementById('paypal-paylater-container')) {
         window.paypal.Buttons({
+          fundingSource: window.paypal.FUNDING.PAYLATER,
           style: {
             layout: 'vertical',
             color: 'blue',
             shape: 'rect',
             label: 'paylater'
           },
-          fundingSource: window.paypal.FUNDING.PAYLATER,
           createOrder: async () => {
             const response = await fetch("/api/paypal/create-order", { method: "POST" });
             const orderData = await response.json();
