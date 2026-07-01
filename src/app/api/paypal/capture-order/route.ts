@@ -1,44 +1,46 @@
 
 import { NextRequest, NextResponse } from 'next/server';
+import {
+  Client,
+  Environment,
+  LogLevel,
+  OrdersController,
+} from '@paypal/paypal-server-sdk';
 
 const PAYPAL_CLIENT_ID = process.env.PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF";
 const PAYPAL_CLIENT_SECRET = process.env.PAYPAL_CLIENT_SECRET;
-const base = "https://api-m.sandbox.paypal.com";
 
-const generateAccessToken = async () => {
-  const auth = Buffer.from(PAYPAL_CLIENT_ID + ":" + PAYPAL_CLIENT_SECRET).toString("base64");
-  const response = await fetch(`${base}/v1/oauth2/token`, {
-    method: "POST",
-    body: "grant_type=client_credentials",
-    headers: {
-      Authorization: `Basic ${auth}`,
-    },
-  });
-  const data = await response.json();
-  return data.access_token;
-};
+const client = new Client({
+  clientCredentialsAuthCredentials: {
+    oAuthClientId: PAYPAL_CLIENT_ID,
+    oAuthClientSecret: PAYPAL_CLIENT_SECRET || '',
+  },
+  timeout: 0,
+  environment: Environment.Sandbox,
+  logging: {
+    logLevel: LogLevel.Info,
+    logRequest: { logBody: true },
+    logResponse: { logHeaders: true },
+  },
+});
 
-/**
- * Capture payment for an approved order.
- */
+const ordersController = new OrdersController(client);
+
 export async function POST(req: NextRequest) {
   try {
     const { orderID } = await req.json();
-    const accessToken = await generateAccessToken();
-    const url = `${base}/v2/checkout/orders/${orderID}/capture`;
 
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
+    const collect = {
+      id: orderID,
+      prefer: 'return=minimal',
+    };
 
-    const data = await response.json();
-    return NextResponse.json(data, { status: response.status });
+    const { body } = await ordersController.ordersCapture(collect);
+    const jsonResponse = typeof body === 'string' ? JSON.parse(body) : body;
+
+    return NextResponse.json(jsonResponse);
   } catch (error: any) {
-    console.error("Failed to capture order:", error);
-    return NextResponse.json({ error: "Failed to capture order." }, { status: 500 });
+    console.error('Failed to capture order:', error);
+    return NextResponse.json({ error: 'Failed to capture order.' }, { status: 500 });
   }
 }
