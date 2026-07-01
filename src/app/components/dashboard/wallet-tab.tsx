@@ -86,13 +86,10 @@ export function WalletTab() {
 
   const initPayPal = () => {
     if (window.paypal) {
-      // Clear existing buttons to avoid duplicate renders
-      const container = document.getElementById('paypal-button-container');
-      const plContainer = document.getElementById('paypal-paylater-container');
-      if (container) container.innerHTML = '';
-      if (plContainer) plContainer.innerHTML = '';
-
       // Main Checkout Button
+      const container = document.getElementById('paypal-button-container');
+      if (container) container.innerHTML = '';
+      
       window.paypal.Buttons({
         style: {
           layout: 'vertical',
@@ -134,7 +131,7 @@ export function WalletTab() {
             const errorDetail = orderData?.details?.[0];
 
             if (errorDetail?.issue === 'INSTRUMENT_DECLINED') {
-              return actions.restart(); // Allow buyer to pick another method
+              return actions.restart();
             } else if (errorDetail) {
               throw new Error(errorDetail.description);
             } else if (!orderData.purchase_units) {
@@ -155,34 +152,38 @@ export function WalletTab() {
       }).render("#paypal-button-container");
 
       // Pay Later Button
-      window.paypal.Buttons({
-        fundingSource: window.paypal.FUNDING.PAYLATER,
-        style: {
-          layout: 'vertical',
-          color: 'blue',
-          shape: 'rect',
-          label: 'paylater'
-        },
-        createOrder: async () => {
-          const response = await fetch("/api/paypal/create-order", { method: "POST" });
-          const orderData = await response.json();
-          return orderData.id;
-        },
-        onApprove: async (data: any) => {
-          const response = await fetch("/api/paypal/capture-order", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ orderID: data.orderID }),
-          });
-          const orderData = await response.json();
-          if (orderData.status === "COMPLETED") {
-            toast({ title: "Pay Later Approved!", description: "Vault funding complete." });
-          }
-        },
-        onError: (err: any) => {
-          console.error('Pay Later error:', err);
-        }
-      }).render("#paypal-paylater-container");
+      const plContainer = document.getElementById('paypal-paylater-container');
+      if (plContainer) {
+          plContainer.innerHTML = '';
+          window.paypal.Buttons({
+            fundingSource: window.paypal.FUNDING.PAYLATER,
+            style: {
+              layout: 'vertical',
+              color: 'blue',
+              shape: 'rect',
+              label: 'paylater'
+            },
+            createOrder: async () => {
+              const response = await fetch("/api/paypal/create-order", { method: "POST" });
+              const orderData = await response.json();
+              return orderData.id;
+            },
+            onApprove: async (data: any) => {
+              const response = await fetch("/api/paypal/capture-order", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderID: data.orderID }),
+              });
+              const orderData = await response.json();
+              if (orderData.status === "COMPLETED") {
+                toast({ title: "Pay Later Approved!", description: "Vault funding complete." });
+              }
+            },
+            onError: (err: any) => {
+              console.error('Pay Later error:', err);
+            }
+          }).render("#paypal-paylater-container");
+      }
     }
   };
 
@@ -205,7 +206,6 @@ export function WalletTab() {
       </CardHeader>
       
       <CardContent className="space-y-8 px-0 pt-4">
-        {/* Balance Display */}
         <div className="p-8 rounded-[2.5rem] bg-white border shadow-xl shadow-primary/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 opacity-5">
             <Wallet className="w-32 h-32 rotate-12" />
@@ -225,7 +225,6 @@ export function WalletTab() {
           </div>
         </div>
         
-        {/* Auto Debit Settings */}
         <div className="flex items-center justify-between rounded-[2rem] border bg-white p-6 shadow-sm">
           <div className="space-y-1">
             <Label htmlFor="auto-debit" className="text-lg font-bold font-headline">Auto-Debit Intelligence</Label>
@@ -234,9 +233,7 @@ export function WalletTab() {
           <Switch id="auto-debit" checked={autoDebit} onCheckedChange={setAutoDebit} className="data-[state=checked]:bg-primary" />
         </div>
         
-        {/* Funding Methods */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Crypto Section */}
             <Card className="rounded-[2rem] border-primary/10 shadow-lg overflow-hidden flex flex-col">
               <CardHeader className="bg-primary/5 border-b">
                 <CardTitle className="text-xl font-bold font-headline flex items-center gap-2">
@@ -265,7 +262,6 @@ export function WalletTab() {
               </CardContent>
             </Card>
 
-            {/* Fiat Section */}
             <Card className="rounded-[2rem] border-accent/20 shadow-lg overflow-hidden flex flex-col">
               <CardHeader className="bg-accent/5 border-b">
                 <CardTitle className="text-xl font-bold font-headline flex items-center gap-2">

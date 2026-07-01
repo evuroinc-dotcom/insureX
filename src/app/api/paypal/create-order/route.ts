@@ -35,12 +35,13 @@ export async function POST(req: NextRequest) {
           {
             amount: {
               currencyCode: 'USD',
-              value: '45.00',
+              value: '105.00',
               breakdown: {
-                itemTotal: { currencyCode: 'USD', value: '45.00' }
+                itemTotal: { currencyCode: 'USD', value: '100.00' },
+                shipping: { currencyCode: 'USD', value: '5.00' }
               }
             },
-            description: "InsureChime Standard Plan - 1 Month Funding",
+            description: "InsureChime Funding - Standard Deposit",
           },
         ],
       },
