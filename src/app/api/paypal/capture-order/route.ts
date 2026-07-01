@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(jsonResponse);
   } catch (error: any) {
-    console.error('Failed to capture order:', error);
+    console.error('Failed to capture PayPal order:', error);
     return NextResponse.json({ error: 'Failed to capture order.' }, { status: 500 });
   }
 }

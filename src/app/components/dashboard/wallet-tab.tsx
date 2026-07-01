@@ -86,7 +86,7 @@ export function WalletTab() {
 
   const initPayPal = () => {
     if (window.paypal) {
-      // Clear existing buttons if any
+      // Clear existing buttons to avoid duplicate renders
       const container = document.getElementById('paypal-button-container');
       const plContainer = document.getElementById('paypal-paylater-container');
       if (container) container.innerHTML = '';
@@ -134,15 +134,14 @@ export function WalletTab() {
             const errorDetail = orderData?.details?.[0];
 
             if (errorDetail?.issue === 'INSTRUMENT_DECLINED') {
-              return actions.restart();
+              return actions.restart(); // Allow buyer to pick another method
             } else if (errorDetail) {
               throw new Error(errorDetail.description);
             } else if (!orderData.purchase_units) {
               throw new Error(JSON.stringify(orderData));
             } else {
               toast({ title: "Payment Successful!", description: "Your financial vault has been funded." });
-              const transaction = orderData.purchase_units[0].payments.captures[0];
-              console.log('Transaction completed:', transaction);
+              console.log('PayPal Transaction completed:', orderData.purchase_units[0].payments.captures[0]);
             }
           } catch (error: any) {
             console.error(error);
@@ -150,8 +149,8 @@ export function WalletTab() {
           }
         },
         onError: (err: any) => {
-            console.error('PayPal Error:', err);
-            toast({ variant: 'destructive', title: 'Payment Failed', description: 'PayPal checkout encountered an error.' });
+            console.error('PayPal Checkout Error:', err);
+            toast({ variant: 'destructive', title: 'Payment Failed', description: 'PayPal checkout encountered a runtime error.' });
         }
       }).render("#paypal-button-container");
 
@@ -177,11 +176,11 @@ export function WalletTab() {
           });
           const orderData = await response.json();
           if (orderData.status === "COMPLETED") {
-            toast({ title: "Pay Later Approved!", description: "Funding complete." });
+            toast({ title: "Pay Later Approved!", description: "Vault funding complete." });
           }
         },
         onError: (err: any) => {
-          console.error('Pay Later Error:', err);
+          console.error('PayPal Pay Later Error:', err);
         }
       }).render("#paypal-paylater-container");
     }

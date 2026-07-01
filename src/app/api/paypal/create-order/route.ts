@@ -17,7 +17,7 @@ const client = new Client({
     oAuthClientSecret: PAYPAL_CLIENT_SECRET || '',
   },
   timeout: 0,
-  environment: Environment.Sandbox, // Change to Production for live
+  environment: Environment.Sandbox, // Change to Environment.Production for live
   logging: {
     logLevel: LogLevel.Info,
     logRequest: { logBody: true },
@@ -36,12 +36,12 @@ export async function POST(req: NextRequest) {
           {
             amount: {
               currencyCode: 'USD',
-              value: '45.00', // Hardcoded for Standard Plan
+              value: '45.00', // Representative cost for the Standard Plan
               breakdown: {
                 itemTotal: { currencyCode: 'USD', value: '45.00' }
               }
             },
-            description: "InsureChime Standard Plan - 1 Month",
+            description: "InsureChime Standard Plan - 1 Month Funding",
           },
         ],
       },
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(jsonResponse);
   } catch (error: any) {
-    console.error('Failed to create order:', error);
+    console.error('Failed to create PayPal order:', error);
     return NextResponse.json({ error: 'Failed to create order.' }, { status: 500 });
   }
 }
