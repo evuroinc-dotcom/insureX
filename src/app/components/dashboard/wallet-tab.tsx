@@ -86,7 +86,6 @@ export function WalletTab() {
 
   const initPayPal = () => {
     if (window.paypal) {
-      // Main Checkout Button
       const container = document.getElementById('paypal-button-container');
       if (container) container.innerHTML = '';
       
@@ -150,47 +149,13 @@ export function WalletTab() {
             toast({ variant: 'destructive', title: 'Payment Failed', description: 'PayPal checkout encountered a runtime error.' });
         }
       }).render("#paypal-button-container");
-
-      // Pay Later Button
-      const plContainer = document.getElementById('paypal-paylater-container');
-      if (plContainer) {
-          plContainer.innerHTML = '';
-          window.paypal.Buttons({
-            fundingSource: window.paypal.FUNDING.PAYLATER,
-            style: {
-              layout: 'vertical',
-              color: 'blue',
-              shape: 'rect',
-              label: 'paylater'
-            },
-            createOrder: async () => {
-              const response = await fetch("/api/paypal/create-order", { method: "POST" });
-              const orderData = await response.json();
-              return orderData.id;
-            },
-            onApprove: async (data: any) => {
-              const response = await fetch("/api/paypal/capture-order", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ orderID: data.orderID }),
-              });
-              const orderData = await response.json();
-              if (orderData.status === "COMPLETED") {
-                toast({ title: "Pay Later Approved!", description: "Vault funding complete." });
-              }
-            },
-            onError: (err: any) => {
-              console.error('Pay Later error:', err);
-            }
-          }).render("#paypal-paylater-container");
-      }
     }
   };
 
   return (
     <Card className="border-none shadow-none bg-transparent">
       <Script 
-        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=paylater`} 
+        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`} 
         onLoad={initPayPal}
       />
       <CardHeader className="px-0">
@@ -287,7 +252,6 @@ export function WalletTab() {
 
                     <div className="space-y-3">
                          <div id="paypal-button-container" className="min-h-[45px]"></div>
-                         <div id="paypal-paylater-container" className="min-h-[45px]"></div>
                     </div>
                 </div>
               </CardContent>
