@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -155,7 +154,7 @@ export function WalletTab() {
   return (
     <Card className="border-none shadow-none bg-transparent">
       <Script 
-        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`} 
+        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=paylater`} 
         onLoad={initPayPal}
       />
       <CardHeader className="px-0">
