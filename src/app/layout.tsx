@@ -66,10 +66,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-export const headers = () => {
-  return {
-    'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
-    'Cross-Origin-Embedder-Policy': 'unsafe-none',
-  };
-};
