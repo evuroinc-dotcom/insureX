@@ -77,3 +77,7 @@ export const insurancePlans: Plan[] = [
     },
   },
 ];
+
+export const getPlanById = (name: string) => {
+  return insurancePlans.find(plan => plan.name.toLowerCase() === name.toLowerCase());
+};
