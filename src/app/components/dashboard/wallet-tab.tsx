@@ -36,6 +36,8 @@ export function WalletTab() {
     setIsWeb3Loading(true);
     try {
       const ethereum = getWeb3Provider();
+      if (!ethereum) throw new Error("Web3 provider not available.");
+      
       const addresses = await ethereum.request({ method: 'eth_requestAccounts' }) as string[];
       
       if (addresses && addresses.length > 0) {
