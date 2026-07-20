@@ -156,7 +156,7 @@ export function WalletTab() {
   return (
     <Card className="border-none shadow-none bg-transparent">
       <Script 
-        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD&enable-funding=paylater`} 
+        src={`https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&currency=USD`} 
         onLoad={initPayPal}
       />
       <CardHeader className="px-0">
@@ -247,7 +247,7 @@ export function WalletTab() {
                             <span className="w-full border-t" />
                         </div>
                         <div className="relative flex justify-center text-[10px] uppercase font-bold">
-                            <span className="bg-card px-2 text-muted-foreground tracking-widest">Premium Checkout</span>
+                            <span className="bg-card px-2 text-muted-foreground tracking-widest">PayPal Checkout</span>
                         </div>
                     </div>
 

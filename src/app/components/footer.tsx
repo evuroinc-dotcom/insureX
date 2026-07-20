@@ -6,19 +6,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Logo } from './logo';
 
 export function Footer() {
-  const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Subscribing with email:', email);
-    setEmail('');
-  };
-
   return (
     <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
-        <div className="flex flex-col items-center md:items-start text-center md:text-left mb-1.5">
-            <div className="flex items-center space-x-3 mb-1">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-6">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-6 md:gap-8">
+          <div className="sm:col-span-1">
+            <div className="flex items-center space-x-3 mb-2">
               <Logo variant="circular" width={40} height={20} />
               <div>
                 <h3 className="text-base font-bold bg-gradient-to-r from-orange-400 to-yellow-400 bg-clip-text text-transparent leading-tight">
@@ -27,22 +20,22 @@ export function Footer() {
                 <p className="text-[7px] text-gray-400 uppercase tracking-tighter leading-none">by Evuro Inc</p>
               </div>
             </div>
-            <p className="text-[8px] text-gray-400 mb-1 max-w-sm">
+            <p className="text-[10px] text-gray-400 mb-2 max-w-sm">
               Making pet care affordable and rewarding. Comprehensive insurance coverage with benefits for healthy habits.
             </p>
             <div className="flex space-x-2">
-              <a href="https://x.com/insurechimepets" target="_blank" rel="noopener noreferrer" className="w-5 h-5 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
-                <Twitter className="w-2.5 h-2.5" />
+              <a href="https://x.com/insurechimepets" target="_blank" rel="noopener noreferrer" className="w-6 h-6 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
+                <Twitter className="w-3 h-3" />
               </a>
-              <a href="https://www.instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-5 h-5 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
-                <Instagram className="w-2.5 h-2.5" />
+              <a href="https://www.instagram.com/insurechimepet" target="_blank" rel="noopener noreferrer" className="w-6 h-6 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary transition">
+                <Instagram className="w-3 h-3" />
               </a>
             </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          </div>
+
           <div>
-            <h4 className="text-white text-[9px] font-semibold mb-0.5">Products</h4>
-            <ul className="space-y-0 text-[8px]">
+            <h4 className="text-white text-[11px] font-semibold mb-2">Products</h4>
+            <ul className="space-y-1 text-[10px]">
                <li><Link href="/dog-insurance" className="hover:text-yellow-400 transition">Dog Insurance</Link></li>
                 <li><Link href="/cat-insurance" className="hover:text-yellow-400 transition">Cat Insurance</Link></li>
                 <li><Link href="/puppy-kitten-insurance" className="hover:text-yellow-400 transition">Puppy & Kitten Plans</Link></li>
@@ -54,8 +47,8 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white text-[9px] font-semibold mb-0.5">Resources</h4>
-            <ul className="space-y-0 text-[8px]">
+            <h4 className="text-white text-[11px] font-semibold mb-2">Resources</h4>
+            <ul className="space-y-1 text-[10px]">
               <li><Link href="/faq" className="hover:text-yellow-400 transition">Help Center</Link></li>
               <li><Link href="/dashboard?tab=claims" className="hover:text-yellow-400 transition">File a Claim</Link></li>
               <li><Link href="/research" className="hover:text-yellow-400 transition">AI Research</Link></li>
@@ -69,7 +62,7 @@ export function Footer() {
            <div>
             <Dialog>
                 <DialogTrigger asChild>
-                    <h4 className="text-white text-[9px] font-semibold mb-0.5 cursor-pointer hover:text-yellow-400 transition inline-block">Get in Touch</h4>
+                    <h4 className="text-white text-[11px] font-semibold mb-2 cursor-pointer hover:text-yellow-400 transition inline-block">Get in Touch</h4>
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-md bg-gray-900 text-white border-gray-700">
                     <DialogHeader>
@@ -110,10 +103,10 @@ export function Footer() {
       </div>
 
       <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1">
-          <div className="flex flex-col md:flex-row justify-between items-center text-[7px] text-gray-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex flex-col md:flex-row justify-between items-center text-[9px] text-gray-400">
             <p>A product of Evuro Inc. © 2025 • design by Maximuseneca</p>
-            <div className="flex space-x-3 mt-0.5 md:mt-0">
+            <div className="flex space-x-4 mt-2 md:mt-0">
               <Link href="/privacy-policy" className="hover:text-yellow-400 transition">Privacy</Link>
               <Link href="/research" className="hover:text-yellow-400 transition">Research</Link>
               <Link href="/terms" className="hover:text-yellow-400 transition">Terms</Link>
