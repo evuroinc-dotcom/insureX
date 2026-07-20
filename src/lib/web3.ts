@@ -26,6 +26,7 @@ export const getCoinbaseWalletSDK = () => {
 };
 
 export const getWeb3Provider = () => {
+  if (typeof window === 'undefined') return null;
   const sdk = getCoinbaseWalletSDK();
   if (!sdk) return null;
   return sdk.makeWeb3Provider({

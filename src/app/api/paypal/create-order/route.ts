@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from 'next/server';
 import {
   Client,
@@ -26,8 +25,21 @@ const client = new Client({
 
 const ordersController = new OrdersController(client);
 
+const SHIPPING_OPTIONS = [
+  { id: 'standard', label: 'Standard Shipping', amount: '5.00', selected: true },
+  { id: 'express', label: 'Express Shipping', amount: '15.00', selected: false },
+];
+
+const ITEM_TOTAL = '100.00';
+
+function orderTotal(shippingAmount: string) {
+  return (parseFloat(ITEM_TOTAL) + parseFloat(shippingAmount)).toFixed(2);
+}
+
 export async function POST(req: NextRequest) {
   try {
+    const selectedShipping = SHIPPING_OPTIONS.find((o) => o.selected) || SHIPPING_OPTIONS[0];
+
     const collect = {
       body: {
         intent: 'CAPTURE',
@@ -35,10 +47,10 @@ export async function POST(req: NextRequest) {
           {
             amount: {
               currencyCode: 'USD',
-              value: '105.00',
+              value: orderTotal(selectedShipping.amount),
               breakdown: {
-                itemTotal: { currencyCode: 'USD', value: '100.00' },
-                shipping: { currencyCode: 'USD', value: '5.00' }
+                itemTotal: { currencyCode: 'USD', value: ITEM_TOTAL },
+                shipping: { currencyCode: 'USD', value: selectedShipping.amount }
               }
             },
             description: "InsureChime Funding - Standard Deposit",
