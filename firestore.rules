@@ -1,27 +1,58 @@
-
-// Only founder can write dogBreeds. Users can manage their own data.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isFounder() {
-      return request.auth.token.email == "founder@evurodog.com";
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function ownsDoc() {
+      return signedIn() && resource.data.ownerUid == request.auth.uid;
     }
 
-    function isOwner(userId) {
-      return request.auth != null && request.auth.uid == userId;
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && !request.resource.data.keys().hasAny(['stripeCustomerId', 'role']);
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['stripeCustomerId', 'role']);
+      allow delete: if false;
     }
 
-    match /dogBreeds/{breedId} {
-      allow read, list: if request.auth != null;
-      allow write, update, delete: if isFounder();
+    match /pets/{petId} {
+      allow read: if ownsDoc();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid;
+      allow update: if ownsDoc()
+        && request.resource.data.ownerUid == resource.data.ownerUid;
+      allow delete: if ownsDoc();
     }
 
-    match /users/{userId} {
-      allow read, write: if isOwner(userId);
-      match /pets/{petId} {
-        allow read, write: if isOwner(userId);
-      }
+    // Written only by server actions (Admin SDK bypasses rules)
+    match /quotes/{quoteId} {
+      allow read: if ownsDoc();
+      allow write: if false;
+    }
+
+    // Written only by the Stripe webhook
+    match /policies/{policyId} {
+      allow read: if ownsDoc();
+      allow write: if false;
+    }
+
+    match /claims/{claimId} {
+      allow read: if ownsDoc();
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'submitted';
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

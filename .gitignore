@@ -42,4 +42,12 @@ next-env.d.ts
 
 # firebase
 firebase-debug.log
-firestore-debug.log
+firestore-debug.log.env
+.env*.local
+*-service-account*.json
+*firebase-adminsdk*.json
+.env
+.env*.local
+*-service-account*.json
+*firebase-adminsdk*.json
+!.env.example
