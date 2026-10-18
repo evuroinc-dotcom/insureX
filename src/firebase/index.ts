@@ -15,7 +15,6 @@ export interface FirebaseSdks {
   remoteConfig: RemoteConfig | null;
 }
 
-// Global variable to store singleton instances
 let sdkCache: FirebaseSdks | null = null;
 
 export function initializeFirebase(): FirebaseSdks {
@@ -24,32 +23,25 @@ export function initializeFirebase(): FirebaseSdks {
   const isClient = typeof window !== 'undefined';
   
   let app: FirebaseApp;
-  
   if (!getApps().length) {
-    // In App Hosting, environment variables are injected at runtime.
-    // We prefer the hardcoded config for build-time safety.
     app = initializeApp(firebaseConfig);
   } else {
     app = getApp();
   }
 
+  // Auth and Firestore services
   const auth = getAuth(app);
   const firestore = getFirestore(app);
   
   let analytics: Analytics | null = null;
   let remoteConfig: RemoteConfig | null = null;
 
-  // Analytics and Remote Config are only supported in the browser
-  if (isClient && app.options.apiKey) {
-    // We check support. Note: these are async in the SDK but we want a sync return for our hooks.
-    // The hooks themselves handle the case where these might be null initially.
+  if (isClient) {
     isAnalyticsSupported().then(supported => {
       if (supported) {
         try {
           getAnalytics(app);
-        } catch (e) {
-          console.warn('Analytics init failed', e);
-        }
+        } catch (e) {}
       }
     });
 
@@ -59,9 +51,7 @@ export function initializeFirebase(): FirebaseSdks {
           const rc = getRemoteConfig(app);
           rc.defaultConfig = { 'header_cta_text': 'Get a Quote' };
           rc.settings.minimumFetchIntervalMillis = 3600000;
-        } catch (e) {
-          console.warn('Remote Config init failed', e);
-        }
+        } catch (e) {}
       }
     });
   }
