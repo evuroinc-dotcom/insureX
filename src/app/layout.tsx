@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { FirebaseClientProvider } from '@/firebase/client-provider';
-
+import { AuthProvider } from '@/lib/auth-context';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
@@ -57,12 +57,14 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet" />
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
-      <body className="font-body antialiased min-h-screen">
-        <FirebaseClientProvider>
-            {children}
-        </FirebaseClientProvider>
-        <Toaster />
-      </body>
+      <body>
+  <FirebaseClientProvider>
+    <AuthProvider>
+      {children}
+      <Toaster />
+    </AuthProvider>
+  </FirebaseClientProvider>
+</body>
     </html>
   );
 }
