@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { Twitter, Instagram, Phone, Mail, MapPin } from 'lucide-react';
+import { Twitter, Instagram, Phone, Mail } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from '@/components/ui/dialog';
 import { Logo } from './logo';
 
@@ -20,7 +20,7 @@ export function Footer() {
                 <p className="text-[6px] text-gray-500 uppercase tracking-tighter leading-none">by Evuro Inc</p>
               </div>
             </div>
-            <p className="text-[9px] text-gray-500 mb-1 max-w-sm">
+            <p className="text-[9px] text-gray-500 mb-1 max-w-sm leading-tight">
               Making pet care affordable and rewarding. Habitus-first insurance.
             </p>
             <div className="flex space-x-1.5">

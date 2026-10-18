@@ -5,6 +5,7 @@ import { CoinbaseWalletSDK } from '@coinbase/wallet-sdk';
 /**
  * EVURO INC - Web3 Configuration
  * Initializes the Coinbase Wallet SDK pointing to the insurechimepets.com gateway.
+ * Safe for SSR.
  */
 
 const APP_NAME = 'InsureChimePets';
@@ -16,11 +17,16 @@ let sdkInstance: CoinbaseWalletSDK | null = null;
 export const getCoinbaseWalletSDK = () => {
   if (typeof window === 'undefined') return null;
   if (!sdkInstance) {
-    sdkInstance = new CoinbaseWalletSDK({
-      appName: APP_NAME,
-      appLogoUrl: APP_LOGO_URL,
-      darkMode: false,
-    });
+    try {
+      sdkInstance = new CoinbaseWalletSDK({
+        appName: APP_NAME,
+        appLogoUrl: APP_LOGO_URL,
+        darkMode: false,
+      });
+    } catch (error) {
+      console.error('Failed to initialize Coinbase Wallet SDK:', error);
+      return null;
+    }
   }
   return sdkInstance;
 };
