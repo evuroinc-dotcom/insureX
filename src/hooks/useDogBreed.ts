@@ -22,7 +22,7 @@ export function useDogBreed(id: string | null | undefined) {
       try {
         setLoading(true);
         setError(null);
-        const snap = await getDoc(doc(firestore, "dogBreeds", id));
+        const snap = await getDoc(doc(firestore, "dogBreeds", id as string));
         if (snap.exists()) {
           setData(snap.data() as DogBreed);
         } else {

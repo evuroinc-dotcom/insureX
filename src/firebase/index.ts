@@ -40,7 +40,7 @@ export function initializeFirebase(): FirebaseSdks {
     isAnalyticsSupported().then(supported => {
       if (supported) {
         try {
-          getAnalytics(app);
+          analytics = getAnalytics(app);
         } catch (e) {}
       }
     });
@@ -51,6 +51,7 @@ export function initializeFirebase(): FirebaseSdks {
           const rc = getRemoteConfig(app);
           rc.defaultConfig = { 'header_cta_text': 'Get a Quote' };
           rc.settings.minimumFetchIntervalMillis = 3600000;
+          remoteConfig = rc;
         } catch (e) {}
       }
     });

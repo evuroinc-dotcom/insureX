@@ -21,7 +21,6 @@ export const getCoinbaseWalletSDK = () => {
       sdkInstance = new CoinbaseWalletSDK({
         appName: APP_NAME,
         appLogoUrl: APP_LOGO_URL,
-        darkMode: false,
       });
     } catch (error) {
       console.error('Failed to initialize Coinbase Wallet SDK:', error);
@@ -36,6 +35,6 @@ export const getWeb3Provider = () => {
   const sdk = getCoinbaseWalletSDK();
   if (!sdk) return null;
   return sdk.makeWeb3Provider({
-    rpc: RPC_URL,
+    options: 'all',
   });
 };

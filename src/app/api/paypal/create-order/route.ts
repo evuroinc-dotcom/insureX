@@ -1,3 +1,4 @@
+import { CheckoutPaymentIntent } from "@paypal/paypal-server-sdk";
 import { NextRequest, NextResponse } from 'next/server';
 import {
   Client,
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
 
     const collect = {
       body: {
-        intent: 'CAPTURE',
+        intent: CheckoutPaymentIntent.Capture,
         purchaseUnits: [
           {
             amount: {
