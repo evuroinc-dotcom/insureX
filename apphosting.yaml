@@ -36,7 +36,7 @@ env:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
-    value: "studio-9893300227-892de.firebaseapp.com"
+    value: "insurechimepets.com"
     availability:
       - BUILD
       - RUNTIME
@@ -66,7 +66,7 @@ env:
       - BUILD
       - RUNTIME
   - variable: NEXT_PUBLIC_BASE_URL
-    value: "https://insurex--studio-9893300227-892de.us-central1.hosted.app"
+    value: "https://insurechimepets.com"
     availability:
       - BUILD
       - RUNTIME
