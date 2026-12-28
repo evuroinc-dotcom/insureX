@@ -29,7 +29,6 @@ export function initializeFirebase(): FirebaseSdks {
     app = getApp();
   }
 
-  // Auth and Firestore services
   const auth = getAuth(app);
   const firestore = getFirestore(app);
   
