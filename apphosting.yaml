@@ -5,31 +5,6 @@ build:
 run:
   run: npm run start
 env:
-  - variable: GEMINI_API_KEY
-    secret: GEMINI_API_KEY
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: STRIPE_SECRET_KEY
-    secret: STRIPE_SECRET_KEY
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: CLOUDINARY_API_KEY
-    secret: CLOUDINARY_API_KEY
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: CLOUDINARY_API_SECRET
-    secret: CLOUDINARY_API_SECRET
-    availability:
-      - BUILD
-      - RUNTIME
-  - variable: SENDGRID_API_KEY
-    secret: SENDGRID_API_KEY
-    availability:
-      - BUILD
-      - RUNTIME
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
     value: "AIzaSyCR-EybyrVF9D8l7bWSHYZiVBqOnNFHoRs"
     availability:
